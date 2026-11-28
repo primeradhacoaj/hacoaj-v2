@@ -15,10 +15,10 @@ import PiePanel from "../_componentes/PiePanel";
 // Muestra las mismas secciones a los dos roles, salvo las tarjetas marcadas
 // `soloAdmin`. Los accesos rápidos son los que cada técnico/admin activó en
 // /panel/configuracion (por defecto, los 5 de la v1).
-export default function PanelTecnico() {
+export default function PanelTecnico({ esPrimera = true }) {
   const { sesion } = useSesion();
   const { mensaje, visible, mostrar } = useAviso();
-  const secciones = menuTecnicoParaRol(sesion.rol);
+  const secciones = menuTecnicoParaRol(sesion.rol, { esPrimera });
   const { config } = useAccesosRapidos();
   const accesos = accesosActivosDe(config);
 

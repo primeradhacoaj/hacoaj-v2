@@ -26,6 +26,7 @@ const PERFIL = {
   juvenil: uuid(27), // solo 4ta
   exPrimera: uuid(28), // estuvo en Primera, ya no
   staff4ta: uuid(29),
+  prueba: uuid(30), // cuenta de prueba del club, solo en la división Prueba
 };
 const SECRETO_TAREAS = "secreto-solo-para-pruebas";
 const SIN_PERMISO = /permission denied|row-level security/;
@@ -53,12 +54,13 @@ async function cargarDatos() {
       ('${PERFIL.soloPrimera}', '${AUTH.soloPrimera}', 'Solo Primera', 'jugador'),
       ('${PERFIL.juvenil}', '${AUTH.juvenil}', 'Juvenil Cuarta', 'jugador'),
       ('${PERFIL.exPrimera}', null, 'Ex Primera', 'jugador'),
-      ('${PERFIL.staff4ta}', null, 'Staff Cuarta', 'staff');
+      ('${PERFIL.staff4ta}', null, 'Staff Cuarta', 'staff'),
+      ('${PERFIL.prueba}', null, 'Primera Hacoaj', 'jugador');
 
     -- Cumple años hoy el juvenil (y también el administrador, que no tiene cumpleaños en la app).
     update public.perfiles
        set fecha_nacimiento = make_date(2000, extract(month from private.hoy())::int, extract(day from private.hoy())::int)
-     where id in ('${PERFIL.juvenil}', '${PERFIL.admin}');
+     where id in ('${PERFIL.juvenil}', '${PERFIL.admin}', '${PERFIL.prueba}');
 
     insert into public.division_integrantes (perfil_id, division_id, desde, hasta)
     select x.perfil, d.id, x.desde::date, x.hasta::date
@@ -70,7 +72,8 @@ async function cargarDatos() {
       ('${PERFIL.soloPrimera}'::uuid, 'primera-d', '2024-01-01', null),
       ('${PERFIL.juvenil}'::uuid, '4ta-afa', '2026-01-01', null),
       ('${PERFIL.exPrimera}'::uuid, 'primera-d', '2024-01-01', '2025-06-01'),
-      ('${PERFIL.staff4ta}'::uuid, '4ta-afa', '2024-01-01', null)
+      ('${PERFIL.staff4ta}'::uuid, '4ta-afa', '2024-01-01', null),
+      ('${PERFIL.prueba}'::uuid, 'prueba', '2000-01-01', null)
     ) as x (perfil, slug, desde, hasta)
     join public.divisiones d on d.slug = x.slug;
 
@@ -78,7 +81,8 @@ async function cargarDatos() {
       ('${PERFIL.schmitt}', 'pecho', '2026-03-01', 80),
       ('${PERFIL.soloPrimera}', 'pecho', '2026-03-01', 90),
       ('${PERFIL.juvenil}', 'pecho', '2026-03-01', 70),
-      ('${PERFIL.exPrimera}', 'pecho', '2025-03-01', 95);
+      ('${PERFIL.exPrimera}', 'pecho', '2025-03-01', 95),
+      ('${PERFIL.prueba}', 'pecho', '2003-12-18', 90);
     insert into public.wellness (perfil_id, sueno, estres, fatiga, dolor) values
       ('${PERFIL.schmitt}', 7, 3, 4, 2),
       ('${PERFIL.soloPrimera}', 6, 4, 4, 3),
@@ -108,8 +112,8 @@ afterAll(async () => {
 });
 
 describe("estructura", () => {
-  test("existen las 4 divisiones", () => {
-    expect(Object.keys(DIV).sort()).toEqual(["4ta-afa", "5ta-afa", "6ta-afa", "primera-d"]);
+  test("existen las 4 divisiones más Prueba", () => {
+    expect(Object.keys(DIV).sort()).toEqual(["4ta-afa", "5ta-afa", "6ta-afa", "primera-d", "prueba"]);
   });
 
   test("el estado se calcula solo: activo con alguna división abierta, inactivo sin ninguna", async () => {
@@ -244,9 +248,26 @@ describe("jugador", () => {
 });
 
 describe("técnico superior", () => {
-  test("ve a todos", async () => {
+  test("ve a todos menos a la cuenta de prueba", async () => {
     const [{ n }] = (await db.query("select count(*)::int as n from public.perfiles")).rows;
-    expect(await como(AUTH.superior, (tx) => filas(tx, "select id from public.perfiles"))).toHaveLength(n);
+    const perfiles = await como(AUTH.superior, (tx) => filas(tx, "select id from public.perfiles"));
+    expect(perfiles).toHaveLength(n - 1);
+    expect(ids(perfiles)).not.toContain(PERFIL.prueba);
+  });
+
+  test("no ve la división Prueba ni los datos de la cuenta de prueba", async () => {
+    const [visibles, tests] = await como(AUTH.superior, async (tx) => [
+      await filas(tx, "select division_id from public.division_integrantes where division_id = $1", [DIV.prueba]),
+      await filas(tx, "select perfil_id from public.fuerza_tests where perfil_id = $1", [PERFIL.prueba]),
+    ]);
+    expect(visibles).toEqual([]);
+    expect(tests).toEqual([]);
+  });
+
+  test("no puede sumar a nadie a Prueba", async () => {
+    await expect(
+      como(AUTH.superior, (tx) => tx.query("select public.division_agregar($1, $2)", [PERFIL.juvenil, DIV.prueba])),
+    ).rejects.toThrow(/Solo el administrador/);
   });
 
   test("caso Benjamin: se va de las dos divisiones, queda inactivo, y vuelve solo a Primera", async () => {
@@ -304,6 +325,18 @@ describe("técnico superior", () => {
 });
 
 describe("administrador", () => {
+  test("ve la cuenta de prueba y sus datos", async () => {
+    const tests = await como(AUTH.admin, (tx) =>
+      filas(tx, "select perfil_id from public.fuerza_tests where perfil_id = $1", [PERFIL.prueba]),
+    );
+    expect(tests).toEqual([{ perfil_id: PERFIL.prueba }]);
+  });
+
+  test("la cuenta de prueba no aparece para avisar", async () => {
+    const resumen = await como(AUTH.admin, (tx) => filas(tx, "select perfil_id from public.push_resumen_jugadores()"));
+    expect(ids(resumen)).not.toContain(PERFIL.prueba);
+  });
+
   test("pasar a Inactivo cierra sus divisiones y Activo lo vuelve a sumar a Primera", async () => {
     const resultado = await como(AUTH.admin, async (tx) => {
       await tx.query(`select public.editar_jugador($1, '{"estado":"inactivo"}'::jsonb)`, [PERFIL.schmitt]);
@@ -341,7 +374,7 @@ describe("administrador", () => {
 });
 
 describe("cumpleaños", () => {
-  test("al juvenil lo saludan sus compañeros de 4ta, el técnico superior y el administrador", async () => {
+  test("al juvenil lo saludan sus compañeros de 4ta, el técnico superior y el administrador (Prueba no cumple)", async () => {
     const [{ datos }] = await como(null, (tx) =>
       filas(tx, "select public.tareas_cumples_pendientes($1) as datos", [SECRETO_TAREAS]),
     );

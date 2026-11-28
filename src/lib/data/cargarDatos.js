@@ -5,6 +5,9 @@
 // navegador para el resto). Quién puede escribir lo decide la RLS: el técnico, solo en sus divisiones;
 // el técnico superior y el administrador, en todas.
 
+import { actualesDe } from "@/lib/periodos";
+import { obtenerPeriodos } from "./periodosDivision";
+
 function verificar({ data, error }) {
   if (error) throw new Error(error.message);
   return data;
@@ -20,9 +23,10 @@ export const normalizarNombre = (nombre) =>
     .trim()
     .toLowerCase();
 
-// Todas las personas a las que se les puede cargar datos: TODOS los jugadores, activos o no
-// (sin la cuenta de prueba), con su foto.
-export async function obtenerJugadoresParaCargar(supabase) {
+// Las personas a las que se les puede cargar datos en la división elegida: los jugadores que están hoy en ella
+// (sin la cuenta de prueba), con su foto. `incluirInactivos` (técnico superior y administrador): también los
+// jugadores que no están en ningún plantel, marcados como inactivos. Sin `divisionId`, todos los jugadores.
+export async function obtenerJugadoresParaCargar(supabase, { divisionId = null, incluirInactivos = false } = {}) {
   const filas = verificar(
     await supabase
       .from("perfiles")
@@ -30,8 +34,13 @@ export async function obtenerJugadoresParaCargar(supabase) {
       .eq("rol", "jugador")
       .order("nombre"),
   );
+  let enDivision = () => true;
+  if (divisionId) {
+    const actuales = actualesDe(await obtenerPeriodos(supabase, divisionId));
+    enDivision = (p) => actuales.has(p.id) || (incluirInactivos && p.estado === "inactivo");
+  }
   return filas
-    .filter((p) => p.usuario !== "hacoaj")
+    .filter((p) => p.usuario !== "hacoaj" && enDivision(p))
     .map((p) => ({
       id: p.id,
       nombre: p.nombre,

@@ -1,5 +1,6 @@
 import PantallaPanel from "@/components/PantallaPanel";
 import { obtenerHistorialPlieguesPlantel } from "@/lib/data/plantel";
+import { filtroParaDivision, obtenerDivisiones } from "@/lib/data/divisiones";
 import { createClient } from "@/lib/supabase/server";
 import TablaHistorialPlantel from "../../_componentes/TablaHistorialPlantel";
 
@@ -31,7 +32,9 @@ const COLUMNAS_PESOS = [
 ];
 
 export default async function PliequesPlantelPage() {
-  const { pliegues, pesos } = await obtenerHistorialPlieguesPlantel(await createClient());
+  const supabase = await createClient();
+  const { actual } = await obtenerDivisiones();
+  const { pliegues, pesos } = await obtenerHistorialPlieguesPlantel(supabase, await filtroParaDivision(supabase, actual));
 
   const pestanas = [
     { id: "pliegues", titulo: "Pliegues", columnas: COLUMNAS_PLIEGUES, filas: pliegues, archivo: "historial_pliegues", hoja: "Pliegues" },

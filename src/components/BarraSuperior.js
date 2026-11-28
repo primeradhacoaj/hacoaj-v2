@@ -18,6 +18,7 @@ import styles from "./BarraSuperior.module.css";
 //   compacta           barra de 56px con el logo más chico (pantallas de encuestas de la v1)
 //   usuario            mostrar quién está conectado (true por defecto)
 //   salir              mostrar el botón de cerrar sesión (true por defecto)
+//   selector           contenido extra a la derecha, antes de todo (el selector de división del panel)
 export default function BarraSuperior({
   titulo,
   subtitulo,
@@ -25,6 +26,7 @@ export default function BarraSuperior({
   compacta = false,
   usuario = true,
   salir = true,
+  selector = null,
 }) {
   const { sesion, cerrar } = useSesion();
 
@@ -46,6 +48,7 @@ export default function BarraSuperior({
       </div>
 
       <div className={styles.derecha}>
+        {selector}
         {volver && (
           <Link href={volver.href} className={styles.volver}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

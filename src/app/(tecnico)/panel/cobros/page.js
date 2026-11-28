@@ -2,6 +2,7 @@ import Guardia from "@/components/Guardia";
 import PantallaPanel from "@/components/PantallaPanel";
 import { mercadoPagoConfigurado } from "@/lib/mercadoPago";
 import { obtenerCobros } from "@/lib/data/cobros";
+import { obtenerDivisiones } from "@/lib/data/divisiones";
 import { createClient } from "@/lib/supabase/server";
 import CobrosPanel from "./CobrosPanel";
 
@@ -10,7 +11,9 @@ export const metadata = {
 };
 
 export default async function CobrosPage() {
-  const { conceptos, pedidos, jugadores } = await obtenerCobros(await createClient());
+  const { actual } = await obtenerDivisiones();
+  const { conceptos, pedidos, jugadores: todos } = await obtenerCobros(await createClient(), { divisionId: actual?.id ?? null });
+  const jugadores = actual?.esPrueba ? [] : todos; // a la cuenta de prueba no se le cobra
 
   return (
     <Guardia roles={["administrador"]}>

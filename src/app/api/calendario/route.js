@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { obtenerEventosDelMes } from "@/lib/data/calendario";
+import { SLUG_PRIMERA, obtenerDivisiones } from "@/lib/data/divisiones";
 import { createClient } from "@/lib/supabase/server";
 
 // GET /api/calendario?year=2026&month=9 → { year, month, eventos }
@@ -19,6 +20,8 @@ export async function GET(request) {
   const year = Number(searchParams.get("year")) || hoy.getFullYear();
   const month = Number(searchParams.get("month")) || hoy.getMonth() + 1;
 
-  const eventos = await obtenerEventosDelMes(supabase, year, month);
+  const { divisiones } = await obtenerDivisiones();
+  const verPartidos = divisiones.some((d) => d.slug === SLUG_PRIMERA);
+  const eventos = await obtenerEventosDelMes(supabase, year, month, { verPartidos });
   return NextResponse.json({ year, month, eventos });
 }

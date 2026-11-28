@@ -1,4 +1,5 @@
 import { obtenerJugadoresParaCargar } from "@/lib/data/cargarDatos";
+import { obtenerDivisiones } from "@/lib/data/divisiones";
 import { createClient } from "@/lib/supabase/server";
 import CabeceraCarga from "../_componentes/CabeceraCarga";
 import styles from "../CargarDatos.module.css";
@@ -9,7 +10,14 @@ export const metadata = {
 };
 
 export default async function CargarFuerzaPechoPage() {
-  const jugadores = await obtenerJugadoresParaCargar(await createClient());
+  const { actual, veTodas } = await obtenerDivisiones();
+  // En la división Prueba (cuenta de prueba del club) no se cargan datos reales.
+  const jugadores = actual?.esPrueba
+    ? []
+    : await obtenerJugadoresParaCargar(await createClient(), {
+        divisionId: actual?.id ?? null,
+        incluirInactivos: veTodas,
+      });
   return (
     <>
       <CabeceraCarga
@@ -21,7 +29,7 @@ export default async function CargarFuerzaPechoPage() {
         chica
       />
       <div className={styles.contenidoCarga}>
-        <CargarFuerza tipo="pecho" jugadores={jugadores} />
+        <CargarFuerza tipo="pecho" jugadores={jugadores} divisionId={actual?.id ?? null} />
       </div>
     </>
   );

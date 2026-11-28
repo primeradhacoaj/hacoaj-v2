@@ -25,7 +25,7 @@ import styles from "../CargarDatos.module.css";
 // CUALQUIER jugador (activo o no) y crear uno nuevo inactivo si no está en la base.
 //
 // Props: jugadores ([{ id, nombre, activo, foto }]).
-export default function CargarPesos({ jugadores: jugadoresIniciales }) {
+export default function CargarPesos({ jugadores: jugadoresIniciales, divisionId = null }) {
   const aviso = useAviso();
   const [jugadores, setJugadores] = useState(jugadoresIniciales);
   const [fecha, setFecha] = useState(hoyIso());
@@ -186,6 +186,7 @@ export default function CargarPesos({ jugadores: jugadoresIniciales }) {
       {nuevoNombre !== null && (
         <NuevoJugador
           nombreInicial={nuevoNombre}
+          divisionId={divisionId}
           alCancelar={() => setNuevoNombre(null)}
           alCreado={(creado) => {
             setJugadores((actuales) => [...actuales, creado].sort((a, b) => a.nombre.localeCompare(b.nombre, "es")));

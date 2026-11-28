@@ -1,0 +1,65 @@
+/* Selector de división de la barra superior del panel (fondo oscuro) */
+
+.selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+}
+
+.selector select {
+  appearance: none;
+  padding: 7px 30px 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.selector select:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Las opciones de la lista desplegable se ven con el fondo claro del sistema */
+.selector option {
+  color: var(--navy-deep);
+}
+
+.selector svg {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.selector[data-cambiando] {
+  opacity: 0.6;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .selector select {
+    padding: 6px 26px 6px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selector select {
+    transition: none;
+  }
+}

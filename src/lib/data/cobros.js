@@ -2,8 +2,12 @@
 // `supabase` es el cliente de la sesión (el del servidor en las páginas, el del navegador en los componentes).
 // Las tablas solo las ve el administrador (RLS); para cualquier otro rol las consultas vuelven vacías.
 
-// Conceptos, pedidos y jugadores activos a quienes se les puede cobrar.
-export async function obtenerCobros(supabase) {
+import { actualesDe } from "@/lib/periodos";
+import { obtenerPeriodos } from "./periodosDivision";
+
+// Conceptos, pedidos y jugadores activos a quienes se les puede cobrar (los de la división elegida, si se pasa
+// `divisionId`).
+export async function obtenerCobros(supabase, { divisionId = null } = {}) {
   const [conceptos, pedidos, jugadores] = await Promise.all([
     supabase
       .from("cobros_conceptos")
@@ -19,10 +23,16 @@ export async function obtenerCobros(supabase) {
     supabase.from("perfiles").select("id, nombre").eq("rol", "jugador").eq("estado", "activo").order("nombre"),
   ]);
 
+  let lista = jugadores.data ?? [];
+  if (divisionId) {
+    const actuales = actualesDe(await obtenerPeriodos(supabase, divisionId));
+    lista = lista.filter((j) => actuales.has(j.id));
+  }
+
   return {
     conceptos: (conceptos.data ?? []).map((c) => ({ ...c, precio: Number(c.precio) })),
     pedidos: (pedidos.data ?? []).map((p) => ({ ...p, monto: Number(p.monto) })),
-    jugadores: jugadores.data ?? [],
+    jugadores: lista,
   };
 }
 

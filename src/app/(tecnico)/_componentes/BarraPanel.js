@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import BarraSuperior from "@/components/BarraSuperior";
+import SelectorDivision from "./SelectorDivision";
 
-const GENERAL = { titulo: "Panel Técnico", subtitulo: "Club Náutico Hacoaj · Primera D" };
+const GENERAL = { titulo: "Panel Técnico", subtitulo: "Club Náutico Hacoaj" };
 
 // Barra superior de cada pantalla del panel técnico. En la v1 cada pantalla
 // tenía la suya: casi todas iguales ("Panel Técnico"), pero algunas con su propio
@@ -36,9 +37,19 @@ const PROPIAS = {
   },
 };
 
-export default function BarraPanel() {
+// `divisiones` y `actual` vienen del layout (servidor): las divisiones que la persona puede mirar y la elegida.
+// El subtítulo general dice qué división se está mirando; si puede mirar más de una, aparece el selector.
+export default function BarraPanel({ divisiones = [], actual = null }) {
   const ruta = usePathname();
   const propia = Object.hasOwn(PROPIAS, ruta) ? PROPIAS[ruta] : GENERAL;
   if (!propia) return null;
-  return <BarraSuperior {...propia} />;
+  const subtitulo =
+    propia.subtitulo === GENERAL.subtitulo && actual ? `${GENERAL.subtitulo} · ${actual.nombre}` : propia.subtitulo;
+  return (
+    <BarraSuperior
+      {...propia}
+      subtitulo={subtitulo}
+      selector={<SelectorDivision divisiones={divisiones} actual={actual} />}
+    />
+  );
 }

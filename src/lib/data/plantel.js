@@ -8,6 +8,8 @@
 // `@/lib/supabase/server`). Quién puede ver qué lo decide la base con RLS: el
 // técnico y el administrador leen todo; un jugador solo recibiría lo suyo.
 
+import { actualesDe } from "@/lib/periodos";
+import { obtenerPeriodos } from "./periodosDivision";
 import { leerTodo } from "./leerTodo";
 
 // "2026-09-20" -> "20/09/2026" (el formato que usan las pantallas)
@@ -48,7 +50,11 @@ async function quienSoy(supabase) {
 // Lista de personas para la grilla de "Jugadores", con las posiciones presentes
 // (para el filtro). El técnico ve a los jugadores; el administrador ve además al
 // resto (técnico, staff y administradores), igual que en la v1.
-export async function obtenerJugadoresPanel(supabase) {
+//
+// Con `divisionId` se muestra esa división: quienes están hoy (Activo) y quienes estuvieron y ya no están en
+// ningún plantel (Inactivo). Quien pasó a otra división ya no aparece acá. El técnico superior y el administrador
+// no pertenecen a ninguna división: el administrador los ve siempre. Sin `divisionId`, todos (como antes).
+export async function obtenerJugadoresPanel(supabase, { divisionId = null } = {}) {
   const { rol, authId } = await quienSoy(supabase);
   const perfiles = await leerTodo(() => {
     let consulta = supabase
@@ -60,10 +66,21 @@ export async function obtenerJugadoresPanel(supabase) {
   });
   const pesos = await leerTodo(() => supabase.from("pesos").select("perfil_id, fecha, peso").order("fecha"));
 
+  let enDivision = () => true;
+  let estadoDe = (p) => p.estado;
+  if (divisionId) {
+    const periodos = await obtenerPeriodos(supabase, divisionId);
+    const actuales = actualesDe(periodos);
+    const sinDivision = ["tecnico_superior", "administrador"];
+    enDivision = (p) =>
+      sinDivision.includes(p.rol) || actuales.has(p.id) || (periodos.has(p.id) && p.estado === "inactivo");
+    estadoDe = (p) => (sinDivision.includes(p.rol) ? p.estado : actuales.has(p.id) ? "activo" : "inactivo");
+  }
+
   const ultimoPeso = new Map();
   for (const p of pesos) ultimoPeso.set(p.perfil_id, numero(p.peso)); // vienen de más viejo a más nuevo
 
-  const jugadores = perfiles.map((p) => ({
+  const jugadores = perfiles.filter(enDivision).map((p) => ({
     jugador_id: p.id,
     nombre: p.nombre,
     usuario: p.usuario ?? "",
@@ -73,7 +90,7 @@ export async function obtenerJugadoresPanel(supabase) {
     // sin año conocido (relleno 1900) se muestra solo "dd/mm"
     nacimiento: p.fecha_nacimiento < "1901-01-01" ? fechaCorta(p.fecha_nacimiento).slice(0, 5) : fechaCorta(p.fecha_nacimiento),
     edad: calcularEdad(p.fecha_nacimiento),
-    estado: p.estado === "activo" ? "Activo" : "Inactivo",
+    estado: estadoDe(p) === "activo" ? "Activo" : "Inactivo",
     rol_jugador: p.rol,
     // Para editar (solo lo usa el administrador): fecha en formato ISO, ruta de la foto y si tiene login.
     fechaNacimiento: p.fecha_nacimiento ?? "",
@@ -94,14 +111,16 @@ export async function obtenerJugadoresPanel(supabase) {
 
 // Historial de fuerza de todo el plantel (para la ficha de cada jugador y para
 // el historial completo del plantel). Del más nuevo al más viejo.
-export async function obtenerHistorialFuerzaPlantel(supabase) {
-  const filas = await leerTodo(() =>
+// `incluir(perfilId, fechaIso)`: qué registros mostrar (el filtro de la división elegida); sin él, todos.
+export async function obtenerHistorialFuerzaPlantel(supabase, incluir = null) {
+  const todas = await leerTodo(() =>
     supabase
       .from("fuerza_tests")
-      .select("tipo, fecha_test, peso, carga_externa, vmp, rm_estimado, f_relativa, comentario, perfiles(nombre)")
+      .select("perfil_id, tipo, fecha_test, peso, carga_externa, vmp, rm_estimado, f_relativa, comentario, perfiles(nombre)")
       .order("fecha_test", { ascending: false })
       .order("id"),
   );
+  const filas = incluir ? todas.filter((f) => incluir(f.perfil_id, f.fecha_test)) : todas;
   const comoFila = (f) => ({
     jugador: f.perfiles.nombre,
     fecha: fechaCorta(f.fecha_test),
@@ -119,21 +138,25 @@ export async function obtenerHistorialFuerzaPlantel(supabase) {
 }
 
 // Historial de pliegues y pesos de todo el plantel. Del más nuevo al más viejo.
-export async function obtenerHistorialPlieguesPlantel(supabase) {
-  const [pliegues, pesos] = await Promise.all([
+// `incluir(perfilId, fechaIso)`: qué registros mostrar (el filtro de la división elegida); sin él, todos.
+export async function obtenerHistorialPlieguesPlantel(supabase, incluir = null) {
+  const [todosPliegues, todosPesos] = await Promise.all([
     leerTodo(() =>
       supabase
         .from("pliegues")
         .select(
-          "fecha, peso, talla, imc, pl_tricipital, pl_subescapular, pl_supraespinal, pl_abdominal, pl_muslo, pl_pantorrilla, sumatoria_6, peso_ideal, comentario, perfiles(nombre)",
+          "perfil_id, fecha, peso, talla, imc, pl_tricipital, pl_subescapular, pl_supraespinal, pl_abdominal, pl_muslo, pl_pantorrilla, sumatoria_6, peso_ideal, comentario, perfiles(nombre)",
         )
         .order("fecha", { ascending: false })
         .order("id"),
     ),
     leerTodo(() =>
-      supabase.from("pesos").select("fecha, peso, perfiles(nombre)").order("fecha", { ascending: false }).order("id"),
+      supabase.from("pesos").select("perfil_id, fecha, peso, perfiles(nombre)").order("fecha", { ascending: false }).order("id"),
     ),
   ]);
+  const cuenta = (r) => !incluir || incluir(r.perfil_id, r.fecha);
+  const pliegues = todosPliegues.filter(cuenta);
+  const pesos = todosPesos.filter(cuenta);
   return {
     pliegues: pliegues.map((p) => ({
       jugador: p.perfiles.nombre,

@@ -24,26 +24,33 @@ function agregar(eventos, clave, evento) {
 // partidos de Hacoaj y testeos (uno por fecha, no uno por jugador — el
 // plantel entero se testea el mismo día). Misma forma que devolvía
 // `/api/calendario` en la v1.
-export async function obtenerEventosDelMes(supabase, anio, mes) {
+//
+// `verPartidos`: los partidos de Hacoaj son de Primera D; quien no mira Primera no los ve.
+export async function obtenerEventosDelMes(supabase, anio, mes, { verPartidos = true } = {}) {
   const eventos = {};
 
-  // Cumpleaños: las personas activas (jugadores, técnicos y staff que están en alguna división) con fecha de
-  // nacimiento. El técnico superior y el administrador no tienen cumpleaños en la app. Al técnico la base solo
-  // le deja ver a la gente de sus divisiones.
-  const personas = verificar(
+  // Cumpleaños: quienes están HOY en alguna división (jugadores, técnicos y staff) con fecha de nacimiento. El
+  // técnico ve los de sus divisiones (todas, no solo la elegida); el técnico superior y el administrador, todos
+  // (la base solo devuelve las pertenencias que cada uno puede mirar). El técnico superior y el administrador no
+  // pertenecen a ninguna división, así que no tienen cumpleaños en la app.
+  // La división Prueba (cuenta de prueba del club) no tiene cumpleaños.
+  const pertenencias = verificar(
     await supabase
-      .from("perfiles")
-      .select("nombre, fecha_nacimiento")
-      .eq("estado", "activo")
-      .in("rol", ["jugador", "tecnico", "staff"])
-      .not("fecha_nacimiento", "is", null),
+      .from("division_integrantes")
+      .select("perfil_id, divisiones!inner(slug), perfiles(nombre, fecha_nacimiento)")
+      .is("hasta", null)
+      .neq("divisiones.slug", "prueba"),
   );
-  for (const p of personas) {
+  const personas = new Map();
+  for (const f of pertenencias) {
+    if (f.perfiles?.fecha_nacimiento) personas.set(f.perfil_id, f.perfiles);
+  }
+  for (const p of personas.values()) {
     const [, mesNacimiento, dia] = p.fecha_nacimiento.split("-").map(Number);
     if (mesNacimiento === mes) agregar(eventos, claveDe(anio, mes, dia), { tipo: "cumple", nombre: p.nombre });
   }
 
-  const partidos = await obtenerPartidosHacoaj(supabase);
+  const partidos = verPartidos ? await obtenerPartidosHacoaj(supabase) : [];
   for (const p of partidos) {
     const [a, m, d] = p.fecha_raw.split("-").map(Number);
     if (a !== anio || m !== mes) continue;
@@ -57,7 +64,7 @@ export async function obtenerEventosDelMes(supabase, anio, mes) {
   }
 
   // Próximos partidos de Hacoaj (fixture de soloascenso, tabla `torneo_proximos`): "Pendiente".
-  const proximos = verificar(
+  const proximos = !verPartidos ? [] : verificar(
     await supabase
       .from("torneo_proximos")
       .select("fecha, equipo_local, equipo_visitante")

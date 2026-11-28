@@ -36,7 +36,7 @@ const redondear = (valor, decimales) => Number(valor.toFixed(decimales));
 // jugador (activo o no) y crear uno nuevo inactivo si no está en la base.
 //
 // Props: tipo ("sentadilla" | "pecho") y jugadores ([{ id, nombre, activo, foto }]).
-export default function CargarFuerza({ tipo, jugadores: jugadoresIniciales }) {
+export default function CargarFuerza({ tipo, jugadores: jugadoresIniciales, divisionId = null }) {
   const etiqueta = ETIQUETAS[tipo];
   const aviso = useAviso();
   const [jugadores, setJugadores] = useState(jugadoresIniciales);
@@ -454,6 +454,7 @@ export default function CargarFuerza({ tipo, jugadores: jugadoresIniciales }) {
       {nuevoNombre !== null && (
         <NuevoJugador
           nombreInicial={nuevoNombre}
+          divisionId={divisionId}
           alCancelar={() => setNuevoNombre(null)}
           alCreado={(creado) => {
             setJugadores((actuales) => [...actuales, creado].sort((a, b) => a.nombre.localeCompare(b.nombre, "es")));

@@ -1,5 +1,6 @@
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import Guardia from "@/components/Guardia";
+import { obtenerDivisiones } from "@/lib/data/divisiones";
 import BarraPanel from "./_componentes/BarraPanel";
 import styles from "./layout.module.css";
 
@@ -20,12 +21,14 @@ const playfair = Playfair_Display({
 
 // Todas las pantallas dentro de (tecnico) comparten este layout: solo entran
 // técnico, técnico superior y administrador, y casi todas llevan la barra superior del panel
-// (cuál, lo decide `BarraPanel` según la pantalla).
-export default function TecnicoLayout({ children }) {
+// (cuál, lo decide `BarraPanel` según la pantalla). Acá se resuelve qué divisiones puede mirar la persona y cuál
+// eligió, para el selector de la barra.
+export default async function TecnicoLayout({ children }) {
+  const { divisiones, actual } = await obtenerDivisiones();
   return (
     <div className={`${dmSans.variable} ${playfair.variable} ${styles.zona}`}>
       <Guardia roles={["tecnico", "tecnico_superior", "administrador"]}>
-        <BarraPanel />
+        <BarraPanel divisiones={divisiones} actual={actual} />
         {children}
       </Guardia>
     </div>

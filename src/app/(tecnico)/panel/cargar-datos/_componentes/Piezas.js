@@ -181,9 +181,9 @@ export function SelectorJugador({ jugadores, elegido, alElegir, alQuitar, alCrea
 
 const POSICIONES = ["Arquero", "Central", "Lateral", "Volante", "Delantero"];
 
-// Ventana para crear un jugador sin login (entra al plantel). Lo único obligatorio es el nombre y apellido;
+// Ventana para crear un jugador sin login. Entra a la división elegida en el panel (`divisionId`). Lo único obligatorio es el nombre y apellido;
 // posición, pierna hábil y fecha de nacimiento son opcionales.
-export function NuevoJugador({ nombreInicial, alCancelar, alCreado }) {
+export function NuevoJugador({ nombreInicial, divisionId = null, alCancelar, alCreado }) {
   const [nombre, setNombre] = useState(nombreInicial);
   const [posicion, setPosicion] = useState("");
   const [piernaHabil, setPiernaHabil] = useState("");
@@ -197,7 +197,7 @@ export function NuevoJugador({ nombreInicial, alCancelar, alCreado }) {
 
     setGuardando(true);
     setError("");
-    const resultado = await crearJugador(createClient(), { nombre: limpio, posicion, piernaHabil, fechaNacimiento });
+    const resultado = await crearJugador(createClient(), { nombre: limpio, posicion, piernaHabil, fechaNacimiento, divisionId });
     setGuardando(false);
     if (!resultado.ok) return setError(resultado.error);
     alCreado(resultado.jugador);

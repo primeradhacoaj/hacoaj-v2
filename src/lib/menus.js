@@ -8,6 +8,7 @@
 //   disponible  false = todavía no tiene pantalla: se ve igual que las demás, pero
 //               al tocarla muestra un aviso en vez de navegar
 //   soloAdmin   true = solo la ve el administrador
+//   soloPrimera true = solo aparece con Primera D elegida (lo del Promocional)
 //   etiquetas   (solo menú técnico) palabras clave de la tarjeta
 //   tono        (solo menú técnico) color del ícono: navy, blue, pink, green,
 //               orange, purple, red o gris
@@ -196,11 +197,13 @@ const MENU_TECNICO = [
         href: "/panel/cargar-partido",
         etiquetas: ["Formación", "Resultado", "Estadísticas"],
         soloAdmin: true,
+        soloPrimera: true,
       },
     ],
   },
   {
     seccion: "Torneo",
+    soloPrimera: true,
     items: [
       {
         id: "partidos",
@@ -303,12 +306,14 @@ const MENU_TECNICO = [
   },
 ];
 
-// Devuelve el menú del panel técnico ya filtrado según el rol: las opciones
-// marcadas `soloAdmin` solo las ve el administrador.
-export function menuTecnicoParaRol(rol) {
-  return MENU_TECNICO.map((seccion) => ({
+// Devuelve el menú del panel técnico ya filtrado según el rol y la división elegida: las opciones marcadas
+// `soloAdmin` solo las ve el administrador; las `soloPrimera` (secciones u opciones), solo con Primera D.
+export function menuTecnicoParaRol(rol, { esPrimera = true } = {}) {
+  return MENU_TECNICO.filter((seccion) => esPrimera || !seccion.soloPrimera).map((seccion) => ({
     ...seccion,
-    items: seccion.items.filter((item) => !item.soloAdmin || rol === "administrador"),
+    items: seccion.items.filter(
+      (item) => (!item.soloAdmin || rol === "administrador") && (esPrimera || !item.soloPrimera),
+    ),
   }));
 }
 

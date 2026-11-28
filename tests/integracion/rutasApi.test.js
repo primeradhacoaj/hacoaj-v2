@@ -3,12 +3,14 @@ import { GET as getCalendario } from "@/app/api/calendario/route";
 import { GET as getCumples } from "@/app/api/cron/cumples/route";
 import { POST as postPush } from "@/app/api/push/enviar/route";
 import { obtenerEventosDelMes } from "@/lib/data/calendario";
+import { obtenerDivisiones } from "@/lib/data/divisiones";
 import { enviarADispositivos, enviarPush } from "@/lib/pushServidor";
 import { rpcConSecreto } from "@/lib/rpcConSecreto";
 import { createClient } from "@/lib/supabase/server";
 
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
 vi.mock("@/lib/data/calendario", () => ({ obtenerEventosDelMes: vi.fn() }));
+vi.mock("@/lib/data/divisiones", () => ({ SLUG_PRIMERA: "primera-d", obtenerDivisiones: vi.fn() }));
 vi.mock("@/lib/pushServidor", () => ({ enviarPush: vi.fn(), enviarADispositivos: vi.fn() }));
 vi.mock("@/lib/rpcConSecreto", () => ({ rpcConSecreto: vi.fn() }));
 
@@ -31,6 +33,7 @@ const pedidoCumples = (autorizacion, query = "") =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  obtenerDivisiones.mockResolvedValue({ divisiones: [{ slug: "primera-d" }, { slug: "4ta-afa" }] });
   vi.stubEnv("CRON_SECRET", SECRETO);
 });
 
@@ -54,7 +57,15 @@ describe("GET /api/calendario", () => {
     const respuesta = await getCalendario(pedido("?year=2026&month=9"));
     expect(respuesta.status).toBe(200);
     expect(await respuesta.json()).toEqual({ year: 2026, month: 9, eventos: [{ tipo: "partido" }] });
-    expect(obtenerEventosDelMes).toHaveBeenCalledWith(cliente, 2026, 9);
+    expect(obtenerEventosDelMes).toHaveBeenCalledWith(cliente, 2026, 9, { verPartidos: true });
+  });
+
+  test("quien no mira Primera D no recibe los partidos de Hacoaj", async () => {
+    const cliente = conSesion();
+    obtenerDivisiones.mockResolvedValue({ divisiones: [{ slug: "4ta-afa" }] });
+    obtenerEventosDelMes.mockResolvedValue([]);
+    await getCalendario(pedido("?year=2026&month=9"));
+    expect(obtenerEventosDelMes).toHaveBeenCalledWith(cliente, 2026, 9, { verPartidos: false });
   });
 
   test("sin mes usa el actual", async () => {

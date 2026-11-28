@@ -21,7 +21,8 @@ function fechaCorta(iso) {
 
 // Pantalla "Enviar notificación" del panel (tecnico/enviar_notificacion.html de la v1): armar el aviso,
 // elegir a quiénes y enviarlo. Les llega como notificación del celular y, al tocarla, abre la app.
-export default function EnviarNotificacion({ jugadores }) {
+// `jugadores`: los que están hoy en la división elegida (`division`, su nombre). "Todos" = todos los de esa división.
+export default function EnviarNotificacion({ jugadores, division = "" }) {
   const router = useRouter();
   const { sesion } = useSesion();
   const [titulo, setTitulo] = useState("");
@@ -56,7 +57,7 @@ export default function EnviarNotificacion({ jugadores }) {
     setUrl(p.url);
   }
 
-  let textoBoton = "Enviar a todos los jugadores";
+  let textoBoton = division ? `Enviar a todos los jugadores de ${division}` : "Enviar a todos los jugadores";
   if (modo === "elegir") {
     if (elegidos.size === 0) textoBoton = "Elegí al menos un jugador";
     else if (elegidos.size === 1) textoBoton = `Enviar a ${jugadores.find((j) => elegidos.has(j.id))?.nombre ?? "1 jugador"}`;
@@ -66,6 +67,9 @@ export default function EnviarNotificacion({ jugadores }) {
   async function enviar() {
     if (!titulo.trim() || !mensaje.trim()) {
       return setResultado({ tipo: "error", texto: "Completá el título y el mensaje." });
+    }
+    if (modo === "todos" && suscriptos.length === 0) {
+      return setResultado({ tipo: "error", texto: "Ningún jugador de esta división tiene las notificaciones activadas." });
     }
     if (modo === "elegir") {
       if (elegidos.size === 0) return setResultado({ tipo: "error", texto: "Elegí al menos un jugador." });
@@ -83,7 +87,7 @@ export default function EnviarNotificacion({ jugadores }) {
       titulo,
       mensaje,
       url,
-      destinatarios: modo === "todos" ? "todos" : [...elegidos],
+      destinatarios: modo === "todos" ? suscriptos.map((j) => j.id) : [...elegidos],
     });
     setEnviando(false);
 

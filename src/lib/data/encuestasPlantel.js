@@ -5,6 +5,7 @@
 //
 // Reciben el cliente de Supabase del servidor (`@/lib/supabase/server`).
 
+import { diaArgentina } from "@/lib/periodos";
 import { leerTodo } from "./leerTodo";
 
 const ZONA = "America/Argentina/Buenos_Aires";
@@ -23,14 +24,16 @@ function fechaDeIso(fechaIso) {
 }
 
 // Respuestas de wellness de todo el plantel.
-export async function obtenerWellnessPlantel(supabase) {
-  const filas = await leerTodo(() =>
+// `incluir(perfilId, fechaIso)`: qué respuestas mostrar (el filtro de la división elegida); sin él, todas.
+export async function obtenerWellnessPlantel(supabase, incluir = null) {
+  const todas = await leerTodo(() =>
     supabase
       .from("wellness")
-      .select("id, fecha, sueno, estres, fatiga, dolor, comentario, perfiles(nombre)")
+      .select("id, perfil_id, fecha, sueno, estres, fatiga, dolor, comentario, perfiles(nombre)")
       .order("fecha", { ascending: false })
       .order("id"),
   );
+  const filas = incluir ? todas.filter((w) => incluir(w.perfil_id, diaArgentina(w.fecha))) : todas;
   return filas.map((w) => ({
     id: w.id,
     jugador: w.perfiles.nombre,
@@ -44,16 +47,18 @@ export async function obtenerWellnessPlantel(supabase) {
 }
 
 // Respuestas post partido de todo el plantel, cada una con sus golpes/molestias.
-export async function obtenerPostPartidoPlantel(supabase) {
-  const filas = await leerTodo(() =>
+// `incluir(perfilId, fechaIso)`: qué respuestas mostrar (el filtro de la división elegida); sin él, todas.
+export async function obtenerPostPartidoPlantel(supabase, incluir = null) {
+  const todas = await leerTodo(() =>
     supabase
       .from("post_partido")
       .select(
-        "id, fecha_partido, llegada, carga_emocional, carga_fisica, categoria, minutos, comentario, perfiles(nombre), post_partido_golpes(tipo_golpe, ubicacion_golpe, lado_golpe, comentario_lesion)",
+        "id, perfil_id, fecha_partido, llegada, carga_emocional, carga_fisica, categoria, minutos, comentario, perfiles(nombre), post_partido_golpes(tipo_golpe, ubicacion_golpe, lado_golpe, comentario_lesion)",
       )
       .order("fecha_partido", { ascending: false })
       .order("id"),
   );
+  const filas = incluir ? todas.filter((p) => incluir(p.perfil_id, p.fecha_partido)) : todas;
   return filas.map((p) => ({
     id: p.id,
     jugador: p.perfiles.nombre,

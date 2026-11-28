@@ -3,6 +3,7 @@ import {
   obtenerHistorialPlieguesPlantel,
   obtenerJugadoresPanel,
 } from "@/lib/data/plantel";
+import { obtenerDivisiones } from "@/lib/data/divisiones";
 import { createClient } from "@/lib/supabase/server";
 import Jugadores from "./Jugadores";
 
@@ -12,8 +13,10 @@ export const metadata = {
 
 export default async function JugadoresPage() {
   const supabase = await createClient();
+  const { actual } = await obtenerDivisiones();
+  // La lista es de la división elegida; el historial de cada ficha es completo (las mediciones son del jugador).
   const [{ jugadores, posiciones }, historialFuerza, historialPliegues] = await Promise.all([
-    obtenerJugadoresPanel(supabase),
+    obtenerJugadoresPanel(supabase, { divisionId: actual?.id ?? null }),
     obtenerHistorialFuerzaPlantel(supabase),
     obtenerHistorialPlieguesPlantel(supabase),
   ]);
