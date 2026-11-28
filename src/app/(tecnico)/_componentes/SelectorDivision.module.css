@@ -38,6 +38,23 @@
   opacity: 0.7;
 }
 
+/* Versión para fondo blanco (encabezado del dashboard de análisis) */
+.claro {
+  color: var(--navy-deep);
+}
+
+.claro select {
+  height: 36px;
+  border-color: #eceef2;
+  background: #fff;
+  font-size: 12.5px;
+}
+
+.claro select:hover {
+  background: #fafbfc;
+  border-color: #dfe2e8;
+}
+
 .selector[data-cambiando] {
   opacity: 0.6;
 }

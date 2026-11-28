@@ -8,7 +8,7 @@
 // `@/lib/supabase/server`). Quién puede ver qué lo decide la base con RLS: el
 // técnico y el administrador leen todo; un jugador solo recibiría lo suyo.
 
-import { actualesDe } from "@/lib/periodos";
+import { actualesDe, filtroDeDivision } from "@/lib/periodos";
 import { obtenerPeriodos } from "./periodosDivision";
 import { leerTodo } from "./leerTodo";
 
@@ -189,18 +189,31 @@ function comoFecha(fechaCorta) {
 // análisis: promedios, evolución y comparar el último registro contra el primero).
 // Igual que el dashboard de la v1: solo jugadores activos, sin la cuenta de
 // prueba `hacoaj` ("Primera Hacoaj").
-export async function obtenerJugadoresConHistorial(supabase) {
-  const [{ jugadores, posiciones }, fuerza, composicion] = await Promise.all([
+//
+// Con `division` ({ id, esPrimera }) se mira esa división, con la regla acordada:
+//   · Jugadores: los que están HOY en la división.
+//   · Cada medición cuenta si se hizo mientras el jugador estaba en esa división
+//     (un test de cuando estaba solo en 4ta no entra en Primera).
+//   · Línea de tendencia (regresionExtra): en Primera D, todos los que estuvieron y ya
+//     no están (con sus mediciones de cuando estaban); en las juveniles, nadie.
+export async function obtenerJugadoresConHistorial(supabase, division = null) {
+  const [{ jugadores, posiciones }, periodos] = await Promise.all([
     obtenerJugadoresPanel(supabase),
-    obtenerHistorialFuerzaPlantel(supabase),
-    obtenerHistorialPlieguesPlantel(supabase),
+    division ? obtenerPeriodos(supabase, division.id) : null,
+  ]);
+  const incluir = division ? filtroDeDivision(periodos, { soloActuales: !division.esPrimera }) : null;
+  const actuales = division ? actualesDe(periodos) : null;
+  const [fuerza, composicion] = await Promise.all([
+    obtenerHistorialFuerzaPlantel(supabase, incluir),
+    obtenerHistorialPlieguesPlantel(supabase, incluir),
   ]);
 
   const porOrden = (a, b) => comoFecha(a.fecha) - comoFecha(b.fecha);
   const de = (lista, nombre) => lista.filter((r) => r.jugador === nombre).sort(porOrden);
 
+  const esJugador = (j) => j.rol_jugador === "jugador" && j.usuario !== "hacoaj";
   const activos = jugadores.filter(
-    (j) => j.rol_jugador === "jugador" && j.estado === "Activo" && j.usuario !== "hacoaj",
+    (j) => esJugador(j) && (division ? actuales.has(j.jugador_id) : j.estado === "Activo"),
   );
   const conHistorial = activos.map((j) => ({
     ...j,
@@ -213,7 +226,11 @@ export async function obtenerJugadoresConHistorial(supabase) {
   // Jugadores INACTIVOS con mediciones: no se muestran, pero suman a la línea de
   // tendencia de los gráficos de dispersión (como `regression_extra` en la v1).
   const regresionExtra = jugadores
-    .filter((j) => j.rol_jugador === "jugador" && j.estado !== "Activo" && j.usuario !== "hacoaj")
+    .filter((j) =>
+      division
+        ? esJugador(j) && division.esPrimera && periodos.has(j.jugador_id) && !actuales.has(j.jugador_id)
+        : esJugador(j) && j.estado !== "Activo",
+    )
     .map((j) => ({
       nombre: j.nombre,
       posicion: j.posicion,

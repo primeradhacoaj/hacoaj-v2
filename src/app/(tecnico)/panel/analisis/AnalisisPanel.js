@@ -8,6 +8,7 @@ import { useSesion } from "@/components/SesionProvider";
 import { cx } from "@/lib/cx";
 import { exportarDashboard } from "@/lib/exportarAnalisisPlantel";
 import { etiquetaRol, iniciales } from "@/lib/sesion";
+import SelectorDivision from "../../_componentes/SelectorDivision";
 import DashboardGeneral from "./DashboardGeneral";
 import FuerzaPlantel from "./FuerzaPlantel";
 import PliequesPlantel from "./PliequesPlantel";
@@ -33,8 +34,13 @@ const TITULOS = {
 // lateral (logo, las 4 secciones, "Volver al menú" y quién está conectado; se
 // puede achicar a solo íconos) y un encabezado con el escudo y "Exportar".
 // Adentro de cada sección: KPIs, gráficos y tablas del plantel.
-export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, torneo }) {
-  const [pestana, setPestana] = useState("dashboard");
+//
+// Muestra la división elegida (`division`); si la persona puede mirar más de una, el selector va en el
+// encabezado. La pestaña "Promocional 2026" existe solo en Primera D (`torneo` llega nulo en las demás).
+export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, torneo, divisiones = [], division = null }) {
+  const [elegida, setPestana] = useState("dashboard");
+  const pestanas = torneo ? PESTANAS : PESTANAS.filter((p) => p.id !== "torneo");
+  const pestana = pestanas.some((p) => p.id === elegida) ? elegida : "dashboard";
   // En escritorio, tocar el botón achica la barra a solo íconos; en celular
   // arranca achicada y el botón la despliega (ver el CSS).
   const [alternada, setAlternada] = useState(false);
@@ -46,7 +52,7 @@ export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, t
         <div className={styles.logo}>
           <Image src="/logo_completo.png" alt="Náutico Hacoaj" width={110} height={55} className={styles.logoImagen} priority />
         </div>
-        <div className={cx(styles.sbSub, styles.ocultable)}>Panel técnico · Primera D</div>
+        <div className={cx(styles.sbSub, styles.ocultable)}>Panel técnico · {division?.nombre ?? "Primera D"}</div>
         <button
           type="button"
           className={styles.alternar}
@@ -60,7 +66,7 @@ export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, t
           <span className={styles.ocultable}>Métricas</span>
         </div>
         <nav className={styles.nav} aria-label="Secciones del dashboard">
-          {PESTANAS.map((p) => (
+          {pestanas.map((p) => (
             <button
               key={p.id}
               type="button"
@@ -106,6 +112,7 @@ export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, t
             </div>
           </div>
           <div className={styles.espaciador} />
+          <SelectorDivision divisiones={divisiones} actual={division} claro />
           <button type="button" className={styles.botonExportar} onClick={() => exportarDashboard(jugadores)}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -120,7 +127,7 @@ export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, t
             <FuerzaPlantel jugadores={jugadores} regresionExtra={regresionExtra} posiciones={posiciones} />
           )}
           {pestana === "pliegues" && <PliequesPlantel jugadores={jugadores} posiciones={posiciones} />}
-          {pestana === "torneo" && <TorneoPlantel {...torneo} />}
+          {pestana === "torneo" && torneo && <TorneoPlantel {...torneo} />}
         </div>
       </div>
     </div>

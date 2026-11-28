@@ -30,7 +30,7 @@ function conZoom(v, factor, cx = v.x + v.w / 2, cy = v.y + v.h / 2) {
 //
 // Props:
 //   puntos        [{ nombre, x, y, posicion, activo }] — los inactivos (activo:
-//                 false) se dibujan tenues y sin nombre: solo suman a la tendencia
+//                 false) NO se dibujan: solo suman al cálculo de la recta de tendencia
 //   color         color de los puntos
 //   etiquetaX/Y   títulos de los ejes
 //   decimalesY    decimales de las marcas del eje Y
@@ -65,7 +65,9 @@ export default function Dispersion({
   };
 
   const zoom = (factor) => cambiarVista(conZoom(vistaRef.current, factor));
-  const hayDatos = puntos.length >= 2;
+  const activos = puntos.filter((p) => p.activo);
+  // Hace falta al menos un jugador para mostrar y dos puntos (contando los inactivos) para la recta.
+  const hayDatos = puntos.length >= 2 && activos.length >= 1;
 
   // La ruedita del mouse hace zoom donde está el puntero (y no mueve la página):
   // hace falta un listener "no pasivo", que React no permite con onWheel.
@@ -90,8 +92,9 @@ export default function Dispersion({
     return <div className={styles.sinDatos}>Sin datos suficientes</div>;
   }
 
-  const xs = puntos.map((p) => p.x);
-  const ys = puntos.map((p) => p.y);
+  // Los ejes se ajustan a los jugadores que se ven.
+  const xs = activos.map((p) => p.x);
+  const ys = activos.map((p) => p.y);
   const minX = Math.min(...xs) - 2;
   const maxX = Math.max(...xs) + 2;
   const minY = Math.min(...ys) - margenY;
@@ -101,12 +104,10 @@ export default function Dispersion({
   const px = (v) => PAD.l + ((v - minX) / rangoX) * ANCHO_UTIL;
   const py = (v) => PAD.t + ALTO_UTIL - ((v - minY) / rangoY) * ALTO_UTIL;
 
-  const tendencia = regresionLineal(puntos);
-  const activos = puntos.filter((p) => p.activo);
+  const tendencia = regresionLineal(puntos); // con todos: también los inactivos
   const cantidadEncima = activos.filter((p) => p.y > tendencia.valorEn(p.x)).length;
   const escala = vista.w / ANCHO;
-  // los inactivos van primero, para que queden detrás
-  const ordenados = [...puntos.map((p, i) => ({ ...p, i }))].sort((a, b) => Number(a.activo) - Number(b.activo));
+  const ordenados = activos.map((p, i) => ({ ...p, i }));
 
   const mostrarTip = (contenido, cx, cy) => {
     const rect = svgRef.current.getBoundingClientRect();
@@ -212,7 +213,7 @@ export default function Dispersion({
             const cx = px(p.x);
             const cy = py(p.y);
             const residuo = p.y - tendencia.valorEn(p.x);
-            const radioBase = (p.activo ? 5 : 4) * escala;
+            const radioBase = 5 * escala;
             const resaltado = encima === p.i;
             return (
               <g
@@ -228,33 +229,18 @@ export default function Dispersion({
                   setTip(null);
                 }}
               >
-                {p.activo ? (
-                  <>
-                    <circle
-                      cx={cx.toFixed(1)}
-                      cy={cy.toFixed(1)}
-                      r={(resaltado ? radioBase * 1.6 : radioBase).toFixed(1)}
-                      fill={color}
-                      fillOpacity={resaltado ? 1 : 0.65}
-                      stroke="#fff"
-                      strokeWidth={(1.5 * escala).toFixed(1)}
-                    />
-                    <text x={(cx + 8).toFixed(1)} y={(cy - 5).toFixed(1)} fontSize={(8.5 * escala).toFixed(1)} fill="rgba(0,0,0,.5)" fontFamily="inherit">
-                      {nombreCorto(p.nombre)}
-                    </text>
-                  </>
-                ) : (
-                  <circle
-                    cx={cx.toFixed(1)}
-                    cy={cy.toFixed(1)}
-                    r={(resaltado ? radioBase * 1.6 : radioBase).toFixed(1)}
-                    fill={color}
-                    fillOpacity={resaltado ? 1 : 0.2}
-                    stroke={color}
-                    strokeOpacity="0.3"
-                    strokeWidth="1"
-                  />
-                )}
+                <circle
+                  cx={cx.toFixed(1)}
+                  cy={cy.toFixed(1)}
+                  r={(resaltado ? radioBase * 1.6 : radioBase).toFixed(1)}
+                  fill={color}
+                  fillOpacity={resaltado ? 1 : 0.65}
+                  stroke="#fff"
+                  strokeWidth={(1.5 * escala).toFixed(1)}
+                />
+                <text x={(cx + 8).toFixed(1)} y={(cy - 5).toFixed(1)} fontSize={(8.5 * escala).toFixed(1)} fill="rgba(0,0,0,.5)" fontFamily="inherit">
+                  {nombreCorto(p.nombre)}
+                </text>
               </g>
             );
           })}

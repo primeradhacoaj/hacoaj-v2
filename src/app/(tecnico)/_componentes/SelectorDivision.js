@@ -6,13 +6,13 @@ import styles from "./SelectorDivision.module.css";
 
 // Selector de división (plantel) de la barra superior del panel. Solo aparece si la persona puede mirar más de
 // una división (técnico superior, administrador o un técnico con varias). Al elegir, la pantalla se vuelve a
-// dibujar con los datos de esa división.
-export default function SelectorDivision({ divisiones, actual }) {
+// dibujar con los datos de esa división. `claro`: versión para fondo blanco (encabezado del dashboard).
+export default function SelectorDivision({ divisiones, actual, claro = false }) {
   const [cambiando, iniciar] = useTransition();
   if (!actual || divisiones.length < 2) return null;
 
   return (
-    <label className={styles.selector} data-cambiando={cambiando || undefined}>
+    <label className={`${styles.selector} ${claro ? styles.claro : ""}`} data-cambiando={cambiando || undefined}>
       <span className={styles.oculto}>División</span>
       <select
         value={actual.slug}
