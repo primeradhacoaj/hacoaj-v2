@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icono from "@/components/Icono";
 import { cx } from "@/lib/cx";
-import { crearJugadorInactivo, normalizarNombre } from "@/lib/data/cargarDatos";
+import { crearJugador, normalizarNombre } from "@/lib/data/cargarDatos";
 import { createClient } from "@/lib/supabase/client";
 import styles from "../CargarDatos.module.css";
 
@@ -87,7 +87,7 @@ export function Ventana({ titulo, subtitulo, icono, alCerrar, children }) {
 }
 
 // Buscador de jugador. Se puede elegir CUALQUIER jugador (activo o no). Si lo que se escribió no
-// existe, ofrece crearlo como jugador inactivo (`alCrear` recibe el texto escrito).
+// existe, ofrece crearlo como jugador nuevo (`alCrear` recibe el texto escrito).
 export function SelectorJugador({ jugadores, elegido, alElegir, alQuitar, alCrear }) {
   const [texto, setTexto] = useState("");
   const [abierto, setAbierto] = useState(false);
@@ -181,7 +181,7 @@ export function SelectorJugador({ jugadores, elegido, alElegir, alQuitar, alCrea
 
 const POSICIONES = ["Arquero", "Central", "Lateral", "Volante", "Delantero"];
 
-// Ventana para crear un jugador INACTIVO y sin login. Lo único obligatorio es el nombre y apellido;
+// Ventana para crear un jugador sin login (entra al plantel). Lo único obligatorio es el nombre y apellido;
 // posición, pierna hábil y fecha de nacimiento son opcionales.
 export function NuevoJugador({ nombreInicial, alCancelar, alCreado }) {
   const [nombre, setNombre] = useState(nombreInicial);
@@ -197,7 +197,7 @@ export function NuevoJugador({ nombreInicial, alCancelar, alCreado }) {
 
     setGuardando(true);
     setError("");
-    const resultado = await crearJugadorInactivo(createClient(), { nombre: limpio, posicion, piernaHabil, fechaNacimiento });
+    const resultado = await crearJugador(createClient(), { nombre: limpio, posicion, piernaHabil, fechaNacimiento });
     setGuardando(false);
     if (!resultado.ok) return setError(resultado.error);
     alCreado(resultado.jugador);
@@ -207,7 +207,7 @@ export function NuevoJugador({ nombreInicial, alCancelar, alCreado }) {
     <Ventana
       titulo="Nuevo jugador"
       icono="mas"
-      subtitulo="Se crea como jugador inactivo y sin usuario ni contraseña, solo para poder cargarle datos. Después el administrador le puede dar acceso."
+      subtitulo="Se suma al plantel como jugador, sin usuario ni contraseña, para poder cargarle datos. Después el administrador le puede dar acceso."
       alCerrar={alCancelar}
     >
       <div className={styles.grupo}>

@@ -19,12 +19,12 @@ const playfair = Playfair_Display({
 });
 
 // Todas las pantallas dentro de (tecnico) comparten este layout: solo entran
-// técnico y administrador, y casi todas llevan la barra superior del panel
+// técnico, técnico superior y administrador, y casi todas llevan la barra superior del panel
 // (cuál, lo decide `BarraPanel` según la pantalla).
 export default function TecnicoLayout({ children }) {
   return (
     <div className={`${dmSans.variable} ${playfair.variable} ${styles.zona}`}>
-      <Guardia roles={["tecnico", "administrador"]}>
+      <Guardia roles={["tecnico", "tecnico_superior", "administrador"]}>
         <BarraPanel />
         {children}
       </Guardia>

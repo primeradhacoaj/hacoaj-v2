@@ -11,6 +11,7 @@ export function etiquetaRol(rol) {
   const etiquetas = {
     jugador: "Jugador",
     tecnico: "Cuerpo técnico",
+    tecnico_superior: "Técnico superior",
     administrador: "Administrador",
   };
   return etiquetas[rol] ?? rol;

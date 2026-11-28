@@ -24,6 +24,25 @@ Abrir [http://localhost:3000](http://localhost:3000).
 
 Otros comandos: `npm run build` (compilar) y `npm run lint` (revisar el código).
 
+## Pruebas automatizadas
+
+```bash
+npm test            # unitarias y de integración
+npm run test:watch  # las mismas, repitiéndose al guardar
+npx playwright install chromium  # solo la primera vez
+npm run test:e2e    # recorridos en un navegador real
+```
+
+| Tipo | Carpeta | Qué cubre |
+|---|---|---|
+| Unitarias | `tests/unitarias` | Cálculos de fuerza y pliegues, reglas de carga de partidos, validación de encuestas y notificaciones |
+| Integración | `tests/integracion` | Protección de rutas, API internas y permisos por rol en la base (RLS y funciones) |
+| E2E | `tests/e2e` | Acceso sin sesión y validación del login en Chromium |
+
+Las pruebas **no usan datos reales ni necesitan credenciales**. Las de permisos aplican las migraciones de `supabase/migrations` a una base PostgreSQL temporal en memoria (PGlite), y las E2E apuntan a una dirección de Supabase inexistente.
+
+GitHub Actions las ejecuta en cada push a `main` y en cada pull request (`.github/workflows/pruebas.yml`).
+
 ## Variables de entorno
 
 Las credenciales se guardan en un archivo `.env.local` (no versionado) y, en producción, en las variables de entorno de Vercel. Nunca van en el código.

@@ -2,7 +2,8 @@
 // agregaba como una fila a las hojas de Google Sheets; ahora va a la base.
 //
 // Reciben el cliente de Supabase como primer parámetro (el del servidor para leer la lista, el del
-// navegador para el resto). Quién puede escribir lo decide la RLS: técnico y administrador.
+// navegador para el resto). Quién puede escribir lo decide la RLS: el técnico, solo en sus divisiones;
+// el técnico superior y el administrador, en todas.
 
 function verificar({ data, error }) {
   if (error) throw new Error(error.message);
@@ -66,29 +67,27 @@ export async function obtenerUltimoComentario(supabase, perfilId, tipo) {
   return fila?.comentario?.trim() ?? "";
 }
 
-// Crea un jugador INACTIVO y sin login, para poder cargarle datos aunque no esté en la base.
-// Lo único obligatorio es el nombre; el resto es opcional. Devuelve { ok: true, jugador } o
-// { ok: false, error }.
-export async function crearJugadorInactivo(supabase, { nombre, posicion, piernaHabil, fechaNacimiento }) {
-  const { data, error } = await supabase
-    .from("perfiles")
-    .insert({
+// Crea un jugador sin login, para poder cargarle datos aunque no esté en la base. Entra a la división
+// indicada (por defecto, Primera D), así que queda activo; el técnico solo puede crearlo en una de sus
+// divisiones (lo controla la base). Lo único obligatorio es el nombre; el resto es opcional.
+// Devuelve { ok: true, jugador } o { ok: false, error }.
+export async function crearJugador(supabase, { nombre, posicion, piernaHabil, fechaNacimiento, divisionId = null }) {
+  const { data, error } = await supabase.rpc("crear_jugador_en_division", {
+    p: {
       nombre: nombre.trim().replace(/\s+/g, " "),
-      rol: "jugador",
-      estado: "inactivo",
-      posicion: posicion || null,
-      pierna_habil: piernaHabil || null,
-      fecha_nacimiento: fechaNacimiento || null,
-    })
-    .select("id, nombre")
-    .single();
+      posicion: posicion || "",
+      pierna_habil: piernaHabil || "",
+      fecha_nacimiento: fechaNacimiento || "",
+    },
+    p_division: divisionId,
+  });
 
   if (error) {
     if (error.code === "23505") return { ok: false, error: "Ya existe un jugador con ese nombre" };
-    if (error.code === "42501") return { ok: false, error: "No tenés permiso para crear jugadores" };
+    if (error.code === "42501") return { ok: false, error: "No tenés permiso para crear jugadores en esta división" };
     return { ok: false, error: "No se pudo crear el jugador. Probá de nuevo" };
   }
-  return { ok: true, jugador: { id: data.id, nombre: data.nombre, activo: false, foto: null } };
+  return { ok: true, jugador: { id: data, nombre: nombre.trim().replace(/\s+/g, " "), activo: true, foto: null } };
 }
 
 const MENSAJE_ERROR = "No se pudieron guardar los registros. Revisá los datos e intentá de nuevo";

@@ -36,6 +36,8 @@ const generales = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Las pruebas de navegador compilan aparte para no pisar el `.next` de desarrollo.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {
     return [
       { source: "/:path*", headers: generales },

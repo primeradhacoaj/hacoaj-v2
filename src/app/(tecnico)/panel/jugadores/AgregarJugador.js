@@ -49,7 +49,7 @@ export default function AgregarJugador({ alCerrar, alAgregado }) {
 
   async function guardar() {
     const nombre = valores.nombre.trim();
-    const exigeAcceso = valores.rol === "tecnico" || valores.rol === "administrador";
+    const exigeAcceso = ["tecnico", "tecnico_superior", "administrador"].includes(valores.rol);
     const esStaff = valores.rol === "staff";
     if (!nombre) return setError("El nombre es obligatorio");
     if (!esStaff && exigeAcceso && (!valores.usuario.trim() || !valores.contrasena)) {

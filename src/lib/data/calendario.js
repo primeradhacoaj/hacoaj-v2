@@ -27,9 +27,16 @@ function agregar(eventos, clave, evento) {
 export async function obtenerEventosDelMes(supabase, anio, mes) {
   const eventos = {};
 
-  // Cumpleaños: todas las personas activas con fecha de nacimiento (jugadores, cuerpo técnico y staff).
+  // Cumpleaños: las personas activas (jugadores, técnicos y staff que están en alguna división) con fecha de
+  // nacimiento. El técnico superior y el administrador no tienen cumpleaños en la app. Al técnico la base solo
+  // le deja ver a la gente de sus divisiones.
   const personas = verificar(
-    await supabase.from("perfiles").select("nombre, fecha_nacimiento").eq("estado", "activo").not("fecha_nacimiento", "is", null),
+    await supabase
+      .from("perfiles")
+      .select("nombre, fecha_nacimiento")
+      .eq("estado", "activo")
+      .in("rol", ["jugador", "tecnico", "staff"])
+      .not("fecha_nacimiento", "is", null),
   );
   for (const p of personas) {
     const [, mesNacimiento, dia] = p.fecha_nacimiento.split("-").map(Number);

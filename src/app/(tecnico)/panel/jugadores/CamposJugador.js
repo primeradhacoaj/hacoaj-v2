@@ -8,6 +8,7 @@ const PIERNAS = ["Derecha", "Izquierda", "Ambidiestro"];
 const ROLES = [
   ["jugador", "Jugador"],
   ["tecnico", "Técnico"],
+  ["tecnico_superior", "Técnico superior"],
   ["administrador", "Administrador"],
   ["staff", "Staff"],
 ];
@@ -33,7 +34,7 @@ const iniciales = (nombre) =>
 export default function CamposJugador({ valores, alCambiar, modo, tieneAcceso, rolYEstadoFijos, foto, alElegirFoto }) {
   const cambiar = (campo) => (e) => alCambiar(campo, e.target.value);
   const esStaff = valores.rol === "staff";
-  const exigeAcceso = valores.rol === "tecnico" || valores.rol === "administrador";
+  const exigeAcceso = ["tecnico", "tecnico_superior", "administrador"].includes(valores.rol);
   // Si el valor guardado no está en la lista (dato viejo), igual se muestra.
   const posiciones = valores.posicion && !POSICIONES.includes(valores.posicion) ? [...POSICIONES, valores.posicion] : POSICIONES;
   const piernas = valores.piernaHabil && !PIERNAS.includes(valores.piernaHabil) ? [...PIERNAS, valores.piernaHabil] : PIERNAS;

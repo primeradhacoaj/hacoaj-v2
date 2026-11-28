@@ -5,7 +5,8 @@ import { rpcConSecreto } from "@/lib/rpcConSecreto";
 export const runtime = "nodejs"; // la librería de envío necesita Node
 export const dynamic = "force-dynamic";
 
-// GET /api/cron/cumples → avisa a todos los jugadores activos de quién cumple años hoy (reemplaza a
+// GET /api/cron/cumples → avisa de quién cumple años hoy a sus compañeros de división (y al técnico superior y al
+// administrador) (reemplaza a
 // `cumples.yml` + `/api/check-cumples` de la v1). La llama el cron de Vercel una vez por día (ver `vercel.json`),
 // que manda el encabezado `Authorization: Bearer <CRON_SECRET>`. Sin ese secreto no hace nada.
 //
@@ -24,14 +25,17 @@ export async function GET(request) {
     const hoy = await rpcConSecreto("tareas_cumples_pendientes");
     if (hoy.ya_hecho) return NextResponse.json({ estado: "ya_hecho", fecha: hoy.fecha });
 
-    const { cumpleaneros, destinos } = hoy;
+    // Cada cumpleañero llega con sus destinatarios: los dispositivos de quienes comparten alguna división con él.
+    const nombres = hoy.cumpleaneros.map((c) => c.nombre);
     if (simular) {
-      return NextResponse.json({ estado: "simulacro", fecha: hoy.fecha, cumpleaneros, dispositivos: destinos.length });
+      const dispositivos = hoy.cumpleaneros.reduce((total, c) => total + c.destinos.length, 0);
+      return NextResponse.json({ estado: "simulacro", fecha: hoy.fecha, cumpleaneros: nombres, dispositivos });
     }
 
     const vencidos = new Set();
     let enviados = 0;
-    for (const nombre of cumpleaneros) {
+    for (const { nombre, destinos } of hoy.cumpleaneros) {
+      if (destinos.length === 0) continue;
       const envio = await enviarADispositivos(destinos, {
         titulo: "🎂 ¡Feliz cumpleaños!",
         mensaje: `¡Hoy cumple años ${nombre}! 🥳`,
@@ -44,7 +48,7 @@ export async function GET(request) {
 
     if (vencidos.size > 0) await rpcConSecreto("tareas_quitar_vencidas", { p_endpoints: [...vencidos] });
     await rpcConSecreto("tareas_marcar_hecha", { p_tarea: "cumples" });
-    return NextResponse.json({ estado: "ok", fecha: hoy.fecha, cumpleaneros, enviados, vencidas: vencidos.size });
+    return NextResponse.json({ estado: "ok", fecha: hoy.fecha, cumpleaneros: nombres, enviados, vencidas: vencidos.size });
   } catch (error) {
     console.error("Cron de cumpleaños:", error);
     return NextResponse.json({ error: "No se pudo completar la tarea" }, { status: 500 });
