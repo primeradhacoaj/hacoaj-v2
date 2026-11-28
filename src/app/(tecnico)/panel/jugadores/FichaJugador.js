@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Icono from "@/components/Icono";
 import { cx } from "@/lib/cx";
 import { exportarFichaJugador } from "@/lib/exportarFichaJugador";
+import DivisionesJugador from "./DivisionesJugador";
 import EditarJugador from "./EditarJugador";
 import styles from "./FichaJugador.module.css";
 
@@ -12,6 +13,7 @@ const PESTANAS_BASE = [
   { clave: "fuerza", titulo: "Fuerza" },
   { clave: "pliegues", titulo: "Pliegues" },
   { clave: "pesos", titulo: "Pesos" },
+  { clave: "divisiones", titulo: "Divisiones" },
 ];
 
 // "dd/mm/aaaa" → más nuevo primero.
@@ -28,7 +30,8 @@ function valorOGuion(valor) {
 // Ficha completa de un jugador, copiada de la v1: datos personales y el
 // historial de fuerza, pliegues y pesos, con exportación a Excel. El
 // administrador además puede editar a la persona (y su acceso a la app) y
-// eliminarla.
+// eliminarla. La pestaña "Divisiones" muestra sus períodos en cada división; el
+// técnico superior y el administrador (`puedeMover`) la suman o la sacan de una.
 export default function FichaJugador({
   jugador: j,
   esAdmin,
@@ -38,6 +41,9 @@ export default function FichaJugador({
   onCerrar,
   onGuardado,
   onEliminar,
+  divisiones = [],
+  puedeMover = false,
+  onDivisionCambiada,
 }) {
   const [pestana, setPestana] = useState("info");
   const botonCerrar = useRef(null);
@@ -204,6 +210,15 @@ export default function FichaJugador({
                 ["fecha", "Fecha"],
                 ["peso", "Peso (kg)"],
               ]}
+            />
+          )}
+
+          {pestana === "divisiones" && (
+            <DivisionesJugador
+              jugador={j}
+              divisiones={divisiones}
+              puedeMover={puedeMover}
+              alCambiar={onDivisionCambiada}
             />
           )}
 

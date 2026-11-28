@@ -265,6 +265,18 @@
   white-space: nowrap;
 }
 
+/* Divisiones en las que está hoy (ej. "Primera D · 4ta AFA") */
+.divisiones {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy-mid);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .vacio {
   padding: 60px 20px;
   color: var(--text-mid);

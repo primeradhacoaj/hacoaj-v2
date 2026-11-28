@@ -15,7 +15,16 @@ import styles from "./Jugadores.module.css";
 
 // Gestión de jugadores del panel técnico, copiada de la v1: buscador y
 // filtros, una tarjeta por jugador y, al tocarla, la ficha completa.
-export default function Jugadores({ jugadores, posiciones, historialFuerza, historialPliegues }) {
+// `divisiones`: las que quien mira puede usar; `puedeMover`: técnico superior o administrador (suman o sacan gente
+// de una división desde la ficha).
+export default function Jugadores({
+  jugadores,
+  posiciones,
+  historialFuerza,
+  historialPliegues,
+  divisiones = [],
+  puedeMover = false,
+}) {
   const { sesion } = useSesion();
   const esAdmin = sesion.rol === "administrador";
   const router = useRouter();
@@ -127,6 +136,9 @@ export default function Jugadores({ jugadores, posiciones, historialFuerza, hist
                   <span className={styles.meta}>
                     {[j.posicion, j.piernaHabil, j.edad ? `${j.edad} años` : null].filter(Boolean).join(" · ")}
                   </span>
+                  {j.divisionesActuales.length > 0 && (
+                    <span className={styles.divisiones}>{j.divisionesActuales.join(" · ")}</span>
+                  )}
                 </span>
               </button>
             ))}
@@ -147,6 +159,12 @@ export default function Jugadores({ jugadores, posiciones, historialFuerza, hist
             router.refresh();
           }}
           onEliminar={() => setEliminando(true)}
+          divisiones={divisiones}
+          puedeMover={puedeMover}
+          onDivisionCambiada={(texto) => {
+            mostrar(texto, "exito");
+            router.refresh();
+          }}
         />
       )}
 

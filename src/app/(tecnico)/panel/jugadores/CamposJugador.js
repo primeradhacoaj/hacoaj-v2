@@ -119,6 +119,12 @@ export default function CamposJugador({ valores, alCambiar, modo, tieneAcceso, r
           <option value="activo">Activo</option>
           <option value="inactivo">Inactivo</option>
         </select>
+        {["jugador", "staff", "tecnico"].includes(valores.rol) && (
+          <span className={styles.pista}>
+            Sale de sus divisiones: Inactivo lo saca de todas; Activo, si no está en ninguna, lo suma a Primera D. Para
+            elegir divisiones, usá la pestaña Divisiones.
+          </span>
+        )}
       </div>
       <div />
 

@@ -65,6 +65,24 @@ export async function obtenerJugadoresPanel(supabase, { divisionId = null } = {}
     return consulta;
   });
   const pesos = await leerTodo(() => supabase.from("pesos").select("perfil_id, fecha, peso").order("fecha"));
+  const pertenencias = await leerTodo(() =>
+    supabase
+      .from("division_integrantes")
+      .select("id, perfil_id, division_id, desde, hasta, divisiones(nombre, slug, orden)")
+      .order("desde")
+      .order("id"),
+  );
+  const divisionesDe = new Map();
+  for (const f of pertenencias) {
+    if (!divisionesDe.has(f.perfil_id)) divisionesDe.set(f.perfil_id, []);
+    divisionesDe.get(f.perfil_id).push({
+      divisionId: f.division_id,
+      nombre: f.divisiones?.nombre ?? "",
+      orden: f.divisiones?.orden ?? 0,
+      desde: f.desde,
+      hasta: f.hasta,
+    });
+  }
 
   let enDivision = () => true;
   let estadoDe = (p) => p.estado;
@@ -98,6 +116,12 @@ export async function obtenerJugadoresPanel(supabase, { divisionId = null } = {}
     tieneAcceso: p.auth_user_id !== null,
     esMio: p.auth_user_id !== null && p.auth_user_id === authId,
     peso: ultimoPeso.get(p.id) ?? null,
+    // Períodos en cada división (del más viejo al más nuevo) y las divisiones en las que está hoy.
+    divisiones: divisionesDe.get(p.id) ?? [],
+    divisionesActuales: (divisionesDe.get(p.id) ?? [])
+      .filter((d) => !d.hasta)
+      .sort((a, b) => a.orden - b.orden)
+      .map((d) => d.nombre),
     foto: p.foto_path
       ? supabase.storage.from("avatares").getPublicUrl(p.foto_path).data.publicUrl
       : null,

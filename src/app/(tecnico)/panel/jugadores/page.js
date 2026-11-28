@@ -13,7 +13,7 @@ export const metadata = {
 
 export default async function JugadoresPage() {
   const supabase = await createClient();
-  const { actual } = await obtenerDivisiones();
+  const { actual, divisiones, veTodas } = await obtenerDivisiones();
   // La lista es de la división elegida; el historial de cada ficha es completo (las mediciones son del jugador).
   const [{ jugadores, posiciones }, historialFuerza, historialPliegues] = await Promise.all([
     obtenerJugadoresPanel(supabase, { divisionId: actual?.id ?? null }),
@@ -27,6 +27,8 @@ export default async function JugadoresPage() {
       posiciones={posiciones}
       historialFuerza={historialFuerza}
       historialPliegues={historialPliegues}
+      divisiones={divisiones}
+      puedeMover={veTodas}
     />
   );
 }

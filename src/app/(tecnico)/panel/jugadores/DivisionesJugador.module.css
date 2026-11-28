@@ -1,0 +1,125 @@
+/* Pestaña "Divisiones" de la ficha del jugador (mismo estilo que el resto de la ficha) */
+
+.actual {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.celdaAccion {
+  text-align: right;
+}
+
+.confirmar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.confirmar input,
+.campo input,
+.campo select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.botonSacar,
+.botonCancelar,
+.botonAgregar {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botonSacar {
+  border: 1px solid var(--red-bg);
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.botonCancelar {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-mid);
+}
+
+.botonAgregar {
+  align-self: flex-end;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+}
+
+.botonSacar:disabled,
+.botonAgregar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ayuda,
+.nota {
+  margin-top: 10px;
+  color: var(--text-light);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.agregar {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--off-white);
+}
+
+.tituloAgregar {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+.error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 12.5px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
