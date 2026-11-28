@@ -83,6 +83,10 @@ async function cargarDatos() {
       ('${PERFIL.juvenil}', 'pecho', '2026-03-01', 70),
       ('${PERFIL.exPrimera}', 'pecho', '2025-03-01', 95),
       ('${PERFIL.prueba}', 'pecho', '2003-12-18', 90);
+    insert into public.resistencia_tests (perfil_id, fecha, resultado, nivel, pasada) values
+      ('${PERFIL.schmitt}', '2026-10-19', '18.5', 18, 5),
+      ('${PERFIL.soloPrimera}', '2026-10-19', '17.2', 17, 2),
+      ('${PERFIL.juvenil}', '2026-10-19', '16.9', 16, 9);
     insert into public.wellness (perfil_id, sueno, estres, fatiga, dolor) values
       ('${PERFIL.schmitt}', 7, 3, 4, 2),
       ('${PERFIL.soloPrimera}', 6, 4, 4, 3),
@@ -149,6 +153,18 @@ describe("técnico de 4ta", () => {
     ]);
     expect(ids(tests)).toEqual([PERFIL.schmitt, PERFIL.juvenil].sort());
     expect(ids(wellness)).toEqual([PERFIL.schmitt, PERFIL.juvenil].sort());
+  });
+
+  test("ve el Yo-Yo solo de su gente y no puede cargarle uno a alguien de Primera", async () => {
+    const yoyo = await como(AUTH.tec4ta, (tx) => filas(tx, "select perfil_id from public.resistencia_tests"));
+    expect(ids(yoyo)).toEqual([PERFIL.schmitt, PERFIL.juvenil].sort());
+    await expect(
+      como(AUTH.tec4ta, (tx) =>
+        tx.query("insert into public.resistencia_tests (perfil_id, fecha, resultado) values ($1, '2026-11-01', '18.1')", [
+          PERFIL.soloPrimera,
+        ]),
+      ),
+    ).rejects.toThrow(SIN_PERMISO);
   });
 
   test("le carga un test a Schmitt y al juvenil", async () => {

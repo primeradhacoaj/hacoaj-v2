@@ -3,7 +3,7 @@
 import { cx } from "@/lib/cx";
 import styles from "./Gestion.module.css";
 
-const POSICIONES = ["Arquero", "Central", "Lateral", "Volante", "Mediocampista", "Delantero"];
+const POSICIONES = ["Arquero", "Central", "Lateral", "Volante", "Delantero"];
 const PIERNAS = ["Derecha", "Izquierda", "Ambidiestro"];
 const ROLES = [
   ["jugador", "Jugador"],

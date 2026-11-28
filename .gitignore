@@ -49,8 +49,12 @@ service_account.json
 
 # importación de datos reales: equivalencias de nombres (datos personales) y SQL generado
 /scripts/importar/equivalencias.json
+/scripts/importar/juveniles_decisiones.json
 /scripts/importar/salida/
 /scripts/importar/entradas/
+# creó las cuentas de los juveniles: documenta cómo se armaron las contraseñas iniciales
+/scripts/importar/accesos_juveniles.py
+__pycache__/
 
 # Scraper: carpeta de trabajo (base SQLite, checkpoints y logs de la corrida) y credencial local
 /scraper/trabajo/

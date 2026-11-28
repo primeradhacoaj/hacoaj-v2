@@ -17,7 +17,6 @@ const COLOR_POSICION = {
   Central: "#00296b",
   Lateral: "#ed0992",
   Volante: "#0e8a4f",
-  Mediocampista: "#0e8a4f",
   Delantero: "#c2410c",
 };
 
@@ -55,7 +54,7 @@ export default function DashboardGeneral({ jugadores, posiciones }) {
   const hayCambios = mejorasSent.length + caidasSent.length + mejorasPecho.length + caidasPecho.length > 0;
 
   const distribucion = distribucionPorPosicion(jugadores);
-  const ordenPosiciones = ["Arquero", "Central", "Lateral", "Volante", "Mediocampista", "Delantero"];
+  const ordenPosiciones = ["Arquero", "Central", "Lateral", "Volante", "Delantero"];
   const datosDonut = [...distribucion.entries()]
     .sort(([a], [b]) => ordenPosiciones.indexOf(a) - ordenPosiciones.indexOf(b))
     .map(([etiqueta, valor]) => ({ etiqueta, valor, color: COLOR_POSICION[etiqueta] ?? "#666" }));
