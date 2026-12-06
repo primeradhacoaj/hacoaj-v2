@@ -7,7 +7,7 @@ import MenuItem from "@/components/MenuItem";
 import PerfilChip from "@/components/PerfilChip";
 import SectionLabel from "@/components/SectionLabel";
 import { useSesion } from "@/components/SesionProvider";
-import { AVISO_MIGRANDO, AVISO_PRONTO, MENU_JUGADOR } from "@/lib/menus";
+import { AVISO_MIGRANDO, AVISO_PRONTO, menuJugadorPara, textoPlantel } from "@/lib/menus";
 import { cx } from "@/lib/cx";
 import { useAviso } from "@/lib/useAviso";
 import ItemNotificaciones from "./ItemNotificaciones";
@@ -23,11 +23,11 @@ export default function MenuJugador() {
   return (
     <div className={styles.pagina}>
       <Hero subtitulo="Tu panel personal de rendimiento" />
-      <PerfilChip nombre={sesion.nombre} foto={sesion.foto} detalle="Plantel Primera D" />
+      <PerfilChip nombre={sesion.nombre} foto={sesion.foto} detalle={textoPlantel(sesion.divisiones)} />
 
       <main className={styles.contenido}>
         {/* Por cada sección del menú se dibuja un título y sus opciones */}
-        {MENU_JUGADOR.map((seccion, indice) => (
+        {menuJugadorPara(sesion.divisiones).map((seccion, indice) => (
           <section key={seccion.seccion}>
             <SectionLabel nota={seccion.nota} separada={indice > 0}>
               {seccion.seccion}

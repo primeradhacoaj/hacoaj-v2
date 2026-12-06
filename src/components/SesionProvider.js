@@ -30,7 +30,7 @@ async function cargarPerfil(session) {
   const supabase = createClient();
   const { data: perfil, error } = await supabase
     .from("perfiles")
-    .select("nombre, rol, posicion, pierna_habil, foto_path")
+    .select("id, nombre, rol, posicion, pierna_habil, foto_path")
     .eq("auth_user_id", session.user.id)
     .maybeSingle();
 
@@ -44,6 +44,18 @@ async function cargarPerfil(session) {
     return;
   }
 
+  // Divisiones en las que está hoy (el menú del jugador muestra el Torneo solo a los de Primera D).
+  const { data: pertenencias } = await supabase
+    .from("division_integrantes")
+    .select("divisiones(slug, nombre, orden)")
+    .eq("perfil_id", perfil.id)
+    .is("hasta", null);
+  const divisiones = (pertenencias ?? [])
+    .map((f) => f.divisiones)
+    .filter(Boolean)
+    .sort((a, b) => a.orden - b.orden)
+    .map(({ slug, nombre }) => ({ slug, nombre }));
+
   publicar({
     cargando: false,
     sesion: {
@@ -52,6 +64,7 @@ async function cargarPerfil(session) {
       rol: perfil.rol,
       posicion: perfil.posicion ?? "",
       piernaHabil: perfil.pierna_habil ?? "",
+      divisiones,
       // URL pública de la foto (bucket `avatares`), o null si la persona no tiene
       foto: perfil.foto_path
         ? supabase.storage.from("avatares").getPublicUrl(perfil.foto_path).data.publicUrl
@@ -104,7 +117,8 @@ export function SesionProvider({ children }) {
 }
 
 // Devuelve { sesion, cargando, cerrar() }.
-//   sesion    { usuario, nombre, rol, posicion, piernaHabil, foto } o null si nadie inició sesión
+//   sesion    { usuario, nombre, rol, posicion, piernaHabil, divisiones: [{ slug, nombre }], foto } o null si nadie
+//             inició sesión
 //   cargando  true un instante, hasta saber si hay sesión guardada
 // Iniciar sesión se hace con `iniciarSesion` (src/lib/data/usuarios.js): el
 // provider se entera solo cuando Supabase confirma el login.

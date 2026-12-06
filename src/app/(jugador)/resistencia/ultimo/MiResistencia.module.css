@@ -1,0 +1,53 @@
+/* Escala de la referencia (Insuficiente / Aceptable / Muy bueno) debajo del resultado del Yo-Yo.
+   Mismos colores del semáforo que la fuerza relativa. */
+
+.escala {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tramo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 11px;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.tramo strong {
+  font-size: 11.5px;
+}
+
+.rojo {
+  background: var(--red-soft);
+  color: var(--danger-ink);
+}
+
+.amarillo {
+  background: var(--yellow-soft);
+  color: var(--warning-ink);
+}
+
+.verde {
+  background: var(--green-soft);
+  color: var(--success-ink);
+}
+
+/* El tramo donde cae el resultado */
+.actual {
+  border-color: currentColor;
+  opacity: 1;
+}
+
+.sinPosicion {
+  margin-top: 10px;
+  color: var(--gray-500);
+  font-size: 12.5px;
+  line-height: 1.5;
+}

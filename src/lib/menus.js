@@ -23,6 +23,7 @@ export const AVISO_PRONTO = "Esta sección no está disponible actualmente";
 //   tono    color del recuadro del ícono: "oro" (por defecto) o "navy"
 //   pronto  opción "en desarrollo": etiqueta "Pronto" y estilo apagado
 //   aviso   texto propio para el aviso al tocarla (si no, se usa uno por defecto)
+//   soloPromocional  (sección) solo la ven los jugadores de Primera D, que es la que juega el Promocional
 export const MENU_JUGADOR = [
   {
     seccion: "Evaluaciones físicas",
@@ -45,6 +46,15 @@ export const MENU_JUGADOR = [
         disponible: true,
       },
       {
+        // Estaba en "Próximamente" en la v1; se activó con el Yo-Yo de los juveniles (2026-12-06).
+        id: "resistencia",
+        titulo: "Mi resistencia",
+        descripcion: "Capacidad aeróbica y recuperación",
+        icono: "corazon",
+        href: "/resistencia",
+        disponible: true,
+      },
+      {
         id: "encuestas",
         titulo: "Encuestas",
         descripcion: "Post partido y wellness",
@@ -57,6 +67,7 @@ export const MENU_JUGADOR = [
   {
     seccion: "Torneo",
     nota: "Disponible",
+    soloPromocional: true,
     items: [
       {
         id: "torneo",
@@ -102,19 +113,29 @@ export const MENU_JUGADOR = [
         disponible: false,
         pronto: true,
       },
-      {
-        id: "resistencia",
-        titulo: "Mi resistencia",
-        descripcion: "Capacidad aeróbica y recuperación",
-        icono: "corazon",
-        tono: "navy",
-        href: "#",
-        disponible: false,
-        pronto: true,
-      },
     ],
   },
 ];
+
+// Divisiones que ven lo del Promocional en el menú del jugador: Primera D (la que juega el torneo) y Prueba (la cuenta
+// de prueba muestra cómo ve la app un jugador de Primera).
+const DIVISIONES_PROMOCIONAL = ["primera-d", "prueba"];
+
+export function juegaPromocional(divisiones = []) {
+  return divisiones.some((d) => DIVISIONES_PROMOCIONAL.includes(d.slug));
+}
+
+// Menú del jugador según sus divisiones (sin el Torneo si no está en Primera D).
+export function menuJugadorPara(divisiones = []) {
+  const ve = juegaPromocional(divisiones);
+  return MENU_JUGADOR.filter((seccion) => ve || !seccion.soloPromocional);
+}
+
+// Texto de la tarjeta del jugador: "Plantel Primera D", "Plantel 4ta AFA · 5ta AFA"… (sin Prueba).
+export function textoPlantel(divisiones = []) {
+  const nombres = divisiones.filter((d) => d.slug !== "prueba").map((d) => d.nombre);
+  return `Plantel ${nombres.length ? nombres.join(" · ") : "Primera D"}`;
+}
 
 const MENU_TECNICO = [
   {
@@ -149,6 +170,16 @@ const MENU_TECNICO = [
         tono: "pink",
         href: "/panel/pliegues",
         etiquetas: ["Historial", "Pliegues", "Peso"],
+      },
+      {
+        id: "resistencia",
+        titulo: "Resistencia",
+        descripcion:
+          "Historial de los Yo-Yo de recuperación intermitente del plantel, con la distancia y la referencia por posición.",
+        icono: "corazon",
+        tono: "green",
+        href: "/panel/resistencia",
+        etiquetas: ["Historial", "Yo-Yo", "Resistencia"],
       },
     ],
   },
@@ -331,6 +362,7 @@ export const TODOS_LOS_ACCESOS = [
   { id: "encuestas", titulo: "Encuestas", icono: "encuestas", href: "/panel/encuestas", disponible: true },
   { id: "fuerza", titulo: "Historial fuerza", icono: "fuerza", href: "/panel/fuerza", disponible: true },
   { id: "pliegues", titulo: "Historial pliegues", icono: "ondas", href: "/panel/pliegues", disponible: true },
+  { id: "resistencia", titulo: "Historial resistencia", icono: "corazon", href: "/panel/resistencia", disponible: true },
   { id: "jugadores", titulo: "Jugadores", icono: "usuarios", href: "/panel/jugadores", disponible: true },
   { id: "lesiones", titulo: "Lesiones", icono: "lesiones", href: "/panel/lesiones", disponible: false },
   { id: "calendario", titulo: "Calendario", icono: "calendarioPunto", href: "/panel/calendario", disponible: true },
