@@ -94,7 +94,8 @@ export function cambiarAsistenciaDeGol(cadenas, si, ci, gi, valor) {
 export function cambiarEstadistica(cadenas, si, ci, campo, valor, golesHacoaj) {
   const nuevas = copiar(cadenas);
   const entrada = nuevas[si][ci];
-  entrada[campo] = parseInt(valor, 10) || 0;
+  // Nunca negativo: un -1 descontaría del total y dejaría a otro jugador con más goles que el equipo.
+  entrada[campo] = Math.max(0, parseInt(valor, 10) || 0);
   let error = "";
 
   if (campo === "ta" && entrada.ta) entrada.tr = 0;

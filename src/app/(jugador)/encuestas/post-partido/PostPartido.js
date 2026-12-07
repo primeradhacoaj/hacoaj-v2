@@ -462,7 +462,7 @@ export default function PostPartido() {
           <TituloBloque color="#00296b">Comentarios</TituloBloque>
 
           <TarjetaFormulario>
-            <Pregunta etiqueta="💬 Comentarios para el Chano" opcional>
+            <Pregunta etiqueta="💬 Comentarios para el entrenador" opcional>
               <Campo
                 como="textarea"
                 rows={3}

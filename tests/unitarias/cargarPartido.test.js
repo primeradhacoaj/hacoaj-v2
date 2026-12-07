@@ -118,8 +118,8 @@ describe("goles y asistencias", () => {
     expect(cadenas[0][0].minutoGol).toEqual([""]);
   });
 
-  // Error conocido: un -1 descuenta del total y deja a otro jugador con más goles que el equipo.
-  test.fails("no acepta goles negativos", () => {
+  // Un -1 descontaría del total y dejaría a otro jugador con más goles que el equipo.
+  test("no acepta goles negativos", () => {
     const { cadenas } = cambiarEstadistica(titulares(), 0, 0, "goles", "-1", 2);
     expect(cadenas[0][0].goles).toBe(0);
   });

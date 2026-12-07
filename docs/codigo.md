@@ -19,7 +19,6 @@ src/app/(tecnico)/       rutas del panel (/panel/...). CLAUDE.md propio
 src/app/api/             Route Handlers (tabla en docs/arquitectura.md)
 src/app/login/           login
 src/app/pago/resultado/  retorno público de Mercado Pago
-src/app/componentes/     página temporal de muestra de componentes (para borrar)
 src/app/layout.js        layout raíz: fuente, SesionProvider, Tracker, RegistrarServiceWorker, metadatos PWA
 src/app/page.js          raíz → redirect("/login")
 src/app/manifest.js      manifiesto PWA
@@ -59,7 +58,7 @@ Restricción servidor/cliente:
 | Módulo | Contenido |
 |---|---|
 | `fuerza.js` | Formato, estado de progreso contra el objetivo, diferencia con el test anterior, "nuevas métricas" (localStorage) |
-| `estimacionRm.js` | `estimarRm(vmp, carga)` y `fuerzaRelativa` (tabla VMP→%RM) |
+| `estimacionRm.js` | `estimarRm(tipo, vmp, carga)` y `fuerzaRelativa` (tabla VMP→%RM) |
 | `historialFuerza.js` | Colores y zonas del gráfico de fuerza relativa |
 | `pliegues.js` | Estado de la Σ6 pliegues, texto de diferencia de peso, colores |
 | `resistencia.js` | Yo-Yo IR1: `leerResultado`, `distancia`, `REFERENCIAS`, `clasificar(resultado, posicion)`, `zonasEnMetros` |

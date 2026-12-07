@@ -23,9 +23,10 @@ const VALORES_INICIALES = {
 // Ventana "Agregar jugador" (solo administrador), copiada de la v1. Un jugador puede crearse con o
 // sin acceso a la app; técnico y administrador necesitan usuario y contraseña; el staff no tiene.
 //
-// Props: alCerrar(), alAgregado(nombre)
-export default function AgregarJugador({ alCerrar, alAgregado }) {
-  const [valores, setValores] = useState(VALORES_INICIALES);
+// Props: divisiones [{ id, nombre }], divisionInicial (id de la elegida en el panel), alCerrar(), alAgregado(nombre)
+// Si queda Activo (jugador, staff o técnico), entra a la división elegida en el formulario.
+export default function AgregarJugador({ divisiones = [], divisionInicial = "", alCerrar, alAgregado }) {
+  const [valores, setValores] = useState({ ...VALORES_INICIALES, division: divisionInicial || divisiones[0]?.id || "" });
   const [archivoFoto, setArchivoFoto] = useState(null);
   const [vistaFoto, setVistaFoto] = useState(null);
   const [error, setError] = useState("");
@@ -68,6 +69,7 @@ export default function AgregarJugador({ alCerrar, alAgregado }) {
       posicion: esStaff ? "" : valores.posicion,
       pierna_habil: esStaff ? "" : valores.piernaHabil,
       fecha_nacimiento: valores.fechaNacimiento,
+      division: valores.division,
       usuario: esStaff ? "" : valores.usuario,
       contrasena: esStaff ? "" : valores.contrasena,
     });
@@ -106,6 +108,7 @@ export default function AgregarJugador({ alCerrar, alAgregado }) {
               valores={valores}
               alCambiar={cambiar}
               modo="agregar"
+              divisiones={divisiones}
               foto={{ url: vistaFoto }}
               alElegirFoto={elegirFoto}
             />

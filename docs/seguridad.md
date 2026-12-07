@@ -34,6 +34,11 @@ Si una clave se sube por error, se considera comprometida: hay que revocarla y g
 - Tarjeta de Jugadores: "Sin acceso a la app" (`accesoBloqueado` en `obtenerJugadoresPanel`).
 - Pruebas: `tests/integracion/bloquearAcceso.test.js`.
 
+## Decisiones del usuario (2026-12-07)
+
+- **Nivel de riesgo aceptado:** la app no maneja datos críticos. Las contraseñas iniciales de los juveniles (definidas por el usuario) no se obligan a cambiar; cada uno puede cambiarla desde Ajustes si quiere. No proponer de nuevo forzar el cambio.
+- **Un solo administrador** (el usuario). Si pierde su contraseña, se restablece a mano en Supabase (Authentication → Users). No crear otra cuenta de administrador sin que lo pida.
+
 ## Pendiente (lo hace el usuario)
 
 - Supabase → Authentication → Sign In / Providers: apagar "Allow new users to sign up" (`disable_signup` hoy está en `false`). No afecta a la app. Comprobarlo con `GET /auth/v1/settings`.

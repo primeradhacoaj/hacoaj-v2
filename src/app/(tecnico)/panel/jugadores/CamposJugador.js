@@ -32,10 +32,22 @@ const iniciales = (nombre) =>
 //   rolYEstadoFijos  no se puede cambiar el rol ni el estado (es la propia cuenta)
 //   foto           { url, nombre } para la vista previa
 //   alElegirFoto   (archivo) => void
-export default function CamposJugador({ valores, alCambiar, modo, tieneAcceso, rolYEstadoFijos, foto, alElegirFoto }) {
+//   divisiones     (agregar) [{ id, nombre }] para elegir en qué división entra (valores.division)
+export default function CamposJugador({
+  valores,
+  alCambiar,
+  modo,
+  tieneAcceso,
+  rolYEstadoFijos,
+  foto,
+  alElegirFoto,
+  divisiones = [],
+}) {
   const cambiar = (campo) => (e) => alCambiar(campo, e.target.value);
   const esStaff = valores.rol === "staff";
   const exigeAcceso = ["tecnico", "tecnico_superior", "administrador"].includes(valores.rol);
+  // Técnico superior y administrador no pertenecen a divisiones (ven todas).
+  const enDivisiones = ["jugador", "staff", "tecnico"].includes(valores.rol);
   // Si el valor guardado no está en la lista (dato viejo), igual se muestra.
   const posiciones = valores.posicion && !POSICIONES.includes(valores.posicion) ? [...POSICIONES, valores.posicion] : POSICIONES;
   const piernas = valores.piernaHabil && !PIERNAS.includes(valores.piernaHabil) ? [...PIERNAS, valores.piernaHabil] : PIERNAS;
@@ -120,14 +132,28 @@ export default function CamposJugador({ valores, alCambiar, modo, tieneAcceso, r
           <option value="activo">Activo</option>
           <option value="inactivo">Inactivo</option>
         </select>
-        {["jugador", "staff", "tecnico"].includes(valores.rol) && (
+        {modo === "editar" && ["jugador", "staff", "tecnico"].includes(valores.rol) && (
           <span className={styles.pista}>
             Sale de sus divisiones: Inactivo lo saca de todas; Activo, si no está en ninguna, lo suma a Primera D. Para
             elegir divisiones, usá la pestaña Divisiones.
           </span>
         )}
       </div>
-      <div />
+      {modo === "agregar" && enDivisiones && valores.estado === "activo" && divisiones.length > 0 ? (
+        <div className={styles.campo}>
+          <label htmlFor="jug-division">División</label>
+          <select id="jug-division" value={valores.division} onChange={cambiar("division")}>
+            {divisiones.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.nombre}
+              </option>
+            ))}
+          </select>
+          <span className={styles.pista}>Entra a esta división desde hoy. Para sumarlo a otra, usá la pestaña Divisiones.</span>
+        </div>
+      ) : (
+        <div />
+      )}
 
       {!esStaff && (
         <div className={styles.acceso}>

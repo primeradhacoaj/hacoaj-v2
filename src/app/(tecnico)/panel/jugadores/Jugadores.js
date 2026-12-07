@@ -24,6 +24,7 @@ export default function Jugadores({
   historialPliegues,
   divisiones = [],
   puedeMover = false,
+  divisionActualId = "",
 }) {
   const { sesion } = useSesion();
   const esAdmin = sesion.rol === "administrador";
@@ -171,6 +172,8 @@ export default function Jugadores({
 
       {agregando && (
         <AgregarJugador
+          divisiones={divisiones}
+          divisionInicial={divisionActualId}
           alCerrar={cerrarAgregar}
           alAgregado={(nombre, extra) => {
             setAgregando(false);

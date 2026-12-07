@@ -16,7 +16,7 @@ Pensado para escritorio, usable en celular. Usa **DM Sans + Playfair Display**, 
 | Dirección | Quién | Notas |
 |---|---|---|
 | `/panel` | Todos | `PanelTecnico.js` (menú, accesos rápidos) |
-| `/panel/jugadores` | Todos; editar/agregar/eliminar solo admin; mover de división superior y admin | Ficha con pestañas Información / Fuerza / Pliegues / Pesos / Divisiones / Editar. Editar incluye "Puede entrar a la app" (bloquear acceso, `cambiar_acceso`). `src/lib/data/plantel.js`, `gestionJugadores.js`, `moverIntegrantes.js` |
+| `/panel/jugadores` | Todos; editar/agregar/eliminar solo admin; mover de división superior y admin | Ficha con pestañas Información / Fuerza / Pliegues / Pesos / Divisiones / Editar. Agregar pide la división. Editar incluye "Puede entrar a la app" (bloquear acceso, `cambiar_acceso`). `src/lib/data/plantel.js`, `gestionJugadores.js`, `moverIntegrantes.js` |
 | `/panel/analisis` | Todos | Tiene su propio `CLAUDE.md` |
 | `/panel/fuerza`, `/panel/pliegues`, `/panel/resistencia` | Todos | Historiales del plantel con `TablaHistorialPlantel` |
 | `/panel/encuestas/...` | Todos | `panel/encuestas/_componentes/` (`VisorEncuesta`, `ValorEscala`, `MarcoEncuesta`). "Visto" se guarda por navegador (`useVistas`) |

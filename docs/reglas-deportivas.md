@@ -1,12 +1,21 @@
-# Dominio: reglas de mediciones, encuestas y partidos
+# Reglas deportivas: mediciones, encuestas y partidos
 
-Reglas acordadas con el usuario. Cada una indica dónde está implementada. Si se cambia una regla, cambiar el código, su prueba y este documento.
+Reglas acordadas con el usuario y el cuerpo técnico. Cada una indica dónde está implementada.
+
+**Fuente de verdad: el código.** No hay archivos `.csv` ni planillas que la app lea en tiempo de ejecución: las tablas que venían en archivos se copiaron dentro de módulos JS. Este documento las describe y dice dónde están. Si se cambia una regla, cambiar el código, su prueba y este documento.
+
+| Tabla / referencia | Origen | Dónde vive hoy |
+|---|---|---|
+| VMP → % del RM (sentadilla y pecho) | `static/estimacion_rm.csv` de la v1 | `TABLA` en `src/lib/estimacionRm.js` |
+| Objetivos de fuerza relativa | Decisión del cuerpo técnico (v1) | `TIPOS` en `src/lib/historialFuerza.js` |
+| Referencias del Yo-Yo por posición | Excel de evaluaciones del DT de juveniles | `REFERENCIAS` en `src/lib/resistencia.js` |
+| Rangos de la Σ6 pliegues | Decisión del cuerpo técnico (v1) | `estadoPliegues` en `src/lib/pliegues.js` |
 
 ## Reglas generales
 
 | Regla | Implementación |
 |---|---|
-| Bloque de comentario del entrenador: título `Comentario del Chano` (fuerza, pliegues) o `Comentario del entrenador` (resistencia). Vacío → `No se agregó ningún comentario.` Nunca mostrar errores técnicos ahí | `src/components/CommentBox.js` (prop `titulo`) |
+| Bloque de comentario: título `Comentario del entrenador` en todas las pantallas (fuerza, pliegues, resistencia; decidido 2026-12-07, antes decía "Comentario del Chano"). En la encuesta post partido: "Comentarios para el entrenador". Vacío → `No se agregó ningún comentario.` Nunca mostrar errores técnicos ahí | `src/components/CommentBox.js` (prop `titulo`) |
 | Datos vacíos: mensaje claro, no romper la pantalla, no convertir vacío a número | `aNumero()` en `src/lib/fuerza.js`, `SinDatos`, `PanelVacio` |
 | Un registro por persona + tipo + día; cargar otro ese día lo reemplaza | Restricciones `unique` en `fuerza_tests`, `pliegues`, `pesos`, `resistencia_tests` |
 | Año de nacimiento 1900 = desconocido: vale día/mes para cumpleaños, no se calcula edad | `calcularEdad` en `src/lib/torneo.js`, ficha de Jugadores |
@@ -17,12 +26,12 @@ Reglas acordadas con el usuario. Cada una indica dónde está implementada. Si s
 
 - Tests: press de pecho (`tipo = 'pecho'`) y sentadilla (`tipo = 'sentadilla'`) en `fuerza_tests`.
 - Métricas: VMP (velocidad media propulsiva, m/s, 2 decimales, `numeric(4,2)`), carga (kg), RM estimado y fuerza relativa = RM / peso corporal.
-- RM: `estimarRm(vmp, carga)` en `src/lib/estimacionRm.js` (tabla VMP → %RM). Si la VMP queda fuera de la tabla, no hay RM. El máximo de la tabla es VMP 1,13.
-- Objetivos de fuerza relativa: **pecho 1.3, sentadilla 1.8** (rango de referencia 1.8–2.0). Están en `src/lib/historialFuerza.js` (`TIPOS[].objetivo`).
+- RM: `estimarRm(tipo, vmp, carga)` en `src/lib/estimacionRm.js`. Busca en `TABLA` (13 filas, del 40 % al 100 % del RM, con la VMP esperada para sentadilla y para pecho), interpola entre dos filas y calcula RM = carga / porcentaje. **Fuera del rango usa el extremo más cercano:** VMP mayor que la máxima (sentadilla 1,28; pecho 1,13) → se toma 40 % (RM = carga / 0,4); VMP menor que la mínima → 100 %. Por eso los pechos juveniles con VMP > 1,13 se importaron **sin** RM a propósito (el cálculo daría un RM inflado); si se cargan desde Cargar datos, la app sí estimaría ese RM (ver `docs/pendientes.md`).
+- Objetivos de fuerza relativa: **pecho 1.3, sentadilla 1.8** (rango de referencia 1.8–2.0). Están en `src/lib/historialFuerza.js` (`TIPOS[].objetivo`). **Iguales para todas las divisiones** (decidido por ahora; preguntar al DT si los juveniles deberían tener otros: ver `docs/pendientes.md`).
 - Estado contra el objetivo (`estadoProgreso(ratio)` en `src/lib/fuerza.js`):
   - ratio ≥ 1: verde, "Objetivo alcanzado".
   - ratio ≥ 0.8: amarillo, "Cerca del objetivo".
-  - Menos: rojo.
+  - Menos: rojo, "Todavía podés mejorar".
   - El texto y la barra tienen que coincidir con esto.
 - Variación contra el test anterior: `diferencia`. Cargas de trabajo sugeridas: 60 / 75 / 80 % del RM.
 - "Nuevas métricas": localStorage `fuerza_seen_pecho` / `fuerza_seen_sent`.
@@ -30,8 +39,10 @@ Reglas acordadas con el usuario. Cada una indica dónde está implementada. Si s
 ## Pliegues y peso
 
 - `pliegues`: peso, 6 pliegues individuales (opcionales) y su sumatoria, talla (cm), IMC (columna calculada). `pesos`: pesajes sueltos.
-- Sumatoria de 6 pliegues (`estadoPliegues` en `src/lib/pliegues.js`): **< 50 mm bueno, 50–60 regular, > 60 alto**.
+- Sumatoria de 6 pliegues (`estadoPliegues` en `src/lib/pliegues.js`): **< 50 mm bueno, 50–60 regular, > 60 alto**. Igual para todas las divisiones (decidido por ahora).
+- **Peso ideal:** lo define el entrenador (Chano) por persona. Se guarda en la base en `pliegues.peso_ideal`, en cada medición de pliegues (la pantalla usa el de la última). No se calcula. Hoy no hay pantalla para cargarlo: entró con la importación de la v1 (ver `docs/pendientes.md`).
 - El dashboard de análisis usa pliegues y peso solo del año en curso (`delAnioActual` en `src/lib/analisisPlantel.js`).
+- Medición vencida (alerta del dashboard): sentadilla o pecho sin medir hace más de 2 meses (`medicionesVencidas`, `DOS_MESES_MS` en `src/lib/analisisPlantel.js`). Mismo plazo para todas las divisiones.
 - No mostrar la misma métrica dos veces en una pantalla.
 
 ## Resistencia: Yo-Yo IR1 (`src/lib/resistencia.js`)
@@ -42,6 +53,7 @@ Reglas acordadas con el usuario. Cada una indica dónde está implementada. Si s
   - Pasadas por nivel: 5→1, 9→1, 11→2, 12→3, 13→4, ≥14→8. Ejemplos: 16.8 = 1400 m; 18.7 = 2000 m.
   - Una pasada inexistente se normaliza: "16.9" = "17.1"; "17.0" = "16.8".
   - Los metros no están confirmados por el DT (ver `docs/pendientes.md`).
+- Por ahora solo hicieron el Yo-Yo los juveniles; Primera todavía no. Si Primera lo hace, decidir con el usuario qué referencia usa.
 - Semáforo por posición (`REFERENCIAS`, `clasificar(resultado, posicion)`), con la referencia del Excel del DT:
   - Arquero → Arqueros, Central → Marcadores centrales, Lateral → Laterales, Volante → Volantes centrales, Delantero → Centrodelanteros.
   - Arqueros: 17.4 = Aceptable, Muy bueno desde 17.5.
@@ -68,7 +80,7 @@ Reglas acordadas con el usuario. Cada una indica dónde está implementada. Si s
 - Tarjeta: amarilla o roja, no las dos.
 - Quien entra juega los minutos que quedan del partido (`minutoDeIngreso`).
 - Minuto del gol opcional (vacío = desconocido = `null`).
-- **Error conocido:** `cambiarEstadistica` acepta goles negativos. Tiene una prueba `test.fails` en `tests/unitarias/cargarPartido.test.js`; al corregirlo, pasarla a `test`.
+- Ningún número (goles, asistencias, tarjetas, minutos) puede ser negativo: `cambiarEstadistica` lo lleva a 0 (corregido 2026-12-07; antes un -1 dejaba a otro jugador con más goles que el equipo).
 - Formaciones: definidas solo en `src/lib/formaciones.js`.
 
 ## Torneo (datos del scraper)

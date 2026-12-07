@@ -154,7 +154,7 @@ function Contenido({ sesion, tests }) {
         )}
       </div>
 
-      <CommentBox titulo="Comentario del entrenador" items={[{ texto: ultimo?.comentario }]} />
+      <CommentBox items={[{ texto: ultimo?.comentario }]} />
 
       <Glosario items={GLOSARIO_RESISTENCIA} />
     </>

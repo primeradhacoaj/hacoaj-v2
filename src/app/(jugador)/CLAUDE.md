@@ -1,6 +1,6 @@
 # Pantallas del jugador
 
-Mobile-first (480 px). Diseño: ver `docs/diseno.md`. Reglas de cada medición: `docs/dominio.md`.
+Mobile-first (480 px). Diseño: ver `docs/diseno.md`. Reglas de cada medición: `docs/reglas-deportivas.md`.
 
 ## Qué hay
 

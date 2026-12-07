@@ -10,12 +10,34 @@
 
 ## Sistema (zona del jugador y pantallas generales)
 
-- Encabezado azul con degradé y esquinas redondeadas, tarjetas blancas de radio 18 px y sombras suaves. Fondo `#f8f9fa`, azul navy institucional.
+- Encabezado azul con degradé y esquinas redondeadas, tarjetas blancas (`--radius-card` 18 px, `--shadow-card`), fondo `--bg`, azul navy institucional.
 - Mediciones: semáforo verde/amarillo/rojo (`InsigniaEstado`), tarjetas de métricas (`Baldosa`) y barras de progreso.
 - Tipografía: Plus Jakarta Sans (`--font-sans`).
 - **Dorado solo como acento puntual** (un punto, una letra, un subrayado). Nunca en fondos grandes ni en botones.
 - Íconos: SVG propios (`Icono`), dentro de un recuadro dorado en el menú.
 - Gráficos de fuerza: pecho azul `--blue-600`, sentadilla dorado `#c9a83e`.
+
+## Textos
+
+- **Todos los textos de la app van en voseo rioplatense** ("podés", "tenés", "Todavía podés mejorar"), nunca "tú/puedes" (decidido 2026-12-07).
+- Todas las divisiones se ven igual (mismos colores, escudo y textos). Pendiente: el usuario puede querer algo propio por división más adelante (ver `docs/pendientes.md`).
+
+## Tokens (`src/app/globals.css`, `:root`)
+
+| Familia | Variables | Uso |
+|---|---|---|
+| Azul institucional | `--navy-950` … `--navy-50` (principal `--navy-900` #00296b) | Encabezados, botones, links |
+| Dorado | `--gold-500` #c9a83e, `--gold-400`, `--gold-100` | Solo acentos puntuales |
+| Superficies | `--bg` #f4f6fb, `--surface`, `--line`, `--line-2` | Fondo, tarjetas, bordes |
+| Texto | `--ink-900`, `--ink-700`, `--ink-500`, `--ink-400` | Jerarquía de texto |
+| Semáforo | `--success*`, `--warning*`, `--danger*` (`-soft` fondo, `-ink` texto) | Estados de métricas |
+| Torneo | `--win*`, `--loss*`, `--amber*` | Resultados y tarjetas |
+| Forma | `--radius-card`, `--radius-tile`, `--radius-pill`, `--shadow-card`, `--shadow-hero` | |
+| Anchos | `--width-jugador` 480px, `--width-tecnico` 1200px, `--safe-*` (notch) | |
+
+Las pantallas de mediciones usan además `--blue-*` y `--gray-*` (definidas en `PantallaDatos.module.css`), y el panel sus propias variables en `src/app/(tecnico)/layout.module.css` (`--gold`, `--green`, `--red`, `--yellow`, `--navy-mid`…). Hay algunos colores literales heredados en gráficos (por ejemplo `#ef4444`, `#c9a83e`): no agregar nuevos.
+
+Imágenes del club en `public/`: `escudo.png`, `logo_completo.png`, `torneo_amateur.png` (login), `icons/` (PWA).
 
 ## Zonas con estilo propio
 

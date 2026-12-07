@@ -178,7 +178,7 @@ function Graficos({ tipo, cambiarTipo, registros, alSeleccionar }) {
         <div className={styles.leyenda}>
           <span style={{ color: "#10b981" }}>● Objetivo cumplido</span>
           <span style={{ color: "#f59e0b" }}>● Cerca del objetivo</span>
-          <span style={{ color: "#ef4444" }}>● Aún puedes mejorar</span>
+          <span style={{ color: "#ef4444" }}>● Todavía podés mejorar</span>
         </div>
         <GraficoLinea
           registros={registros}

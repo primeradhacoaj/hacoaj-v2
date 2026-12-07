@@ -11,7 +11,7 @@
 - **Suscribirse:** el jugador desde Ajustes → Notificaciones; el técnico y el administrador desde Configuración → "Recibir avisos en este dispositivo". Lógica en `src/lib/push.js` y `src/lib/useNotificacionesPush.js`. Tabla `push_suscripciones`: cada persona ve solo las suyas, y el alta y la baja van por funciones SQL. Al cerrar sesión se da de baja el dispositivo.
 - **Enviar:** `/panel/notificaciones` (técnico y administrador) y el interruptor "Notificar a los jugadores" de Cargar datos. `POST /api/push/enviar` → `src/lib/pushServidor.js` (`web-push`). Los destinatarios los entrega la función SQL `push_destinatarios` (solo cuerpo técnico, filtrada por división). Los dispositivos vencidos (404/410) se borran solos.
 - **Claves VAPID** nuevas (las de la v1 estaban expuestas). La pública está en `src/lib/push.js`; la privada solo en variables de entorno. Si cambia el dominio de producción, todos tienen que volver a activar los avisos. En iPhone solo funciona con la app instalada (iOS 16.4+).
-- Falta probarlo en un celular real.
+- Verificado en celulares reales por el usuario (2026-12-07): se reciben.
 
 ## Aviso diario de cumpleaños (cron)
 
@@ -20,6 +20,7 @@
 - `?simular=1` muestra a quién avisaría sin enviar.
 - Para cambiar el secreto: generar uno nuevo, guardar su sha256 en `private.secretos_tareas` (nombre `cron`) y actualizar `CRON_SECRET` en Vercel y `.env.local`.
 - A quién se saluda: ver "Cumpleaños" en `docs/divisiones.md`.
+- Funciona en producción (confirmado por el usuario, 2026-12-07).
 
 ## Cobros con Mercado Pago (solo administrador)
 
@@ -34,10 +35,11 @@
 
 ## Scraper del torneo
 
-Ver `scraper/LEEME.md`. En resumen: GitHub Actions (`scraper-liga.yml` ~05:07 y `scraper-sintesis.yml` ~06:13, hora de Argentina) baja soloascenso y escribe en las tablas `torneo_*` en una transacción, con un usuario de base propio (`scraper`) que solo toca el torneo. Necesita el secreto `SCRAPER_DB_URL` en GitHub (pendiente de cargar por el usuario). Queda en GitHub Actions porque tarda demasiado para una función de Vercel.
+Ver `scraper/LEEME.md`. En resumen: GitHub Actions (`scraper-liga.yml` ~05:07 y `scraper-sintesis.yml` ~06:13, hora de Argentina) baja soloascenso y escribe en las tablas `torneo_*` en una transacción, con un usuario de base propio (`scraper`) que solo toca el torneo. El secreto `SCRAPER_DB_URL` está cargado en GitHub y funciona (verificado 2026-12-07). **GitHub atrasa mucho estos cron:** programados ~05:07, en la práctica corren entre las 02:00 y las 14:00 (hora argentina). Para ver si corrió: `gh run list --workflow scraper-liga.yml`. Queda en GitHub Actions porque tarda demasiado para una función de Vercel.
 
 ## Tracker de visitas y Analytics
 
 - `src/components/Tracker.js` (en el layout raíz) guarda cada visita en `page_views` con `fetch` + `keepalive` y el token de la sesión. No mide `/login`, `/` ni visitas de menos de 1 segundo.
 - La base completa usuario y rol sola y la RLS exige que coincidan.
 - `/panel/analytics` (solo administrador) lee las últimas 2000 visitas, sin contar las del administrador.
+- Hoy el usuario casi no lo usa; se deja como está (no invertir en mejorarlo sin que lo pida).

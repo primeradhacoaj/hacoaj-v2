@@ -37,7 +37,7 @@ El DT de juveniles mandó evaluaciones, y la app pasó de un plantel a varios. L
 - Etapa 3, Dashboard por división (los inactivos dejan de dibujarse como puntos, pero siguen sumando a la tendencia).
 - Etapa 4, mover integrantes desde Jugadores (pestaña Divisiones).
 - **Importación de juveniles** (2026-11-28, `scripts/importar/juveniles.py`): 37 personas nuevas, 17 que ya estaban, 59 tests de fuerza, 46 pesajes y 31 Yo-Yo. Después se crearon 41 cuentas (más una el 2026-12-06 al corregir un renglón confundido del Excel). Reglas en `scripts/importar/CLAUDE.md`.
-- **Resistencia** (2026-12-06): pantallas del Yo-Yo para el jugador (Mi resistencia) y para el panel. Reglas en `docs/dominio.md`.
+- **Resistencia** (2026-12-06): pantallas del Yo-Yo para el jugador (Mi resistencia) y para el panel. Reglas en `docs/reglas-deportivas.md`.
 - **Torneo solo para Primera D** en el menú del jugador (2026-12-06).
 
 ## 5. Reorganización de la documentación (2026-12-07)
@@ -45,3 +45,5 @@ El DT de juveniles mandó evaluaciones, y la app pasó de un plantel a varios. L
 El `CLAUDE.md` único (más de 300 líneas, con historia mezclada con reglas) se dividió en un `CLAUDE.md` general con un mapa, `docs/` por tema y un `CLAUDE.md` por carpeta. Motivo: que otro Claude u otra computadora puedan seguir el proyecto sin depender de la memoria local ni de chats anteriores.
 - Mismo día: el usuario decidió que la v2 es la versión original (la v1 queda como backup para diagnosticar errores), que la materia ya no condiciona decisiones, que toda la documentación se escribe para que la lea una IA, que Mercado Pago se va a sacar más adelante y que por ahora no se arma un respaldo de la base.
 - **Bloquear el acceso** (2026-12-07): interruptor "Puede entrar a la app" en Jugadores → Editar, independiente de Activo/Inactivo, para quien deja el club (no se borra nada). Ver `docs/seguridad.md`.
+- **Reglas para juveniles** (2026-12-07): mismos objetivos de fuerza, rangos de pliegues y plazo de 2 meses que Primera (pendiente confirmar con el DT). El título "Comentario del Chano" pasó a "Comentario del entrenador" en todas las pantallas. Textos en voseo ("Aún puedes mejorar" → "Todavía podés mejorar").
+- **Limpieza de pendientes** (2026-12-07): "Agregar jugador" ahora pide la división; Cargar partido no acepta números negativos; se borró la página de muestra `/componentes`. La cuenta `hacoaj` se mantiene: es la que se usa para mostrarle la app a otros.

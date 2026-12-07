@@ -40,6 +40,7 @@ Funciones de la base que resuelven esto (en `private`): `divisiones_visibles`, `
 - **Dashboard de análisis:** los jugadores son los que están hoy. Cada medición cuenta si se hizo estando en la división. En Primera D, la línea de tendencia (`regresionExtra`) suma a los que ya no están, pero no se dibujan como puntos. En juveniles no suma a nadie. Cada punto es el **promedio** de los tests del jugador que cuentan.
 - **Promocional 2026 / Torneo / Cargar partido:** solo Primera D (`soloPrimera` en el menú del panel). En el menú del jugador, la sección Torneo (`soloPromocional`) la ven solo los de Primera D y la cuenta de prueba.
 - **Cargar datos:** jugadores de la división elegida. El técnico superior y el administrador ven además a los inactivos. "Nuevo jugador" (`crear_jugador_en_division`) entra a la división elegida y queda activo.
+- **Agregar jugador (panel, administrador):** el formulario pide la división (por defecto, la elegida en el panel) para jugador, staff y técnico activos; `agregar_jugador` recibe `p ->> 'division'` (migración `20261207130000_agregar_jugador_division.sql`).
 - **Enviar notificación:** "Todos" = los de la división elegida.
 - **Cumpleaños:** cumplen solo quienes están en alguna división (no Prueba). A cada cumpleañero lo saludan quienes comparten división con él, más el técnico superior y el administrador. Su propio cumpleaños no se muestra. El calendario muestra los de todas las divisiones que la persona puede mirar.
 
@@ -51,7 +52,7 @@ Funciones de la base que resuelven esto (en `private`): `divisiones_visibles`, `
 
 ## División Prueba
 
-Para la cuenta de prueba del club (usuario `hacoaj`, datos inventados para ver la app como jugador). Solo la ve el administrador. No cuenta para cumpleaños ni avisos, y en Cobros y Cargar datos no muestra a nadie. Quedan excepciones viejas por `usuario = 'hacoaj'` en el código; no molestan.
+Para la cuenta de prueba del club (usuario `hacoaj`, "Primera Hacoaj", datos inventados). **Se usa para mostrar la app a quien la quiere conocer** (por ejemplo, un dirigente): entra con esa cuenta y la ve como un jugador de Primera (incluido el Torneo). Por eso esa cuenta no se borra ni se bloquea. Solo el administrador ve la división Prueba. No cuenta para cumpleaños ni avisos, y en Cobros y Cargar datos no muestra a nadie. Además, el código la excluye por usuario (`usuario !== "hacoaj"`) en `plantel.js` (dashboard), `analisisTorneo.js`, `cargarDatos.js` y `partidos.js` (opciones de Cargar partido). Esas exclusiones son necesarias: no quitarlas.
 
 ## Receta: sumar una división nueva
 
@@ -72,7 +73,7 @@ Tabla `public.divisiones` (`slug` único, `nombre` único, `orden` para ordenar 
 - `src/lib/data/divisiones.js`: `SLUG_PRIMERA` → `actual.esPrimera`. De ahí dependen `filtroParaDivision` (`src/lib/data/periodosDivision.js`), `obtenerJugadoresConHistorial` (`src/lib/data/plantel.js`, `regresionExtra`), el dashboard (`panel/analisis/page.js`, pestaña Promocional) y el menú del panel (`menuTecnicoParaRol`, `soloPrimera`).
 - Calendario (partidos de Hacoaj): `panel/calendario/page.js` y `src/app/api/calendario/route.js` comparan contra `SLUG_PRIMERA`.
 - Menú del jugador: `DIVISIONES_PROMOCIONAL` en `src/lib/menus.js`.
-- SQL con `'primera-d'` literal (migración `20261127120100_divisiones.sql`): `private.ajustar_divisiones_por_estado` (Activo sin división → Primera D), `crear_jugador_en_division` (división por defecto), `private.perfil_de_jugador_torneo` (los creados desde Cargar partido quedan con un período cerrado en Primera D). `agregar_jugador` y `editar_jugador` llegan a Primera D a través de `ajustar_divisiones_por_estado`.
+- SQL con `'primera-d'` literal (migración `20261127120100_divisiones.sql`): `private.ajustar_divisiones_por_estado` (Activo sin división → Primera D), `crear_jugador_en_division` (división por defecto), `private.perfil_de_jugador_torneo` (los creados desde Cargar partido quedan con un período cerrado en Primera D). `editar_jugador` y `agregar_jugador` (cuando no se elige división) llegan a Primera D a través de `ajustar_divisiones_por_estado`.
 - La forma prolija sería una columna (por ejemplo, `divisiones.cuenta_historicos boolean`) en lugar del slug. Preguntar antes.
 
 Referencias a `'prueba'` (para cambiar algo de la división Prueba): `SLUG_PRUEBA` en `src/lib/data/divisiones.js`, `src/lib/menus.js`, `src/lib/data/calendario.js` y la migración `20261127130000_division_prueba.sql`.

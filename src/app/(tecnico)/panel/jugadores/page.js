@@ -29,6 +29,7 @@ export default async function JugadoresPage() {
       historialPliegues={historialPliegues}
       divisiones={divisiones}
       puedeMover={veTodas}
+      divisionActualId={actual?.id ?? ""}
     />
   );
 }

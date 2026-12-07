@@ -33,7 +33,7 @@ export function fechaLegible(fecha) {
 export function estadoProgreso(ratio) {
   if (ratio >= 1) return { tono: "green", texto: "✓ Objetivo alcanzado" };
   if (ratio >= 0.8) return { tono: "yellow", texto: "↑ Cerca del objetivo" };
-  return { tono: "red", texto: "Aun puedes mejorar!" };
+  return { tono: "red", texto: "Todavía podés mejorar" };
 }
 
 // Diferencia contra el test anterior, o null si falta alguno de los dos.

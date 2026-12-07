@@ -387,6 +387,32 @@ describe("administrador", () => {
     });
     expect(fila).toEqual({ slug: "primera-d" });
   });
+
+  test("al agregar a alguien se puede elegir la división: entra solo ahí", async () => {
+    const abiertas = await como(AUTH.admin, async (tx) => {
+      await tx.query("select public.agregar_jugador(jsonb_build_object('nombre', 'Nuevo De Quinta', 'division', $1::text))", [
+        DIV["5ta-afa"],
+      ]);
+      return filas(
+        tx,
+        `select d.slug, p.estado from public.perfiles p
+         join public.division_integrantes di on di.perfil_id = p.id and di.hasta is null
+         join public.divisiones d on d.id = di.division_id
+         where p.nombre = 'Nuevo De Quinta'`,
+      );
+    });
+    expect(abiertas).toEqual([{ slug: "5ta-afa", estado: "activo" }]);
+  });
+
+  test("con una división que no existe, no lo agrega", async () => {
+    await expect(
+      como(AUTH.admin, (tx) =>
+        tx.query("select public.agregar_jugador(jsonb_build_object('nombre', 'Fantasma', 'division', $1::text))", [
+          "00000000-0000-4000-8000-999999999999",
+        ]),
+      ),
+    ).rejects.toThrow(/no existe/);
+  });
 });
 
 describe("cumpleaños", () => {

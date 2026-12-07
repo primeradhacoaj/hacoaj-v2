@@ -16,7 +16,7 @@ Aplicación web del club Hacoaj para jugadores y cuerpo técnico: mediciones fí
 
 - **Quien trabaja con Claude** es jugador de Primera D y, a la vez, quien creó el proyecto: es **administrador** de la app y tiene acceso a todo. Define la lógica; Claude escribe el código.
 - **Federico Saroka:** desarrollador técnico.
-- **Daniel Cajarabilla ("Chano"):** desarrollador metodológico, del lado del entrenamiento. Es el del "Comentario del Chano" y la cuenta compartida del cuerpo técnico figura como suya (`cuerpotecnico`, técnico superior).
+- **Daniel Cajarabilla ("Chano"):** desarrollador metodológico, del lado del entrenamiento. Escribe los comentarios del entrenador y define el peso ideal; la cuenta compartida del cuerpo técnico figura como suya (`cuerpotecnico`, técnico superior).
 
 ## Dónde está cada cosa (leer antes de trabajar en ese tema)
 
@@ -25,7 +25,7 @@ Aplicación web del club Hacoaj para jugadores y cuerpo técnico: mediciones fí
 | Entender cómo se conectan Vercel, Supabase, GitHub, Mercado Pago y las variables de entorno | `docs/arquitectura.md` |
 | Escribir o cambiar código (carpetas, capas, costumbres, piezas compartidas) | `docs/codigo.md` |
 | Tocar cualquier cosa que dependa del plantel, de los roles o de quién ve qué | `docs/divisiones.md` |
-| Tocar fuerza, pliegues, resistencia (Yo-Yo), encuestas o partidos | `docs/dominio.md` |
+| Tocar fuerza, pliegues, resistencia (Yo-Yo), encuestas o partidos | `docs/reglas-deportivas.md` |
 | Armar o cambiar una pantalla | `docs/diseno.md` |
 | Notificaciones push, cron de cumpleaños, Mercado Pago, scraper, PWA, analytics | `docs/integraciones.md` |
 | Secretos, datos personales, permisos | `docs/seguridad.md` |

@@ -14,7 +14,6 @@ GitHub Actions las corre en cada push a `main` y en cada PR (`.github/workflows/
 - `comoUsuario(db, authUserId, accion)` corre una acción con los permisos de esa persona y deshace todo al terminar.
 - Las E2E compilan en `.next-e2e` (`NEXT_DIST_DIR`) con una URL de Supabase inexistente.
 - Si una prueba de ruta falla porque la página ahora llama a algo nuevo (por ejemplo `obtenerDivisiones`), se simula ese módulo con `vi.mock` (ver `integracion/rutasApi.test.js`).
-- Error conocido marcado con `test.fails` en `unitarias/cargarPartido.test.js` (goles negativos). Al corregirlo, pasarla a `test`.
 - Mercado Pago queda afuera de las pruebas (decisión del usuario: la app no lo usa).
 - Datos ficticios siempre.
 
