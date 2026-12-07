@@ -8,8 +8,10 @@ Esta es la segunda versión de la aplicación, reconstruida con tecnologías mod
 
 - [Next.js](https://nextjs.org) (App Router) y React
 - JavaScript
-- Supabase (base de datos y autenticación) — próximamente
+- Supabase (base de datos, autenticación y archivos)
 - Vercel (despliegue)
+
+La documentación técnica está en `CLAUDE.md` (mapa general) y en la carpeta `docs/`.
 
 ## Cómo correrlo en local
 

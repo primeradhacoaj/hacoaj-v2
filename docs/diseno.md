@@ -1,0 +1,56 @@
+# Diseño
+
+## Regla principal
+
+**La referencia es la v2 tal como está hoy.** Cada sección tiene su estilo ya resuelto: una pantalla nueva copia el de las pantallas existentes de su sección (por ejemplo, Mi resistencia copia Mi fuerza). No cambiar el diseño de lo que ya existe sin preguntar.
+
+- Pantallas del jugador: celular primero (ancho `--width-jugador`, 480 px).
+- Pantallas del técnico y del administrador: escritorio (`--width-tecnico`, 1200 px), pero usables en celular.
+- Colores, radios, sombras y anchos: variables de `src/app/globals.css`. Nunca colores sueltos.
+
+## Sistema (zona del jugador y pantallas generales)
+
+- Encabezado azul con degradé y esquinas redondeadas, tarjetas blancas de radio 18 px y sombras suaves. Fondo `#f8f9fa`, azul navy institucional.
+- Mediciones: semáforo verde/amarillo/rojo (`InsigniaEstado`), tarjetas de métricas (`Baldosa`) y barras de progreso.
+- Tipografía: Plus Jakarta Sans (`--font-sans`).
+- **Dorado solo como acento puntual** (un punto, una letra, un subrayado). Nunca en fondos grandes ni en botones.
+- Íconos: SVG propios (`Icono`), dentro de un recuadro dorado en el menú.
+- Gráficos de fuerza: pecho azul `--blue-600`, sentadilla dorado `#c9a83e`.
+
+## Zonas con estilo propio
+
+- **Login (`/login`):** panel de marca (escudo, logo del torneo `public/torneo_amateur.png`, "Primera D", píldora dorada) y panel del formulario, en dos columnas en escritorio. Acá el dorado sí se usa.
+- **Panel (`/panel/...`):** barra superior oscura con logo blanco, títulos en Playfair Display con acento **rosa**, tarjetas con íconos de colores (`IconoPanel`). DM Sans + Playfair Display y colores propios, cargados solo dentro de `src/app/(tecnico)/`.
+- **Dashboard de análisis (`/panel/analisis`):** pantalla completa con barra lateral propia y tipografía Inter (solo en `panel/analisis/layout.js`).
+
+## Diferencias que se dejaron a propósito
+
+- El botón de exportar de Pliegues (blanco, dentro de la tarjeta) es distinto al de Fuerza (azul, centrado). Preguntar antes de unificarlos.
+- Opciones sin pantalla: las marcadas `pronto: true` en `src/lib/menus.js` muestran "Próximamente" (Lesiones, Mi velocidad). Las demás (`disponible: false` sin `pronto`) muestran un aviso genérico.
+
+## La v1 como backup
+
+La v2 nació copiando las pantallas de la v1, que ya quedó superada. Uso: si una pantalla de la v2 muestra algo raro o un cálculo no cierra (caso real: el dashboard de análisis), comparar contra la v1: `app.py` (lógica y APIs) y `templates/` en `C:\Users\Saroka\Downloads\Primera D\`. Tabla de correspondencia:
+
+Los templates están en `C:\Users\Saroka\Downloads\Primera D\templates\`.
+
+| v2 | v1 |
+|---|---|
+| `/login` | `login.html` |
+| `/menu` | `usuario/menu.html` |
+| `/fuerza`, `/fuerza/ultimo`, `/fuerza/historial` | `usuario/menu_fuerza.html`, `fuerza.html`, `historial_fuerza.html` |
+| `/pliegues/...` | `usuario/menu_pliegues.html`, `pliegues.html`, `historial_pliegues.html` |
+| `/resistencia/...` | No existía: copia el diseño de Mi fuerza |
+| `/rutinas` | `usuario/rutinas.html` |
+| `/encuestas/...` | `usuario/menu_encuestas.html`, `wellness.html`, `post_partido.html` |
+| `/torneo` y subpantallas | `usuario/menu_torneo.html`, `tabla_posiciones.html`, `goleadores.html`, `fixture.html`, `torneo/planteles.html`, `torneo/equipos.html`, `torneo/jugadores.html`, `estadisticas_individuales.html`, `partidos_equipo.html`, `detalle_partido.html` |
+| `/panel` | `tecnico/menu_principal.html` |
+| `/panel/jugadores` | `tecnico/jugadores.html` |
+| `/panel/encuestas/...` | `tecnico/menu_encuestas_tecnico.html`, `wellness_tecnico.html`, `post_partido_tecnico.html` |
+| `/panel/analisis` | `tecnico/dashboard_analisis.html` |
+| `/panel/fuerza`, `/panel/pliegues` | `tecnico/historial_fuerza_plantel.html`, `historial_pliegues_plantel.html` |
+| `/panel/posiciones`, `goleadores`, `fixture`, `partidos` | Las versiones de `tecnico/` de las del torneo |
+| `/panel/calendario` | `usuario/calendario.html` (puesta dentro del marco del panel) |
+| `/panel/configuracion`, `/panel/analytics`, `/panel/notificaciones` | `tecnico/configuracion.html`, `analytics.html`, `enviar_notificacion.html` |
+| `/panel/cargar-datos/...`, `/panel/cargar-partido` | `tecnico/cargar_datos.html`, `cargar_fuerza.html`, `cargar_peso.html`, `cargar_partido.html` |
+
