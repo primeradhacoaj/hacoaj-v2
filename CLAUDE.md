@@ -22,6 +22,7 @@ Aplicación web del club Hacoaj para jugadores y cuerpo técnico: mediciones fí
 
 | Si vas a… | Leé |
 |---|---|
+| Entender un recorrido paso a paso (login, cargar datos, encuestas, notificaciones, cron, publicar un cambio…), por actor | `docs/flujos.md` |
 | Entender cómo se conectan Vercel, Supabase, GitHub, Mercado Pago y las variables de entorno | `docs/arquitectura.md` |
 | Escribir o cambiar código (carpetas, capas, costumbres, piezas compartidas) | `docs/codigo.md` |
 | Tocar cualquier cosa que dependa del plantel, de los roles o de quién ve qué | `docs/divisiones.md` |

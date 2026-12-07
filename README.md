@@ -11,7 +11,7 @@ Esta es la segunda versión de la aplicación, reconstruida con tecnologías mod
 - Supabase (base de datos, autenticación y archivos)
 - Vercel (despliegue)
 
-La documentación técnica está en `CLAUDE.md` (mapa general) y en la carpeta `docs/`.
+La documentación técnica está en `CLAUDE.md` (mapa general) y en la carpeta `docs/`. Los recorridos de cada tarea (jugador, cuerpo técnico, administrador y procesos automáticos), con diagramas, están en [`docs/flujos.md`](docs/flujos.md).
 
 ## Cómo correrlo en local
 
