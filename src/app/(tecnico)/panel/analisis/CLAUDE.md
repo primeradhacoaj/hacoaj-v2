@@ -22,7 +22,7 @@ Piezas: `Metricas.module.css` (clases de la v1), `FiltrosPlantel.js` (`aplicarFi
 ## Datos y división
 
 - `obtenerJugadoresConHistorial(supabase, division)` en `src/lib/data/plantel.js`: jugadores que están HOY en la división, cada uno con `fuerzaSent`, `fuerzaPecho`, `pliegues` y `pesos` (del más viejo al más nuevo), solo con las mediciones hechas mientras estaba en la división.
-- `regresionExtra`: en Primera D, los que estuvieron y ya no están. **Suman a la recta de tendencia de Peso vs RM pero no se dibujan** (decidido 2026-11-27). En juveniles, nadie.
+- `regresionExtra`: en **todas** las divisiones, los que estuvieron y ya no están, con sus mediciones de cuando estaban. **Suman a la recta de tendencia de Peso vs RM pero no se dibujan** (decidido 2026-11-27 para Primera; extendido a juveniles el 2026-12-07). Por eso `obtenerJugadoresConHistorial` usa `filtroDeDivision(periodos)` sin `soloActuales`.
 - Cada punto de la dispersión = **promedio** de peso y RM de los tests del jugador que cuentan (decidido).
 - Selector de división en el encabezado (`SelectorDivision claro`). La barra lateral muestra la división.
 - La cuenta de prueba `hacoaj` se excluye por usuario en `plantel.js` (ver `docs/divisiones.md` → División Prueba).

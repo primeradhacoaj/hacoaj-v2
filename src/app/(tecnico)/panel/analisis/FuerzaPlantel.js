@@ -6,6 +6,7 @@ import {
   fechaDiaMes,
   nombreCorto,
   promedioPrimerRegistro,
+  puntosPesoRm,
   promedioUltimoRegistro,
   topPorFuerzaRelativa,
 } from "@/lib/analisisPlantel";
@@ -22,24 +23,6 @@ const numero = (v, decimales = 2) => (v != null ? Number(v).toFixed(decimales) :
 const coleccionDe = (ejercicio) => (ejercicio === "sentadilla" ? "fuerzaSent" : "fuerzaPecho");
 const colorDe = (ejercicio) => (ejercicio === "sentadilla" ? VERDE : AZUL);
 const nombreDe = (ejercicio) => (ejercicio === "sentadilla" ? "Sentadilla" : "Pecho");
-
-// Promedio de RM y peso de todas las mediciones de cada jugador → un punto por
-// jugador para el gráfico "Peso vs RM" (como en la v1).
-function puntosPesoRm(lista, coleccion, activo) {
-  const puntos = [];
-  for (const j of lista) {
-    const arr = (j[coleccion] || []).filter((r) => r.rm && r.peso);
-    if (!arr.length) continue;
-    puntos.push({
-      nombre: j.nombre,
-      posicion: j.posicion || "",
-      x: arr.reduce((s, r) => s + r.peso, 0) / arr.length,
-      y: arr.reduce((s, r) => s + r.rm, 0) / arr.length,
-      activo,
-    });
-  }
-  return puntos;
-}
 
 // Último registro de sentadilla y pecho de cada jugador (y el cambio de F.
 // relativa contra el anterior), aplanado para la tabla ordenable.

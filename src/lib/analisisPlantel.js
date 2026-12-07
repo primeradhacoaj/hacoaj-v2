@@ -29,6 +29,25 @@ export function promedioUltimoRegistro(jugadores, coleccion, campo) {
   return cantidad > 0 ? { promedio: suma / cantidad, cantidad } : { promedio: null, cantidad: 0 };
 }
 
+// Un punto por jugador para el gráfico "Peso vs RM": el PROMEDIO de peso (x) y de RM (y) de todas sus
+// mediciones que tengan los dos datos (decidido por el usuario: no el último test). `activo` = false para los
+// que ya no están (suman a la recta pero no se dibujan).
+export function puntosPesoRm(lista, coleccion, activo) {
+  const puntos = [];
+  for (const j of lista) {
+    const arr = (j[coleccion] || []).filter((r) => r.rm && r.peso);
+    if (!arr.length) continue;
+    puntos.push({
+      nombre: j.nombre,
+      posicion: j.posicion || "",
+      x: arr.reduce((s, r) => s + r.peso, 0) / arr.length,
+      y: arr.reduce((s, r) => s + r.rm, 0) / arr.length,
+      activo,
+    });
+  }
+  return puntos;
+}
+
 // Promedio del primer registro de cada jugador (el más viejo, "baseline").
 export function promedioPrimerRegistro(jugadores, coleccion, campo) {
   let suma = 0;

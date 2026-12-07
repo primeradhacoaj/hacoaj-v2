@@ -18,7 +18,15 @@ Lista viva. Al resolver un ítem: borrarlo de acá; si implicó una decisión, r
 - [ ] ¿La distancia en metros (tabla estándar del IR1) es la que usan? Si no, se saca de las pantallas.
 - [ ] La referencia de Arqueros del Excel repite 17.4 en dos niveles (se decidió: 17.4 Aceptable y Muy bueno desde 17.5).
 
+## Para 2027
+
+- [ ] **Cambio de temporada del torneo:** soloascenso publica año a año; al arrancar 2027 hay que ajustar las direcciones y los "2026" fijos del scraper y de la app. Lista de qué revisar en `scraper/CLAUDE.md` → "Cambio de temporada". (El usuario lo deja para cuando empiece 2027.)
+- [ ] **Panel técnico con datos de años anteriores:** al empezar 2027, el cuerpo técnico quizás no quiera ver la información de 2026 mezclada (dashboard, historiales, encuestas, calendario). Decidir con el usuario cómo filtrar por temporada (por ejemplo, un selector de año o mostrar solo el año en curso por defecto). Hoy solo pliegues y peso del dashboard se limitan al año en curso.
+
 ## Mejoras ofrecidas o conocidas
+
+- [ ] **Alertas de seguridad de dependencias** (`npm audit`, 2026-12-07): 2 en producción (`next` 16.0–16.4.4 y `sharp`) y 9 en herramientas de desarrollo. Ya estaban antes de sumar la cobertura. Actualizar con cuidado (`npm audit fix`, probar build y pruebas) con el OK del usuario.
+- [ ] Más pruebas: funciones chicas sin cobertura (`formaciones.js`, `torneo.js`, `sesion.js`, mensaje de "sin acceso" en `usuarios.js`) y recorridos completos en el navegador (Playwright simulando la base). Ver `tests/CLAUDE.md`.
 
 - [ ] Cargar pliegues desde la app (sumatoria, peso, talla y **peso ideal**, que define Chano): hoy no hay pantalla, solo entraron con la importación de la v1. La columna `pliegues.peso_ideal` ya existe.
 - [ ] Cargar partido: corregir o borrar un partido ya cargado desde la app (hoy se hace en el panel de Supabase).

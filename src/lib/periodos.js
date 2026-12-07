@@ -5,7 +5,8 @@
 // Regla acordada para mirar una división:
 //   · Un registro (test, pliegue, pesaje, encuesta) cuenta si se hizo MIENTRAS la persona estaba en esa división.
 //   · Primera D suma a todos los que estuvieron alguna vez (la línea de tendencia usa los datos históricos).
-//   · En las juveniles solo cuentan los que están hoy.
+//   · En las juveniles solo cuentan los que están hoy. Excepción: la línea de tendencia del dashboard, que en todas
+//     las divisiones suma a los que estuvieron (ver obtenerJugadoresConHistorial en src/lib/data/plantel.js).
 
 const ZONA = "America/Argentina/Buenos_Aires";
 

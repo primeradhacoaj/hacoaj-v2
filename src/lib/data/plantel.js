@@ -220,14 +220,16 @@ function comoFecha(fechaCorta) {
 //   · Jugadores: los que están HOY en la división.
 //   · Cada medición cuenta si se hizo mientras el jugador estaba en esa división
 //     (un test de cuando estaba solo en 4ta no entra en Primera).
-//   · Línea de tendencia (regresionExtra): en Primera D, todos los que estuvieron y ya
-//     no están (con sus mediciones de cuando estaban); en las juveniles, nadie.
+//   · Línea de tendencia (regresionExtra): en TODAS las divisiones, los que estuvieron y ya
+//     no están, con sus mediciones de cuando estaban (decidido 2026-12-07; antes las
+//     juveniles no sumaban a nadie). No se dibujan como puntos.
 export async function obtenerJugadoresConHistorial(supabase, division = null) {
   const [{ jugadores, posiciones }, periodos] = await Promise.all([
     obtenerJugadoresPanel(supabase),
     division ? obtenerPeriodos(supabase, division.id) : null,
   ]);
-  const incluir = division ? filtroDeDivision(periodos, { soloActuales: !division.esPrimera }) : null;
+  // El dashboard usa la misma regla en todas las divisiones (las demás pantallas de juveniles siguen con solo los actuales).
+  const incluir = division ? filtroDeDivision(periodos) : null;
   const actuales = division ? actualesDe(periodos) : null;
   const [fuerza, composicion] = await Promise.all([
     obtenerHistorialFuerzaPlantel(supabase, incluir),
@@ -254,7 +256,7 @@ export async function obtenerJugadoresConHistorial(supabase, division = null) {
   const regresionExtra = jugadores
     .filter((j) =>
       division
-        ? esJugador(j) && division.esPrimera && periodos.has(j.jugador_id) && !actuales.has(j.jugador_id)
+        ? esJugador(j) && periodos.has(j.jugador_id) && !actuales.has(j.jugador_id)
         : esJugador(j) && j.estado !== "Activo",
     )
     .map((j) => ({

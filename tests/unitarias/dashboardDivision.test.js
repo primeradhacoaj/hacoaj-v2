@@ -5,10 +5,12 @@ import { obtenerJugadoresConHistorial } from "@/lib/data/plantel";
 //   Ana: en Primera D desde siempre.
 //   Benja: estuvo en Primera hasta 2026-06-01 y desde entonces está en 4ta.
 //   Ciro: solo en 4ta.
+//   Dani: estuvo en 4ta durante 2025 y ya no está en ningún plantel.
 const PERFILES = [
   { id: "ana", nombre: "Ana", rol: "jugador", estado: "activo", usuario: "ana" },
   { id: "benja", nombre: "Benja", rol: "jugador", estado: "activo", usuario: "benja" },
   { id: "ciro", nombre: "Ciro", rol: "jugador", estado: "activo", usuario: null },
+  { id: "dani", nombre: "Dani", rol: "jugador", estado: "inactivo", usuario: null },
   { id: "prueba", nombre: "Primera Hacoaj", rol: "jugador", estado: "activo", usuario: "hacoaj" },
 ].map((p) => ({ auth_user_id: null, posicion: "Volante", pierna_habil: null, altura: null, fecha_nacimiento: null, foto_path: null, ...p }));
 
@@ -20,6 +22,7 @@ const PERIODOS = {
   cuarta: [
     { id: 3, perfil_id: "benja", desde: "2026-06-01", hasta: null },
     { id: 4, perfil_id: "ciro", desde: "2026-01-01", hasta: null },
+    { id: 5, perfil_id: "dani", desde: "2025-01-01", hasta: "2026-01-01" },
   ],
 };
 
@@ -41,6 +44,8 @@ const FUERZA = [
   test_("benja", "sentadilla", "2026-03-01", 90), // de cuando estaba en Primera
   test_("benja", "sentadilla", "2026-08-01", 95), // de cuando ya estaba en 4ta
   test_("ciro", "sentadilla", "2026-08-01", 80),
+  test_("dani", "sentadilla", "2025-06-01", 85), // de cuando estaba en 4ta
+  test_("dani", "sentadilla", "2026-08-01", 88), // de cuando ya se había ido
   test_("prueba", "sentadilla", "2026-08-01", 999),
 ];
 
@@ -85,11 +90,12 @@ describe("dashboard por división", () => {
     expect(rms(regresionExtra[0])).toEqual([90]); // el test de 4ta no entra en Primera
   });
 
-  test("4ta: solo los de hoy, solo sus tests de cuando están en 4ta, y sin tendencia histórica", async () => {
+  test("4ta: los de hoy con sus tests de cuando están en 4ta, y en la tendencia los que estuvieron (igual que Primera)", async () => {
     const { jugadores, regresionExtra } = await obtenerJugadoresConHistorial(clienteFalso(), { id: "cuarta", esPrimera: false });
     expect(nombres(jugadores)).toEqual(["Benja", "Ciro"]);
     expect(rms(jugadores.find((j) => j.nombre === "Benja"))).toEqual([95]);
-    expect(regresionExtra).toEqual([]);
+    expect(nombres(regresionExtra)).toEqual(["Dani"]);
+    expect(rms(regresionExtra[0])).toEqual([85]); // el test de después de irse no cuenta
   });
 
   test("la cuenta de prueba nunca entra", async () => {

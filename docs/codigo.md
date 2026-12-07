@@ -7,6 +7,7 @@ Referencia para modificar el código. Leer junto con `docs/arquitectura.md` (flu
 - **JavaScript** (sin TypeScript). Alias de importación `@/` → `src/` (`jsconfig.json`).
 - **Next.js 16** App Router + React 19. Sus APIs cambiaron respecto de versiones anteriores: leer `node_modules/next/dist/docs/` antes de usar una API de Next (ver `AGENTS.md`). Casos ya usados: `cookies()` es async; `src/proxy.js` reemplaza a `middleware`; `refresh()` de `next/cache` tras una Server Function; `cache()` de React para no repetir lecturas en un mismo pedido.
 - **CSS Modules** (`X.module.css` junto a `X.js`) + variables globales en `src/app/globals.css` (`var(--…)`, nunca colores literales nuevos). Sin Tailwind. Para unir clases: `cx()` (`src/lib/cx.js`).
+- Dependencias de desarrollo relevantes: `vitest` + `@vitest/coverage-v8` (cobertura), `@electric-sql/pglite` (base temporal de pruebas), `@playwright/test`.
 - Dependencias de runtime: `@supabase/ssr`, `@supabase/supabase-js`, `web-push`, `xlsx` (SheetJS desde `cdn.sheetjs.com`, importado dinámicamente solo al exportar). Agregar dependencias = preguntar.
 - **Identificadores, archivos, comentarios y textos en español** (`obtenerJugadoresPanel`, `TarjetaJugador`, `esPrimera`). Columnas SQL en `snake_case` español; en JS se pasan a camelCase dentro de `src/lib/data/`.
 - Sin estado global aparte de `SesionProvider`. Las preferencias por navegador van en localStorage con hooks basados en `useSyncExternalStore` (`useVistas`, `useAccesosRapidos`). Seguir ese patrón, que evita diferencias entre servidor y cliente.
@@ -121,6 +122,7 @@ Antes de crear un componente, buscar acá y en los `_componentes/` de la secció
 |---|---|
 | `npm run dev` | Servidor local en `http://localhost:3000` (necesita `.env.local`) |
 | `npm test` | Vitest (unitarias e integración con PGlite) |
+| `npm run test:cobertura` | Lo mismo + informe de cobertura (`coverage/index.html`) |
 | `npm run test:e2e` | Playwright |
 | `npm run lint` | ESLint |
 | `npm run build` | Build de producción |
