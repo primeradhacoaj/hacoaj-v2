@@ -11,7 +11,9 @@ GitHub Actions las corre en cada push a `main` y en cada PR (`.github/workflows/
 ## Reglas
 
 - **Nunca tocan la base real ni usan credenciales.** `integracion/apoyo/baseTemporal.js` aplica todas las migraciones de `supabase/migrations/` a un PostgreSQL en memoria (PGlite) con lo mínimo de `auth` y `storage`. Si una migración usa algo nuevo de esos esquemas, hay que agregarlo ahí.
-- `comoUsuario(db, authUserId, accion)` corre una acción con los permisos de esa persona y deshace todo al terminar.
+- `comoUsuario(db, authUserId, accion)` corre una acción con los permisos de esa persona y deshace todo al terminar. Para mirar `auth.*` o tablas sin RLS dentro de esa misma acción (por ejemplo, después de llamar a una función), usar `await tx.exec("reset role")`.
+- SQL fuera de `comoUsuario` que dispare algo que llame a `auth.uid()` (triggers, funciones): envolverlo en `db.transaction` con `select set_config('request.jwt.claims', '{}', true)`. Si no, `auth.uid()` falla con "invalid input syntax for type json" (el valor queda vacío tras otras transacciones). Ejemplo: `integracion/bloquearAcceso.test.js`.
+- Vercel publica aunque fallen las pruebas: correr `npm test` antes de subir.
 - Las E2E compilan en `.next-e2e` (`NEXT_DIST_DIR`) con una URL de Supabase inexistente.
 - Si una prueba de ruta falla porque la página ahora llama a algo nuevo (por ejemplo `obtenerDivisiones`), se simula ese módulo con `vi.mock` (ver `integracion/rutasApi.test.js`).
 - Mercado Pago queda afuera de las pruebas (decisión del usuario: la app no lo usa).

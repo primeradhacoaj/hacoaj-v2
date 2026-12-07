@@ -13,7 +13,8 @@ Mobile-first (480 px). Diseño: ver `docs/diseno.md`. Reglas de cada medición: 
 | `/rutinas` | PDFs de planes (se llega desde Mi fuerza) | `src/lib/rutinas.js`, `public/rutinas/` |
 | `/encuestas/wellness`, `/encuestas/post-partido` | Formularios (kit en `encuestas/_componentes/Formulario.js`) | `src/lib/data/encuestas.js`, `src/lib/encuestas.js` |
 | `/torneo/...` | Promocional 2026: posiciones, goleadores, fixture, planteles, equipos, jugadores, mis estadísticas, partidos | `src/lib/data/torneo.js`, `torneoDb.js`, `partidos.js` |
-| `/ajustes/contrasena` | Cambiar contraseña | `FormularioContrasena` |
+| `/ajustes/contrasena` | Cambiar contraseña (Ajustes del menú) | `FormularioContrasena` |
+| Ajustes → Notificaciones | No es una página: interruptor dentro del menú (`menu/ItemNotificaciones.js`) | `src/lib/push.js`, `useNotificacionesPush` |
 
 ## Reglas de esta sección
 

@@ -20,9 +20,9 @@ Pensado para escritorio, usable en celular. Usa **DM Sans + Playfair Display**, 
 | `/panel/analisis` | Todos | Tiene su propio `CLAUDE.md` |
 | `/panel/fuerza`, `/panel/pliegues`, `/panel/resistencia` | Todos | Historiales del plantel con `TablaHistorialPlantel` |
 | `/panel/encuestas/...` | Todos | `panel/encuestas/_componentes/` (`VisorEncuesta`, `ValorEscala`, `MarcoEncuesta`). "Visto" se guarda por navegador (`useVistas`) |
-| `/panel/cargar-datos/...` | Todos | Sentadilla, pecho y pesos. Cálculo de RM automático, guardado en una transacción (`guardar_tests_fuerza`), "Nuevo jugador" entra a la división elegida. No incluye pliegues (la v1 tampoco). Encabezado `panel/cargar-datos/_componentes/CabeceraCarga.js` |
-| `/panel/cargar-partido` | Solo admin, solo Primera | 3 pasos. Lógica en `src/lib/cargarPartido.js`; guarda con `guardar_partido_hacoaj`. Los jugadores del scraper sin perfil van con id `t:<id>` y se crean al guardar |
-| `/panel/posiciones`, `goleadores`, `fixture`, `partidos` | Todos, solo Primera | Mismas funciones de datos que el torneo del jugador |
+| `/panel/cargar-datos/...` | Todos | Sentadilla, pecho y pesos. Cálculo de RM automático, guardado en una transacción (`guardar_tests_fuerza`), "Nuevo jugador" entra a la división elegida. No incluye pliegues ni peso ideal (pendiente: `docs/pendientes.md`). Encabezado `panel/cargar-datos/_componentes/CabeceraCarga.js` |
+| `/panel/cargar-partido` | Solo admin (`Guardia` propia); en el menú solo con Primera elegida | 3 pasos. Lógica en `src/lib/cargarPartido.js`; guarda con `guardar_partido_hacoaj`. Los jugadores del scraper sin perfil van con id `t:<id>` y se crean al guardar |
+| `/panel/posiciones`, `goleadores`, `fixture`, `partidos` | Todos; en el menú solo con Primera elegida | Mismas funciones de datos que el torneo del jugador |
 | `/panel/calendario` | Todos | Cumpleaños, partidos, testeos y eventos propios (`eventos_calendario`). API `/api/calendario` (cambia de mes sin recargar) |
 | `/panel/notificaciones` | Todos | Ver `docs/integraciones.md` |
 | `/panel/configuracion` | Todos | Accesos rápidos, avisos en este dispositivo, cambiar contraseña |
@@ -33,4 +33,6 @@ Pensado para escritorio, usable en celular. Usa **DM Sans + Playfair Display**, 
 ## Reglas
 
 - Las páginas de servidor piden la división con `obtenerDivisiones()` y filtran con `filtroParaDivision(supabase, actual)`; no inventar otro filtro.
+- "Solo Primera" (`soloPrimera` en `src/lib/menus.js`) solo oculta la opción del menú: las páginas no verifican la división elegida. Los datos del torneo no son secretos, así que es a propósito.
+- Pantallas solo de administrador: además de `soloAdmin` en el menú, llevan `<Guardia roles={["administrador"]}>` en su `page.js` (hoy: `analytics`, `cargar-partido`, `cobros`). Lo que de verdad protege es la RLS y las funciones SQL.
 - Para una pantalla nueva del panel, seguir el estilo de las existentes y agregarla a `src/lib/menus.js` (y a `TODOS_LOS_ACCESOS` si corresponde).

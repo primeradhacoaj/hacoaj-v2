@@ -2,6 +2,12 @@
 
 La pantalla más grande de la app. Pantalla completa con **barra lateral propia** (logo, "Métricas", 4 secciones, volver, usuario, achicar a íconos; en celular arranca achicada) y tipografía **Inter** (solo en `layout.js` de esta carpeta). No lleva la barra superior del panel.
 
+## Estructura
+
+- `page.js` (servidor): pide la división y los datos (`obtenerJugadoresConHistorial`; con Primera D además `obtenerResumenTorneoHacoaj`).
+- `AnalisisPanel.js` (cliente): barra lateral, encabezado con selector y cambio de pestaña. `layout.js`: tipografía Inter.
+- Ojo: el archivo de Composición corporal se llama `PliequesPlantel.js` (con "q", error de tipeo histórico). No renombrarlo sin actualizar los imports.
+
 ## Pestañas
 
 | Pestaña | Archivo | Qué muestra |
@@ -19,4 +25,6 @@ Piezas: `Metricas.module.css` (clases de la v1), `FiltrosPlantel.js` (`aplicarFi
 - `regresionExtra`: en Primera D, los que estuvieron y ya no están. **Suman a la recta de tendencia de Peso vs RM pero no se dibujan** (decidido 2026-11-27). En juveniles, nadie.
 - Cada punto de la dispersión = **promedio** de peso y RM de los tests del jugador que cuentan (decidido).
 - Selector de división en el encabezado (`SelectorDivision claro`). La barra lateral muestra la división.
+- La cuenta de prueba `hacoaj` se excluye por usuario en `plantel.js` (ver `docs/divisiones.md` → División Prueba).
+- Si un número del dashboard no cierra, comparar con la v1 (`tecnico/dashboard_analisis.html` y `/api/dashboard` y `/api/dashboard-torneo` en `app.py`): ya pasó una vez.
 - Prueba: `tests/unitarias/dashboardDivision.test.js`.

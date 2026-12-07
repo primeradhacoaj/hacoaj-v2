@@ -23,6 +23,16 @@ Scripts de Python que cargaron los datos reales en Supabase. **Acá hay datos pe
 - Las cuentas se insertan en `auth.users`/`auth.identities` con hash bcrypt calculado localmente: nunca hay contraseñas en texto plano en un archivo. La API de Auth no se usa porque rechaza contraseñas de menos de 6 caracteres.
 - Los ids son deterministas (uuid5), así se puede repetir el simulacro.
 
+Uso:
+
+```
+python scripts/importar/juveniles.py "<ruta>\Evaluaciones BVT juveniles.xlsx"                       # simulacro
+python scripts/importar/juveniles.py "<ruta>\Evaluaciones BVT juveniles.xlsx" --modo real --confirmo
+python scripts/importar/importar.py --solo-generar                                                  # solo arma el SQL
+```
+
+Dependencias: `pip install -r scripts/importar/requirements.txt`. Para una importación nueva (por ejemplo, otro Excel del DT), conviene copiar el patrón de `juveniles.py` (simulacro/real, una transacción, no duplicar personas, frenar si ya corrió) en un script nuevo.
+
 ## Reglas de limpieza de la importación inicial (v1 → v2)
 
 - Los nombres de la hoja "Partidos-jugador" son nombres completos y se resuelven a la persona por nombre y apellido con `equivalencias.json` (incluye errores de tipeo de soloascenso).

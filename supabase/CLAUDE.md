@@ -30,12 +30,28 @@ Consultas de solo lectura sobre la base real: `npx supabase db query --linked --
 |---|---|---|
 | Personas | `perfiles` | `auth_user_id` nullable (staff y jugadores sin login). `usuario` = el login. `estado` activo/inactivo (calculado por divisiones). `acceso_bloqueado` (no puede entrar a la app; ver `docs/seguridad.md`). Nombre único sin importar mayúsculas/tildes (`private.nombre_normalizado`). Vista `plantel` (id, nombre, posición, foto) para que el jugador vea alineaciones. Foto: `foto_path` en el bucket público `avatares` con nombre aleatorio; si falla, se ven las iniciales. |
 | Divisiones | `divisiones`, `division_integrantes` | Ver `docs/divisiones.md`. |
-| Mediciones | `fuerza_tests` (tipo pecho/sentadilla), `pliegues` (IMC calculado), `pesos`, `resistencia_tests` | Un registro por persona, tipo y día. El técnico edita solo a su gente actual. |
+| Mediciones | `fuerza_tests` (tipo pecho/sentadilla), `pliegues` (IMC calculado, `peso_ideal`), `pesos`, `resistencia_tests` | Un registro por persona, tipo y día (`unique (perfil_id, tipo, fecha_test)` en fuerza; `(perfil_id, fecha)` en pliegues y pesos; `(perfil_id, prueba, fecha)` en resistencia). El técnico edita solo a su gente actual. |
 | Encuestas | `wellness`, `post_partido`, `post_partido_golpes` | Escribe el jugador (`perfil_id` por defecto = el suyo). `guardar_post_partido()`. |
 | Partidos del club | `partidos_hacoaj` + `_jugadores`, `_goles`, `_cambios`, `_tarjetas`, `_multimedia` | Solo escribe el administrador, con `guardar_partido_hacoaj`. `partido_torneo_id` → `torneo_partidos`. |
-| Torneo (scraper) | `torneo_*` (equipos, jugadores, partidos, apariciones, goles, cambios, tarjetas, posiciones, goleadores, proximos), `scraper_estado` | Solo lectura para la app; escribe el usuario `scraper`. Totales con `torneo_plantel`, `torneo_stats_equipo`, `torneo_rankings`. |
+| Torneo (scraper) | `torneo_*` (equipos, jugadores, jugador_equipo, partidos, apariciones, goles, cambios, tarjetas, posiciones, goleadores, proximos), `scraper_estado` | Solo lectura para la app; escribe el usuario `scraper`. Totales con `torneo_plantel`, `torneo_stats_equipo`, `torneo_rankings`. |
 | Otros | `eventos_calendario`, `page_views`, `push_suscripciones`, `cobros_*` | Ver `docs/integraciones.md`. |
 | Privado | `private.secretos_tareas`, `private.tareas_diarias` | Secreto del cron (solo sha256) y días ya avisados. |
+
+## Funciones públicas (RPC) y quién puede llamarlas
+
+| Función | Quién | Para qué |
+|---|---|---|
+| `agregar_jugador`, `editar_jugador`, `eliminar_jugador`, `cambiar_acceso` | Administrador | Personas y cuentas de login |
+| `division_agregar`, `division_sacar` | Técnico superior y administrador (Prueba: solo administrador) | Mover integrantes |
+| `crear_jugador_en_division` | Cuerpo técnico (en una división que puede editar) | "Nuevo jugador" de Cargar datos |
+| `guardar_tests_fuerza` | Cuerpo técnico | Cargar datos (tests + pesaje) |
+| `guardar_partido_hacoaj` | Administrador (SECURITY INVOKER, lo limita la RLS) | Cargar partido |
+| `guardar_post_partido` | Jugador (lo suyo) | Encuesta post partido |
+| `registrar_suscripcion_push`, `quitar_suscripcion_push` | Cualquiera con sesión (lo suyo) | Avisos push del dispositivo |
+| `push_destinatarios`, `push_resumen_jugadores`, `push_quitar_vencidas` | Cuerpo técnico | Envío de avisos |
+| `tareas_cumples_pendientes`, `tareas_marcar_hecha`, `tareas_quitar_vencidas` | Sin sesión, con `p_secreto` = `CRON_SECRET` | Cron de cumpleaños |
+| `torneo_plantel`, `torneo_stats_equipo`, `torneo_rankings` | Cualquiera con sesión (SECURITY INVOKER) | Totales del torneo |
+| `cobros_*` (`cobros_conciliar` con secreto) | Administrador | Mercado Pago (se va a sacar) |
 
 Funciones de gestión de cuentas (`agregar_jugador`, `editar_jugador`, `eliminar_jugador`) escriben en `auth.users`/`auth.identities` con bcrypt de pgcrypto. Si Supabase cambia el esquema `auth`, son lo primero a revisar.
 
