@@ -46,7 +46,8 @@ const ENTORNO_SUPABASE = `
     phone_change_token text,
     reauthentication_token text,
     is_sso_user boolean default false,
-    is_anonymous boolean default false
+    is_anonymous boolean default false,
+    banned_until timestamptz
   );
 
   create table auth.identities (

@@ -139,6 +139,7 @@ export default function Jugadores({
                   {j.divisionesActuales.length > 0 && (
                     <span className={styles.divisiones}>{j.divisionesActuales.join(" · ")}</span>
                   )}
+                  {j.accesoBloqueado && <span className={styles.sinAcceso}>Sin acceso a la app</span>}
                 </span>
               </button>
             ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cambiarFoto, editarJugador } from "@/lib/data/gestionJugadores";
+import { cambiarAcceso, cambiarFoto, editarJugador } from "@/lib/data/gestionJugadores";
 import { createClient } from "@/lib/supabase/client";
 import CamposJugador from "./CamposJugador";
 import styles from "./Gestion.module.css";
@@ -16,11 +16,12 @@ const valoresDe = (j) => ({
   altura: j.altura ?? "",
   usuario: j.usuario,
   contrasena: "",
+  puedeEntrar: j.accesoBloqueado ? "no" : "si",
 });
 
 // Pestaña "Editar" de la ficha (solo administrador), copiada de la v1: cambia los datos de la
-// persona y, si hace falta, su acceso a la app (renombrar el usuario, restablecer la contraseña o
-// dárselo si todavía no tiene).
+// persona y, si hace falta, su acceso a la app (renombrar el usuario, restablecer la contraseña,
+// dárselo si todavía no tiene, o bloquearle/habilitarle la entrada con "Puede entrar a la app").
 //
 // Props: jugador (el de la lista), esMiPerfil, alGuardado(), alCancelar()
 export default function EditarJugador({ jugador: j, esMiPerfil, alGuardado, alCancelar }) {
@@ -64,7 +65,8 @@ export default function EditarJugador({ jugador: j, esMiPerfil, alGuardado, alCa
     if (!j.tieneAcceso && Boolean(c.usuario) !== Boolean(c.contrasena)) {
       return setError("Para dar acceso hacen falta usuario y contraseña");
     }
-    if (Object.keys(c).length === 0 && !archivoFoto) return setError("No hay cambios para guardar");
+    const cambiaAcceso = j.tieneAcceso && valores.puedeEntrar !== inicial.puedeEntrar;
+    if (Object.keys(c).length === 0 && !archivoFoto && !cambiaAcceso) return setError("No hay cambios para guardar");
 
     setGuardando(true);
     const supabase = createClient();
@@ -73,6 +75,13 @@ export default function EditarJugador({ jugador: j, esMiPerfil, alGuardado, alCa
       if (!resultado.ok) {
         setGuardando(false);
         return setError(resultado.error);
+      }
+    }
+    if (cambiaAcceso) {
+      const acceso = await cambiarAcceso(supabase, j.jugador_id, valores.puedeEntrar === "si");
+      if (!acceso.ok) {
+        setGuardando(false);
+        return setError(acceso.error);
       }
     }
     let avisoFoto = "";
@@ -96,7 +105,7 @@ export default function EditarJugador({ jugador: j, esMiPerfil, alGuardado, alCa
         alElegirFoto={elegirFoto}
       />
       {esMiPerfil && (
-        <div className={`${styles.pista} ${styles.ancho}`}>Es tu propia cuenta: no podés cambiarte el rol ni el estado.</div>
+        <div className={`${styles.pista} ${styles.ancho}`}>Es tu propia cuenta: no podés cambiarte el rol, el estado ni quitarte el acceso.</div>
       )}
       {error && (
         <div className={styles.error} role="alert">

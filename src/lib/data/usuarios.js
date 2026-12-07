@@ -11,6 +11,8 @@ import { createClient } from "@/lib/supabase/client";
 
 export const DOMINIO_INTERNO = "hacoaj.test";
 
+export const MENSAJE_SIN_ACCESO = "Tu usuario ya no tiene acceso a la app. Si creés que es un error, hablá con el administrador";
+
 export function emailDeUsuario(usuario) {
   return `${usuario.trim().toLowerCase()}@${DOMINIO_INTERNO}`;
 }
@@ -27,6 +29,8 @@ export async function iniciarSesion(usuario, contrasena) {
   });
 
   if (error) {
+    // Cuenta bloqueada por el administrador (`perfiles.acceso_bloqueado` → `auth.users.banned_until`).
+    if (error.code === "user_banned") return { ok: false, error: MENSAJE_SIN_ACCESO };
     return { ok: false, error: "Usuario o contraseña incorrectos" };
   }
   return { ok: true };

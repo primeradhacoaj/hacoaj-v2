@@ -30,6 +30,13 @@ export async function editarJugador(supabase, id, cambios) {
   return { ok: true };
 }
 
+// Habilita o bloquea la entrada a la app de una persona con usuario (no borra nada).
+export async function cambiarAcceso(supabase, id, habilitado) {
+  const { error } = await supabase.rpc("cambiar_acceso", { p_perfil: id, p_habilitado: habilitado });
+  if (error) return { ok: false, error: mensajeDe(error) };
+  return { ok: true };
+}
+
 export async function eliminarJugador(supabase, id) {
   const { error } = await supabase.rpc("eliminar_jugador", { p_perfil: id });
   if (error) return { ok: false, error: mensajeDe(error) };

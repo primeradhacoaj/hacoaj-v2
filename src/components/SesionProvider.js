@@ -30,7 +30,7 @@ async function cargarPerfil(session) {
   const supabase = createClient();
   const { data: perfil, error } = await supabase
     .from("perfiles")
-    .select("id, nombre, rol, posicion, pierna_habil, foto_path")
+    .select("id, nombre, rol, posicion, pierna_habil, foto_path, acceso_bloqueado")
     .eq("auth_user_id", session.user.id)
     .maybeSingle();
 
@@ -39,7 +39,8 @@ async function cargarPerfil(session) {
     return;
   }
   // Una cuenta de login sin perfil en el club no tiene acceso a nada.
-  if (!perfil) {
+  // Tampoco quien tiene el acceso bloqueado (si tenía la app abierta cuando se lo bloquearon).
+  if (!perfil || perfil.acceso_bloqueado) {
     await supabase.auth.signOut();
     return;
   }

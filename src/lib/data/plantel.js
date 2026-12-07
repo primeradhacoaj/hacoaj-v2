@@ -59,7 +59,7 @@ export async function obtenerJugadoresPanel(supabase, { divisionId = null } = {}
   const perfiles = await leerTodo(() => {
     let consulta = supabase
       .from("perfiles")
-      .select("id, auth_user_id, usuario, nombre, rol, posicion, pierna_habil, altura, fecha_nacimiento, estado, foto_path")
+      .select("id, auth_user_id, usuario, nombre, rol, posicion, pierna_habil, altura, fecha_nacimiento, estado, foto_path, acceso_bloqueado")
       .order("nombre");
     if (rol !== "administrador") consulta = consulta.eq("rol", "jugador");
     return consulta;
@@ -114,6 +114,8 @@ export async function obtenerJugadoresPanel(supabase, { divisionId = null } = {}
     fechaNacimiento: p.fecha_nacimiento ?? "",
     fotoPath: p.foto_path ?? null,
     tieneAcceso: p.auth_user_id !== null,
+    // Tiene usuario pero el administrador le bloqueó la entrada a la app (no depende del estado).
+    accesoBloqueado: p.auth_user_id !== null && p.acceso_bloqueado === true,
     esMio: p.auth_user_id !== null && p.auth_user_id === authId,
     peso: ultimoPeso.get(p.id) ?? null,
     // Períodos en cada división (del más viejo al más nuevo) y las divisiones en las que está hoy.

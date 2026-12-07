@@ -24,7 +24,8 @@ const iniciales = (nombre) =>
 // Campos del formulario de un jugador, compartidos por "Agregar" y "Editar" (copiados de la v1).
 //
 // Props:
-//   valores        { nombre, rol, estado, posicion, piernaHabil, fechaNacimiento, altura, usuario, contrasena }
+//   valores        { nombre, rol, estado, posicion, piernaHabil, fechaNacimiento, altura, usuario, contrasena, puedeEntrar }
+//                  (puedeEntrar: "si" | "no", solo en "editar" para quien ya tiene usuario)
 //   alCambiar      (campo, valor) => void
 //   modo           "agregar" | "editar"
 //   tieneAcceso    (editar) si la persona ya tiene login
@@ -133,8 +134,13 @@ export default function CamposJugador({ valores, alCambiar, modo, tieneAcceso, r
           <div className={styles.tituloAcceso}>
             Acceso a la app
             {modo === "editar" && (
-              <span className={cx(styles.estadoAcceso, tieneAcceso ? styles.conAcceso : styles.sinAcceso)}>
-                {tieneAcceso ? "Tiene acceso" : "Sin acceso"}
+              <span
+                className={cx(
+                  styles.estadoAcceso,
+                  tieneAcceso && valores.puedeEntrar !== "no" ? styles.conAcceso : styles.sinAcceso,
+                )}
+              >
+                {!tieneAcceso ? "Sin acceso" : valores.puedeEntrar === "no" ? "Acceso bloqueado" : "Tiene acceso"}
               </span>
             )}
           </div>
@@ -155,6 +161,24 @@ export default function CamposJugador({ valores, alCambiar, modo, tieneAcceso, r
               autoComplete="off"
             />
           </div>
+          {modo === "editar" && tieneAcceso && (
+            <div className={styles.campo}>
+              <label htmlFor="jug-puede-entrar">Puede entrar a la app</label>
+              <select
+                id="jug-puede-entrar"
+                value={valores.puedeEntrar}
+                onChange={cambiar("puedeEntrar")}
+                disabled={rolYEstadoFijos}
+              >
+                <option value="si">Sí</option>
+                <option value="no">No (acceso bloqueado)</option>
+              </select>
+              <span className={styles.pista}>
+                No = no puede iniciar sesión y se le cierran las sesiones. No borra nada: sus datos siguen y el panel lo
+                ve según su plantel. Se vuelve a habilitar con el mismo usuario y contraseña.
+              </span>
+            </div>
+          )}
           <div className={cx(styles.pista, styles.ancho)}>
             {modo === "editar" && tieneAcceso
               ? "Cambiar el usuario o la contraseña le cierra las sesiones abiertas. La contraseña actual no se puede ver."
