@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Abrir [http://localhost:3000](http://localhost:3000).
+Abrir [http://localhost:3000](http://localhost:3000). En producción: [hacoaj-futbol.vercel.app](https://hacoaj-futbol.vercel.app).
 
 Otros comandos: `npm run build` (compilar) y `npm run lint` (revisar el código).
 

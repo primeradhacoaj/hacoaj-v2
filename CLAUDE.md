@@ -10,7 +10,7 @@
 
 **La v2 es la versión original y la única que vale.** Nació como reescritura de una v1 (Flask + Google Sheets, en `C:\Users\Saroka\Downloads\Primera D`, repo `primeradhacoaj/hacoaj`), que ya quedó superada: sus datos están migrados y no se toca. **La v1 queda como backup:** si aparece un error en la v2 (como pasó con el dashboard de análisis), se consulta la v1 para ver cómo funcionaba y comparar. Fuera de eso, no manda.
 
-- Repo: `primeradhacoaj/hacoaj-v2` (**privado**). Producción: `hacoaj-v2.vercel.app` (deploy automático al hacer push a `main`).
+- Repo: `primeradhacoaj/hacoaj-v2` (**privado**). Producción: **`hacoaj-futbol.vercel.app`** (deploy automático al hacer push a `main`; la dirección vieja `hacoaj-v2.vercel.app` redirige a la nueva).
 - Stack: Next.js 16 (App Router, **JavaScript**, CSS Modules) + Supabase (Postgres con RLS, Auth, Storage) + Vercel + GitHub Actions. Todo en planes gratuitos.
 - Estado: **en producción y completo.** Lo que falta está en `docs/pendientes.md`.
 

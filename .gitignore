@@ -58,3 +58,6 @@ __pycache__/
 
 # Scraper: carpeta de trabajo (base SQLite, checkpoints y logs de la corrida) y credencial local
 /scraper/trabajo/
+
+# Vinculación local con el proyecto de Vercel (la crea `vercel link`)
+.vercel

@@ -13,7 +13,7 @@ Documento de referencia técnica para quien modifique el sistema (pensado para u
 | **GitHub** `primeradhacoaj/hacoaj-v2` (privado) | Código + CI (`pruebas.yml`) + scraper programado (`scraper-liga.yml`, `scraper-sintesis.yml`) | `.github/workflows/`, `scraper/` |
 | Servicios push de los navegadores | Notificaciones (Web Push + VAPID) | `src/lib/push.js` (cliente), `src/lib/pushServidor.js` (envío) |
 
-Producción: `https://hacoaj-v2.vercel.app` (rama `main`). Cada rama/PR tiene un preview en Vercel. No hay dominio propio (costaría plata; queda `vercel.app` hasta que el usuario decida). Si cambiara el dominio, todas las suscripciones push dejan de valer.
+Producción: **`https://hacoaj-futbol.vercel.app`** (rama `main`; desde 2026-12-08). La dirección original `hacoaj-v2.vercel.app` sigue existiendo pero redirige (308) a la nueva: se configura en Vercel → proyecto `hacoaj-futbol` → Settings → Domains (no desde la sección Domains de la cuenta: ahí Vercel ofrece "reclamar" todo `vercel.app`, que no corresponde). El proyecto de Vercel se llama `hacoaj-futbol` (renombrado el 2026-12-08); el repo de GitHub sigue siendo `hacoaj-v2`. Renombrar el proyecto NO cambia la dirección: hay que agregar el dominio. Cada rama/PR tiene un preview en Vercel. No hay dominio propio (costaría plata; queda `vercel.app` hasta que el usuario decida). **Si cambia el dominio, la app instalada, las sesiones y todas las suscripciones push quedan atadas al dominio viejo:** hay que reinstalar, volver a entrar y volver a activar los avisos.
 
 Cuentas: GitHub, Vercel y Supabase están a nombre de la cuenta del club `primeradhacoaj@gmail.com`. Supabase: proyecto `hvkfnijjeuqwwavthbxa` (región São Paulo).
 
