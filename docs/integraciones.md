@@ -3,6 +3,7 @@
 ## App instalable (PWA)
 
 - `src/app/manifest.js`, `public/sw.js` (service worker), `public/offline.html`, íconos en `public/icons/`.
+- **Íconos (decidido 2026-12-08): solo el escudo, sin el cuadrado azul.** `icon-192.png` e `icon-512.png` = escudo sobre fondo transparente (ícono de la app instalada, pantalla de carga sobre `background_color` y notificaciones). `apple-touch-icon.png` (180 px) = escudo sobre fondo blanco, porque iPhone pinta de negro la transparencia. Se generan desde `public/escudo.png`. Al cambiarlos: subir `VERSION` en `sw.js`; en los celulares que ya tienen la app instalada el ícono nuevo puede tardar unos días (Android) o hace falta reinstalarla (iPhone).
 - El service worker **solo guarda íconos y la página sin conexión**. Nunca guarda páginas ni datos: son personales y cambian entre cuentas en el mismo celular. Si se cambia lo que guarda, subir `VERSION` en `sw.js`.
 - El matcher de `src/proxy.js` deja pasar `sw.js`, `manifest.webmanifest` y `offline.html` sin sesión.
 

@@ -8,7 +8,7 @@
 //
 // Si se cambia algo de lo que guarda, subir el número de VERSION: se borran las copias viejas.
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `hacoaj-${VERSION}`;
 const ARCHIVOS = ["/offline.html", "/icons/icon-192.png", "/icons/icon-512.png", "/escudo.png"];
 

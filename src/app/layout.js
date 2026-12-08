@@ -24,7 +24,7 @@ export const metadata = {
   // Al instalarla en el iPhone: nombre y ícono de la pantalla de inicio, y se abre sin la barra de Safari.
   applicationName: "Primera D Hacoaj",
   appleWebApp: { capable: true, title: "Primera D", statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport = {
