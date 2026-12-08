@@ -16,14 +16,14 @@ const fontSans = localFont({
 
 export const metadata = {
   title: {
-    default: "Hacoaj · Primera D",
+    default: "Hacoaj Fútbol",
     template: "%s · Hacoaj",
   },
   description:
-    "Panel de rendimiento del plantel de Primera D del Club Náutico Hacoaj.",
+    "Todos tus datos condicionales en un solo lugar: los planteles de fútbol del Club Náutico Hacoaj.",
   // Al instalarla en el iPhone: nombre y ícono de la pantalla de inicio, y se abre sin la barra de Safari.
-  applicationName: "Primera D Hacoaj",
-  appleWebApp: { capable: true, title: "Primera D", statusBarStyle: "default" },
+  applicationName: "Hacoaj Fútbol",
+  appleWebApp: { capable: true, title: "Hacoaj Fútbol", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 

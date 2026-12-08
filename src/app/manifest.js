@@ -1,9 +1,9 @@
 // Manifiesto de la app instalable (PWA): nombre, ícono y colores con los que aparece en la pantalla de inicio.
 export default function manifest() {
   return {
-    name: "Primera D Hacoaj",
-    short_name: "Primera D",
-    description: "Panel de rendimiento del plantel de Primera D del Club Náutico Hacoaj.",
+    name: "Hacoaj Fútbol",
+    short_name: "Hacoaj Fútbol",
+    description: "Todos tus datos condicionales en un solo lugar: los planteles de fútbol del Club Náutico Hacoaj.",
     start_url: "/",
     scope: "/",
     display: "standalone",

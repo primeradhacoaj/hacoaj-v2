@@ -26,6 +26,7 @@ Lista viva. Al resolver un ítem: borrarlo de acá; si implicó una decisión, r
 ## Mejoras ofrecidas o conocidas
 
 - [ ] **Alertas de seguridad de dependencias** (`npm audit`, 2026-12-07): 2 en producción (`next` 16.0–16.4.4 y `sharp`) y 9 en herramientas de desarrollo. Ya estaban antes de sumar la cobertura. Actualizar con cuidado (`npm audit fix`, probar build y pruebas) con el OK del usuario.
+- [ ] `npm test` en la compu del usuario (Windows) a veces corre un archivo de menos o falla uno al correr todo en paralelo; al repetirlo pasa. En GitHub no pasó. Si molesta: probar `isolate: false` o limitar los workers en `vitest.config.mjs`.
 - [ ] Más pruebas: funciones chicas sin cobertura (`formaciones.js`, `torneo.js`, `sesion.js`, mensaje de "sin acceso" en `usuarios.js`) y recorridos completos en el navegador (Playwright simulando la base). Ver `tests/CLAUDE.md`.
 
 - [ ] Cargar pliegues desde la app (sumatoria, peso, talla y **peso ideal**, que define Chano): hoy no hay pantalla, solo entraron con la importación de la v1. La columna `pliegues.peso_ideal` ya existe.
@@ -35,4 +36,3 @@ Lista viva. Al resolver un ítem: borrarlo de acá; si implicó una decisión, r
 - [ ] Lesiones (panel) y Mi velocidad (jugador): "Próximamente", sin diseño definido.
 - [ ] Analytics: faltan las columnas "Query" y "Desde" del detalle de la v1.
 - [ ] Fotos en el dashboard de análisis (opcional).
-- [ ] Sacar Mercado Pago de la app (decidido, todavía no: el usuario avisa cuándo). Ver `docs/integraciones.md`.

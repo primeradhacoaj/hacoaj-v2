@@ -37,8 +37,8 @@ describe("texto del plantel en la tarjeta del jugador", () => {
     expect(textoPlantel([CUARTA, QUINTA])).toBe("Plantel 4ta AFA · 5ta AFA");
   });
 
-  test("la cuenta de prueba y quien no tiene división ven Primera D", () => {
+  test("la cuenta de prueba ve Primera D; quien no tiene división, el nombre de la app", () => {
     expect(textoPlantel([PRUEBA])).toBe("Plantel Primera D");
-    expect(textoPlantel([])).toBe("Plantel Primera D");
+    expect(textoPlantel([])).toBe("Hacoaj Fútbol");
   });
 });

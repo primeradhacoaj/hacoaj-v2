@@ -134,7 +134,9 @@ export function menuJugadorPara(divisiones = []) {
 // Texto de la tarjeta del jugador: "Plantel Primera D", "Plantel 4ta AFA · 5ta AFA"… (sin Prueba).
 export function textoPlantel(divisiones = []) {
   const nombres = divisiones.filter((d) => d.slug !== "prueba").map((d) => d.nombre);
-  return `Plantel ${nombres.length ? nombres.join(" · ") : "Primera D"}`;
+  if (nombres.length) return `Plantel ${nombres.join(" · ")}`;
+  // La cuenta de prueba (solo en Prueba) muestra cómo ve la app un jugador de Primera; sin división, el club.
+  return divisiones.some((d) => d.slug === "prueba") ? "Plantel Primera D" : "Hacoaj Fútbol";
 }
 
 const MENU_TECNICO = [
@@ -320,17 +322,6 @@ const MENU_TECNICO = [
         tono: "purple",
         href: "/panel/analytics",
         etiquetas: ["Page views", "Usuarios", "Actividad"],
-        soloAdmin: true,
-      },
-      {
-        id: "cobros",
-        titulo: "Cobros",
-        descripcion:
-          "Cobros del plantel con Mercado Pago: conceptos, links de pago por jugador y estado de cada pago.",
-        icono: "tabla",
-        tono: "green",
-        href: "/panel/cobros",
-        etiquetas: ["Mercado Pago", "Pagos", "Conceptos"],
         soloAdmin: true,
       },
     ],

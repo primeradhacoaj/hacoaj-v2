@@ -19,7 +19,7 @@ Si una clave se sube por error, se considera comprometida: hay que revocarla y g
 - Toda función `SECURITY DEFINER` de `public` verifica el rol o el secreto y fija `search_path`.
 - Se quitaron `TRUNCATE`, `TRIGGER` y `REFERENCES` a `anon`/`authenticated` (TRUNCATE ignora la RLS).
 - Bucket `avatares`: los archivos tienen nombre aleatorio (la URL no se adivina) y solo el administrador sube o borra (PNG, JPEG o WebP de hasta 1 MB).
-- `src/proxy.js` manda a `/login` a quien no tiene sesión. Quedan abiertos `/`, `/login`, `/pago/` y `/api` (cada API verifica por su cuenta).
+- `src/proxy.js` manda a `/login` a quien no tiene sesión. Quedan abiertos `/`, `/login` y `/api` (cada API verifica por su cuenta).
 - Cabeceras de seguridad y CSP en `next.config.mjs` (solo en producción). Un servicio externo nuevo se tiene que agregar ahí.
 - Nadie puede cambiarse a sí mismo el rol o el estado ni eliminarse.
 - Las contraseñas nunca se pueden ver (la v1 las mostraba): solo se restablecen.

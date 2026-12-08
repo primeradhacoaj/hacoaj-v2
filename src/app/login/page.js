@@ -34,19 +34,11 @@ export default function LoginPage() {
         </div>
 
         <div className={styles.identidad}>
-          <Image
-            src="/torneo_amateur.png"
-            alt="Torneo Promocional Amateur AFA"
-            width={84}
-            height={84}
-            className={styles.logoTorneo}
-            priority
-          />
           <div>
             <h1 className={styles.titulo}>
-              Primera <span className={styles.acento}>D</span>
+              Hacoaj <span className={styles.acento}>Fútbol</span>
             </h1>
-            <span className={styles.pildora}>Torneo Promocional Amateur</span>
+            <span className={styles.pildora}>Todos tus datos condicionales en un solo lugar</span>
             <p className={styles.lema}>
               Tu panel personal de rendimiento — fuerza, composición corporal y
               encuestas post-partido.

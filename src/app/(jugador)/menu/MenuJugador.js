@@ -61,7 +61,7 @@ export default function MenuJugador() {
             <Icono nombre="salir" tamano={14} strokeWidth={2.2} />
             Cerrar sesión
           </button>
-          <span className={styles.version}>Primera D · Hacoaj</span>
+          <span className={styles.version}>Hacoaj Fútbol</span>
         </div>
       </main>
 

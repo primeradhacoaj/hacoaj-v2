@@ -9,7 +9,7 @@ Pensado para escritorio, usable en celular. Usa **DM Sans + Playfair Display**, 
 - `_componentes/accionesDivision.js`: `elegirDivision` (cookie `division` + `refresh()`).
 - Otras piezas: `PantallaPanel` (título + volver + columna de 1200 px), `TablaPanel`, `TablaHistorialPlantel` (historiales tipo planilla: buscador, fechas, orden, Excel), `VacioPanel`, `FuentePanel`, `PiePanel`, `EtiquetaSeccion`. Íconos: `IconoPanel`.
 - Menú y accesos rápidos: `src/lib/menus.js` (`menuTecnicoParaRol(rol, { esPrimera })`, `soloAdmin`, `soloPrimera`, `TODOS_LOS_ACCESOS`). Los accesos se guardan por navegador (`useAccesosRapidos`, clave `hacoaj_accesos_tecnico`).
-- Una pantalla solo para administrador lleva además su propia `<Guardia roles={["administrador"]}>` (Analytics, Cobros).
+- Una pantalla solo para administrador lleva además su propia `<Guardia roles={["administrador"]}>` (Analytics).
 
 ## Pantallas
 
@@ -27,12 +27,11 @@ Pensado para escritorio, usable en celular. Usa **DM Sans + Playfair Display**, 
 | `/panel/notificaciones` | Todos | Ver `docs/integraciones.md` |
 | `/panel/configuracion` | Todos | Accesos rápidos, avisos en este dispositivo, cambiar contraseña |
 | `/panel/analytics` | Solo admin | Visitas (`page_views`) |
-| `/panel/cobros` | Solo admin | Mercado Pago, hoy sin uso |
 | Lesiones | — | Próximamente (`pronto: true`), sin diseño |
 
 ## Reglas
 
 - Las páginas de servidor piden la división con `obtenerDivisiones()` y filtran con `filtroParaDivision(supabase, actual)`; no inventar otro filtro.
 - "Solo Primera" (`soloPrimera` en `src/lib/menus.js`) solo oculta la opción del menú: las páginas no verifican la división elegida. Los datos del torneo no son secretos, así que es a propósito.
-- Pantallas solo de administrador: además de `soloAdmin` en el menú, llevan `<Guardia roles={["administrador"]}>` en su `page.js` (hoy: `analytics`, `cargar-partido`, `cobros`). Lo que de verdad protege es la RLS y las funciones SQL.
+- Pantallas solo de administrador: además de `soloAdmin` en el menú, llevan `<Guardia roles={["administrador"]}>` en su `page.js` (hoy: `analytics`, `cargar-partido`). Lo que de verdad protege es la RLS y las funciones SQL.
 - Para una pantalla nueva del panel, seguir el estilo de las existentes y agregarla a `src/lib/menus.js` (y a `TODOS_LOS_ACCESOS` si corresponde).

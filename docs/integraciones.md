@@ -1,4 +1,4 @@
-# Integraciones: notificaciones, cron, Mercado Pago, scraper y PWA
+# Integraciones: notificaciones, cron, scraper y PWA
 
 ## App instalable (PWA)
 
@@ -22,17 +22,6 @@
 - Para cambiar el secreto: generar uno nuevo, guardar su sha256 en `private.secretos_tareas` (nombre `cron`) y actualizar `CRON_SECRET` en Vercel y `.env.local`.
 - A quién se saluda: ver "Cumpleaños" en `docs/divisiones.md`.
 - Funciona en producción (confirmado por el usuario, 2026-12-07).
-
-## Cobros con Mercado Pago (solo administrador)
-
-- Pantalla `/panel/cobros`. Agregado de la v2: no existía en la v1. **Hoy la app no lo usa y se va a sacar próximamente** (decidido por el usuario el 2026-12-07; todavía no). Mientras tanto queda afuera de las pruebas automáticas. Al sacarlo: pantalla, rutas `/api/cobros` y `/api/webhooks/mercadopago`, `/pago/resultado`, código en `src/lib`, variables `MP_*`, entrada del menú, CSP y una migración que borre las tablas y funciones `cobros_*`.
-- Tablas `cobros_conceptos`, `cobros_pedidos` (su `id` viaja como `external_reference`) y `cobros_eventos` (auditoría). Solo el administrador lee, y nadie escribe directo: se usan funciones `cobros_*`.
-- `POST /api/cobros/pedidos` crea los pedidos y el link de Checkout Pro. `POST /api/webhooks/mercadopago` valida la firma `x-signature`, **no confía en el cuerpo** (consulta el pago a Mercado Pago), concilia con `cobros_conciliar` y avisa por push al administrador.
-- Estados: `approved` → pagado (descuenta stock una vez; si el monto no coincide, no cambia nada); `refunded`/`charged_back` → reembolsado; `rejected`/`cancelled` → cancelado salvo que ya esté pagado. Avisos repetidos o fuera de orden no deshacen un estado más avanzado.
-- Solo credenciales de **prueba**. Los pagos de prueba los procesa la aplicación del VENDEDOR de prueba, no la principal: el webhook y `MP_WEBHOOK_SECRET` tienen que ser los de esa aplicación. Al pasar a producción pasan a ser los de la aplicación principal "Primera D Hacoaj". Pasar a producción es decisión del usuario.
-- Al terminar el pago, Mercado Pago vuelve a `/pago/resultado?estado=…`, una página pública que solo informa: el estado lo cambia el webhook.
-- Mercado Pago no llega a `localhost`: en desarrollo se omiten `notification_url` y `auto_return`, y el webhook solo se prueba desplegado.
-- Código: `src/lib/mercadoPago.js`, `src/lib/cobros.js`, `src/lib/data/cobros.js`, `src/lib/rpcConSecreto.js`.
 
 ## Scraper del torneo
 

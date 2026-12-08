@@ -4,7 +4,9 @@
 
 ## Qué es
 
-Aplicación web del club Hacoaj para jugadores y cuerpo técnico: mediciones físicas (fuerza, pliegues, peso, resistencia), encuestas, rutinas, datos del torneo Promocional (Primera D), calendario, notificaciones y gestión del plantel. Maneja varias divisiones: **Primera D, 4ta AFA, 5ta AFA y 6ta AFA**.
+**Hacoaj Fútbol**: aplicación web del club Hacoaj para jugadores y cuerpo técnico: mediciones físicas (fuerza, pliegues, peso, resistencia), encuestas, rutinas, datos del torneo Promocional (Primera D), calendario, notificaciones y gestión del plantel. Maneja varias divisiones: **Primera D, 4ta AFA, 5ta AFA y 6ta AFA**.
+
+**Lo importante es Hacoaj, no Primera D** (decidido 2026-12-08): la app nació para Primera D pero hoy es de todos los planteles de fútbol del club. Nombre: "Hacoaj Fútbol". Ningún texto ni logo general (login, barras, títulos, pies) dice "Primera D" ni usa el logo del Promocional; eso queda solo donde el contenido ES de Primera D (Torneo/Promocional, Cargar partido) o cuando se muestra la división real de la persona.
 
 **La v2 es la versión original y la única que vale.** Nació como reescritura de una v1 (Flask + Google Sheets, en `C:\Users\Saroka\Downloads\Primera D`, repo `primeradhacoaj/hacoaj`), que ya quedó superada: sus datos están migrados y no se toca. **La v1 queda como backup:** si aparece un error en la v2 (como pasó con el dashboard de análisis), se consulta la v1 para ver cómo funcionaba y comparar. Fuera de eso, no manda.
 
@@ -23,12 +25,12 @@ Aplicación web del club Hacoaj para jugadores y cuerpo técnico: mediciones fí
 | Si vas a… | Leé |
 |---|---|
 | Entender un recorrido paso a paso (login, cargar datos, encuestas, notificaciones, cron, publicar un cambio…), por actor | `docs/flujos.md` |
-| Entender cómo se conectan Vercel, Supabase, GitHub, Mercado Pago y las variables de entorno | `docs/arquitectura.md` |
+| Entender cómo se conectan Vercel, Supabase, GitHub y las variables de entorno | `docs/arquitectura.md` |
 | Escribir o cambiar código (carpetas, capas, costumbres, piezas compartidas) | `docs/codigo.md` |
 | Tocar cualquier cosa que dependa del plantel, de los roles o de quién ve qué | `docs/divisiones.md` |
 | Tocar fuerza, pliegues, resistencia (Yo-Yo), encuestas o partidos | `docs/reglas-deportivas.md` |
 | Armar o cambiar una pantalla | `docs/diseno.md` |
-| Notificaciones push, cron de cumpleaños, Mercado Pago, scraper, PWA, analytics | `docs/integraciones.md` |
+| Notificaciones push, cron de cumpleaños, scraper, PWA, analytics | `docs/integraciones.md` |
 | Secretos, datos personales, permisos | `docs/seguridad.md` |
 | Saber qué falta o qué hay que preguntarle al DT | `docs/pendientes.md` |
 | Saber por qué algo es como es (qué se hizo y cuándo) | `docs/historial.md` |

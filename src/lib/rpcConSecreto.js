@@ -1,6 +1,6 @@
 // Llama a una función de la base que NO usa sesión de ninguna persona sino el secreto del servidor (`CRON_SECRET`).
-// Es el caso del cron de cumpleaños y del webhook de Mercado Pago: las funciones `tareas_*` y `cobros_conciliar`
-// exigen el secreto (la base solo guarda su huella). SOLO se usa del lado del servidor.
+// Es el caso del cron de cumpleaños: las funciones `tareas_*` exigen el secreto (la base solo guarda su huella).
+// SOLO se usa del lado del servidor.
 //
 // Devuelve lo que responde la función (o null si no devuelve nada). Si falla, lanza un Error.
 export async function rpcConSecreto(funcion, args = {}) {

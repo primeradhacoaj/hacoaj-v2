@@ -52,7 +52,7 @@ export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, t
         <div className={styles.logo}>
           <Image src="/logo_completo.png" alt="Náutico Hacoaj" width={110} height={55} className={styles.logoImagen} priority />
         </div>
-        <div className={cx(styles.sbSub, styles.ocultable)}>Panel técnico · {division?.nombre ?? "Primera D"}</div>
+        <div className={cx(styles.sbSub, styles.ocultable)}>Panel técnico · {division?.nombre ?? "Hacoaj"}</div>
         <button
           type="button"
           className={styles.alternar}

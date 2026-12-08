@@ -17,7 +17,6 @@ GitHub Actions las corre en cada push a `main` y en cada PR (`.github/workflows/
 - Vercel publica aunque fallen las pruebas: correr `npm test` antes de subir.
 - Las E2E compilan en `.next-e2e` (`NEXT_DIST_DIR`) con una URL de Supabase inexistente.
 - Si una prueba de ruta falla porque la página ahora llama a algo nuevo (por ejemplo `obtenerDivisiones`), se simula ese módulo con `vi.mock` (ver `integracion/rutasApi.test.js`).
-- Mercado Pago queda afuera de las pruebas (decisión del usuario: la app no lo usa).
 - Datos ficticios siempre.
 
 ## Qué cubre cada archivo

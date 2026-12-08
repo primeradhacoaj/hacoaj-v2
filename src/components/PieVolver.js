@@ -15,7 +15,7 @@ export default function PieVolver({ href = "/menu", texto = "Volver al menú" })
         <Icono nombre="flechaIzquierda" tamano={14} strokeWidth={2.4} />
         {texto}
       </Link>
-      <span className={styles.version}>Primera D · Hacoaj</span>
+      <span className={styles.version}>Hacoaj Fútbol</span>
     </div>
   );
 }

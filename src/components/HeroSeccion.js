@@ -59,7 +59,7 @@ export default function HeroSeccion({
         </Link>
         <span className={styles.escudo}>
           <Image src="/escudo.png" alt="CNH" width={18} height={22} priority />
-          Primera D
+          Hacoaj Fútbol
         </span>
       </div>
 

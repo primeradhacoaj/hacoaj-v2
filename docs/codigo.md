@@ -19,7 +19,6 @@ src/app/(jugador)/       rutas del jugador (/menu, /fuerza, /pliegues, /resisten
 src/app/(tecnico)/       rutas del panel (/panel/...). CLAUDE.md propio
 src/app/api/             Route Handlers (tabla en docs/arquitectura.md)
 src/app/login/           login
-src/app/pago/resultado/  retorno público de Mercado Pago
 src/app/layout.js        layout raíz: fuente, SesionProvider, Tracker, RegistrarServiceWorker, metadatos PWA
 src/app/page.js          raíz → redirect("/login")
 src/app/manifest.js      manifiesto PWA
@@ -28,7 +27,7 @@ src/lib/                 lógica pura y hooks (sin acceso a la base)
 src/lib/data/            ÚNICA capa que consulta Supabase
 src/lib/supabase/        fábricas de cliente: client.js (navegador), server.js (RSC/handlers/Server Functions), proxy.js (updateSession)
 src/proxy.js             proxy de Next (sesión + redirect a /login)
-public/                  estáticos: icons/, rutinas/ (PDF), sw.js, offline.html, torneo_amateur.png
+public/                  estáticos: icons/, rutinas/ (PDF), sw.js, offline.html, escudo.png
 supabase/migrations/     esquema, RLS y funciones. CLAUDE.md propio
 tests/                   Vitest + Playwright. CLAUDE.md propio
 scripts/importar/        importadores Python de datos reales. CLAUDE.md propio
@@ -52,7 +51,7 @@ Convenciones de rutas:
 
 Restricción servidor/cliente:
 - Un módulo que use `cookies()` o `next/headers` (por ejemplo, `src/lib/data/divisiones.js`) no se puede importar desde un archivo `"use client"`. Lo que se comparte va en un módulo aparte (por ejemplo, `periodosDivision.js`).
-- `pushServidor.js`, `mercadoPago.js` y `rpcConSecreto.js` son solo de servidor, porque usan secretos.
+- `pushServidor.js` y `rpcConSecreto.js` son solo de servidor, porque usan secretos.
 
 ## Índice de `src/lib/`
 
@@ -75,7 +74,6 @@ Restricción servidor/cliente:
 | `notificaciones.js` | Validación y destinos permitidos de un push |
 | `push.js` / `useNotificacionesPush.js` | Suscripción push en el navegador |
 | `pushServidor.js` | Envío con `web-push` (servidor) |
-| `cobros.js`, `mercadoPago.js` | Mercado Pago (se va a sacar) |
 | `rpcConSecreto.js` | Llamar funciones SQL con `CRON_SECRET` (servidor) |
 | `exportar*.js` | Exportaciones a Excel |
 | `rutinas.js` | Lista de PDFs de rutinas |
@@ -102,7 +100,6 @@ Restricción servidor/cliente:
 | `calendario.js`, `eventosCalendario.js` | Eventos del mes; alta y baja de eventos propios | varias, `eventos_calendario` |
 | `notificaciones.js` | Resumen de suscriptos y envío (llama a `/api/push/enviar`) | rpc `push_resumen_jugadores` |
 | `analytics.js` | `obtenerVisitas` | `page_views` |
-| `cobros.js` | Cobros (se va a sacar) | `cobros_*` |
 | `leerTodo.js` | Paginación de a 1000 filas | — |
 
 ## Componentes compartidos (`src/components/`)

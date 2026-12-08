@@ -34,7 +34,7 @@ export default function Hero({ subtitulo }) {
 
       <div className={styles.titulo}>
         <h1 className={styles.nombre}>
-          Primera <span className={styles.acento}>D</span>
+          Hacoaj <span className={styles.acento}>Fútbol</span>
         </h1>
         {subtitulo && <p className={styles.subtitulo}>{subtitulo}</p>}
       </div>

@@ -1,6 +1,6 @@
-# Hacoaj v2
+# Hacoaj Fútbol
 
-Aplicación web del plantel de Primera D de Hacoaj. Permite a jugadores y cuerpo técnico consultar y cargar información físico-deportiva: mediciones de fuerza, pliegues, peso, rutinas, estadísticas y datos del torneo.
+Aplicación web de los planteles de fútbol del Club Náutico Hacoaj (Primera D y divisiones juveniles): todos los datos condicionales en un solo lugar. Permite a jugadores y cuerpo técnico consultar y cargar información físico-deportiva: mediciones de fuerza, pliegues, peso, resistencia, rutinas, encuestas, estadísticas y datos del torneo.
 
 Esta es la segunda versión de la aplicación, reconstruida con tecnologías modernas.
 

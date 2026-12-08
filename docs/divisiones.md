@@ -26,7 +26,7 @@ Desde 2026-11-27 la app maneja varios planteles: **Primera D, 4ta AFA, 5ta AFA y
 | `staff` | Sí | Nada (no tiene login) | Existe para los cumpleaños |
 | `tecnico` | Sí | Quienes **están o estuvieron** en sus divisiones abiertas | Cargar, editar y borrar mediciones de quienes están **hoy** en sus divisiones |
 | `tecnico_superior` | No | Todas las divisiones (menos Prueba) | Lo del técnico + mover gente entre divisiones |
-| `administrador` | No | Todo, incluida Prueba | Lo del técnico superior + editar/eliminar personas, cargar partidos, Analytics, Cobros |
+| `administrador` | No | Todo, incluida Prueba | Lo del técnico superior + editar/eliminar personas, cargar partidos, Analytics |
 
 Wellness y post partido: el técnico ve todas las respuestas de su gente (también lo que respondieron mientras estaban en otra categoría).
 
@@ -52,7 +52,7 @@ Funciones de la base que resuelven esto (en `private`): `divisiones_visibles`, `
 
 ## División Prueba
 
-Para la cuenta de prueba del club (usuario `hacoaj`, "Primera Hacoaj", datos inventados). **Se usa para mostrar la app a quien la quiere conocer** (por ejemplo, un dirigente): entra con esa cuenta y la ve como un jugador de Primera (incluido el Torneo). Por eso esa cuenta no se borra ni se bloquea. Solo el administrador ve la división Prueba. No cuenta para cumpleaños ni avisos, y en Cobros y Cargar datos no muestra a nadie. Además, el código la excluye por usuario (`usuario !== "hacoaj"`) en `plantel.js` (dashboard), `analisisTorneo.js`, `cargarDatos.js` y `partidos.js` (opciones de Cargar partido). Esas exclusiones son necesarias: no quitarlas.
+Para la cuenta de prueba del club (usuario `hacoaj`, "Primera Hacoaj", datos inventados). **Se usa para mostrar la app a quien la quiere conocer** (por ejemplo, un dirigente): entra con esa cuenta y la ve como un jugador de Primera (incluido el Torneo). Por eso esa cuenta no se borra ni se bloquea. Solo el administrador ve la división Prueba. No cuenta para cumpleaños ni avisos, y en Cargar datos no muestra a nadie. Además, el código la excluye por usuario (`usuario !== "hacoaj"`) en `plantel.js` (dashboard), `analisisTorneo.js`, `cargarDatos.js` y `partidos.js` (opciones de Cargar partido). Esas exclusiones son necesarias: no quitarlas.
 
 ## Receta: sumar una división nueva
 

@@ -41,8 +41,7 @@ export async function updateSession(request) {
   const { data } = await supabase.auth.getClaims();
 
   const ruta = request.nextUrl.pathname;
-  // /pago/resultado es la pantalla a la que Mercado Pago devuelve a quien acaba de pagar (no tiene cuenta).
-  const esPublica = ruta === "/" || ruta === "/login" || ruta.startsWith("/api/") || ruta.startsWith("/pago/");
+  const esPublica = ruta === "/" || ruta === "/login" || ruta.startsWith("/api/");
   if (!data?.claims && !esPublica) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/login";

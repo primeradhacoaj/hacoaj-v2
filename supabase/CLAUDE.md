@@ -34,7 +34,7 @@ Consultas de solo lectura sobre la base real: `npx supabase db query --linked --
 | Encuestas | `wellness`, `post_partido`, `post_partido_golpes` | Escribe el jugador (`perfil_id` por defecto = el suyo). `guardar_post_partido()`. |
 | Partidos del club | `partidos_hacoaj` + `_jugadores`, `_goles`, `_cambios`, `_tarjetas`, `_multimedia` | Solo escribe el administrador, con `guardar_partido_hacoaj`. `partido_torneo_id` → `torneo_partidos`. |
 | Torneo (scraper) | `torneo_*` (equipos, jugadores, jugador_equipo, partidos, apariciones, goles, cambios, tarjetas, posiciones, goleadores, proximos), `scraper_estado` | Solo lectura para la app; escribe el usuario `scraper`. Totales con `torneo_plantel`, `torneo_stats_equipo`, `torneo_rankings`. |
-| Otros | `eventos_calendario`, `page_views`, `push_suscripciones`, `cobros_*` | Ver `docs/integraciones.md`. |
+| Otros | `eventos_calendario`, `page_views`, `push_suscripciones` | Ver `docs/integraciones.md`. |
 | Privado | `private.secretos_tareas`, `private.tareas_diarias` | Secreto del cron (solo sha256) y días ya avisados. |
 
 ## Funciones públicas (RPC) y quién puede llamarlas
@@ -52,7 +52,6 @@ Consultas de solo lectura sobre la base real: `npx supabase db query --linked --
 | `push_destinatarios`, `push_resumen_jugadores`, `push_quitar_vencidas` | Cuerpo técnico | Envío de avisos |
 | `tareas_cumples_pendientes`, `tareas_marcar_hecha`, `tareas_quitar_vencidas` | Sin sesión, con `p_secreto` = `CRON_SECRET` | Cron de cumpleaños |
 | `torneo_plantel`, `torneo_stats_equipo`, `torneo_rankings` | Cualquiera con sesión (SECURITY INVOKER) | Totales del torneo |
-| `cobros_*` (`cobros_conciliar` con secreto) | Administrador | Mercado Pago (se va a sacar) |
 
 Funciones de gestión de cuentas (`agregar_jugador`, `editar_jugador`, `eliminar_jugador`) escriben en `auth.users`/`auth.identities` con bcrypt de pgcrypto. Si Supabase cambia el esquema `auth`, son lo primero a revisar.
 

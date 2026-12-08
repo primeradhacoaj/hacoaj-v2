@@ -12,7 +12,6 @@ Documento de referencia técnica para quien modifique el sistema (pensado para u
 | **Supabase Storage** | Bucket público `avatares` (fotos, nombre aleatorio) | migración `20261004161522_fotos_de_perfil.sql` |
 | **GitHub** `primeradhacoaj/hacoaj-v2` (privado) | Código + CI (`pruebas.yml`) + scraper programado (`scraper-liga.yml`, `scraper-sintesis.yml`) | `.github/workflows/`, `scraper/` |
 | Servicios push de los navegadores | Notificaciones (Web Push + VAPID) | `src/lib/push.js` (cliente), `src/lib/pushServidor.js` (envío) |
-| Mercado Pago (Checkout Pro) | Cobros. **Se va a sacar próximamente (todavía no)** | `src/lib/mercadoPago.js`, `/api/cobros/pedidos`, `/api/webhooks/mercadopago` |
 
 Producción: `https://hacoaj-v2.vercel.app` (rama `main`). Cada rama/PR tiene un preview en Vercel. No hay dominio propio (costaría plata; queda `vercel.app` hasta que el usuario decida). Si cambiara el dominio, todas las suscripciones push dejan de valer.
 
@@ -24,13 +23,13 @@ Cuentas: GitHub, Vercel y Supabase están a nombre de la cuenta del club `primer
 - Escrituras compuestas o que necesitan validar rol → funciones SQL llamadas con `supabase.rpc()`:
   - `SECURITY INVOKER` cuando alcanza con la RLS (ej. `guardar_partido_hacoaj`, `guardar_post_partido`).
   - `SECURITY DEFINER` + `exigir_*()` adentro cuando hay que tocar algo que el usuario no ve (ej. `agregar_jugador` escribe en `auth.users`; `division_agregar`).
-- Tareas sin usuario (cron, webhook) → funciones que exigen `p_secreto` = `CRON_SECRET`; la base guarda solo su sha256 (`private.secretos_tareas`). Llamada vía `src/lib/rpcConSecreto.js`.
+- Tareas sin usuario (cron) → funciones que exigen `p_secreto` = `CRON_SECRET`; la base guarda solo su sha256 (`private.secretos_tareas`). Llamada vía `src/lib/rpcConSecreto.js`.
 - La app filtra solo **qué se muestra** (ej. qué división está elegida). Si un filtro de la app falla, la RLS igual impide ver datos ajenos.
 - Ayudantes de autorización en el esquema `private` (no expuesto por la API): `rol_actual()`, `perfil_id_actual()`, `divisiones_visibles()`, `perfiles_visibles()`, `perfiles_editables()`, `es_cuerpo_tecnico()`, `ve_todas_las_divisiones()`, `es_de_prueba()`. Ver `docs/divisiones.md`.
 
 ## Flujo de un pedido
 
-1. **Proxy** (`src/proxy.js` → `src/lib/supabase/proxy.js` `updateSession`): en cada request que no sea estático, crea un cliente con las cookies, llama a `auth.getClaims()` (valida el JWT y lo refresca). Sin sesión y ruta no pública → redirect a `/login`. Rutas públicas: `/`, `/login`, `/api/*` (cada handler se autentica solo), `/pago/*`. El matcher excluye `_next`, imágenes, PDF de `/rutinas`, `sw.js`, `manifest.webmanifest`, `offline.html`.
+1. **Proxy** (`src/proxy.js` → `src/lib/supabase/proxy.js` `updateSession`): en cada request que no sea estático, crea un cliente con las cookies, llama a `auth.getClaims()` (valida el JWT y lo refresca). Sin sesión y ruta no pública → redirect a `/login`. Rutas públicas: `/`, `/login`, `/api/*` (cada handler se autentica solo). El matcher excluye `_next`, imágenes, PDF de `/rutinas`, `sw.js`, `manifest.webmanifest`, `offline.html`.
 2. **Layout de grupo**: `(jugador)/layout.js` y `(tecnico)/layout.js` envuelven en `<Guardia roles=[…]>` (componente cliente: redirige si el rol no corresponde). Es solo UX; la seguridad es la RLS.
 3. **Datos**, dos patrones según la pantalla:
    - **Server Component** (la mayoría del panel y el torneo): `page.js` async → `const supabase = await createClient()` (`@/lib/supabase/server`) → función de `src/lib/data/*` → props a componentes cliente.
@@ -46,8 +45,6 @@ Cuentas: GitHub, Vercel y Supabase están a nombre de la cuenta del club `primer
 | `GET /api/calendario` | Sesión (401 si no hay) | Eventos del mes (cumpleaños, partidos, testeos, eventos propios) |
 | `POST /api/push/enviar` | Sesión de técnico/superior/admin (`push_destinatarios` lo valida en la base) | Envía push con `web-push`; borra suscripciones 404/410 |
 | `GET /api/cron/cumples` | `Authorization: Bearer CRON_SECRET` (lo manda Vercel) | Aviso diario de cumpleaños. `?simular=1` no envía |
-| `POST /api/cobros/pedidos` | Sesión de administrador | Crea pedidos + preferencia de Mercado Pago |
-| `POST /api/webhooks/mercadopago` | Firma `x-signature` (HMAC con `MP_WEBHOOK_SECRET`) | Consulta el pago a la API de MP y concilia con `cobros_conciliar` |
 
 ## Procesos programados
 
@@ -68,7 +65,6 @@ En `.env.local` (no versionado) y en Vercel → Settings → Environment Variabl
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clientes de Supabase | Públicas (las protege la RLS). Se graban en el build: tras cambiarlas, redeployar |
 | `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Firmar push | La clave pública está en `src/lib/push.js` |
 | `CRON_SECRET` | Cron + `rpcConSecreto` | La base guarda solo el sha256 |
-| `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` | Mercado Pago | Credenciales de prueba |
 | `SCRAPER_DB_URL` | Scraper | Secreto de GitHub Actions + `scraper/.env.scraper` local |
 
 ## Despliegue y cambios
