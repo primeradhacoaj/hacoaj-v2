@@ -13,6 +13,7 @@
 - Encabezado azul con degradé y esquinas redondeadas, tarjetas blancas (`--radius-card` 18 px, `--shadow-card`), fondo `--bg`, azul navy institucional.
 - Mediciones: semáforo verde/amarillo/rojo (`InsigniaEstado`), tarjetas de métricas (`Baldosa`) y barras de progreso.
 - Tipografía: Plus Jakarta Sans (`--font-sans`).
+- **Las tipografías están guardadas en el proyecto** (`src/fuentes/*.woff2`, variables, subconjunto latino, con su licencia OFL al lado) y se cargan con `next/font/local` en `src/app/layout.js`, `src/app/(tecnico)/layout.js` y `src/app/(tecnico)/panel/analisis/layout.js`. No usar `next/font/google`: al compilar baja las fuentes de Google y, si esa conexión falla, se cae el build (pasaba en GitHub Actions). Para sumar una tipografía: bajar el `.woff2` de `@fontsource-variable/<nombre>` (npm) a `src/fuentes/` con su licencia.
 - **Dorado solo como acento puntual** (un punto, una letra, un subrayado). Nunca en fondos grandes ni en botones.
 - Íconos: SVG propios (`Icono`), dentro de un recuadro dorado en el menú.
 - Gráficos de fuerza: pecho azul `--blue-600`, sentadilla dorado `#c9a83e`.

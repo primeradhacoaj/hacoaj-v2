@@ -1,14 +1,16 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import RegistrarServiceWorker from "@/components/RegistrarServiceWorker";
 import { SesionProvider } from "@/components/SesionProvider";
 import Tracker from "@/components/Tracker";
 import "./globals.css";
 
-// Única tipografía de toda la app. Es una fuente variable: sirve todos los
-// pesos con un solo archivo.
-const fontSans = Plus_Jakarta_Sans({
+// Única tipografía de toda la app (Plus Jakarta Sans). Es una fuente variable: sirve todos los
+// pesos con un solo archivo. Está guardada en el proyecto (src/fuentes/) en vez de bajarse de
+// Google al compilar: así el build no depende de esa conexión (fallaba en GitHub Actions).
+const fontSans = localFont({
+  src: "../fuentes/plus-jakarta-sans.woff2",
+  weight: "200 800",
   variable: "--font-sans",
-  subsets: ["latin"],
   display: "swap",
 });
 

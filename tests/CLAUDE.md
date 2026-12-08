@@ -7,7 +7,7 @@
 | `npm run test:cobertura` | Lo mismo + informe de cobertura (`@vitest/coverage-v8`; config en `vitest.config.mjs`, HTML en `coverage/`, fuera de git). Mide `src/lib` y `src/app/api`; el SQL no entra |
 | `npm run test:e2e` | Playwright: `e2e/` (la primera vez, `npx playwright install chromium`) |
 
-GitHub Actions las corre en cada push a `main` y en cada PR (`.github/workflows/pruebas.yml`). Si fallan, el usuario recibe un mail ("Run failed"). Un error de Google Fonts en las E2E es un problema de red pasajero: se vuelve a correr.
+GitHub Actions las corre en cada push a `main` y en cada PR (`.github/workflows/pruebas.yml`). Si fallan, el usuario recibe un mail ("Run failed"). (Antes fallaban a veces por no poder bajar las tipografías de Google; desde 2026-12-07 están guardadas en `src/fuentes/` y eso ya no pasa.)
 
 ## Reglas
 

@@ -1,22 +1,24 @@
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import Guardia from "@/components/Guardia";
 import { obtenerDivisiones } from "@/lib/data/divisiones";
 import BarraPanel from "./_componentes/BarraPanel";
 import styles from "./layout.module.css";
 
-// Las tipografías del panel técnico (como en la v1) se cargan solo acá: el
-// resto de la app usa una única tipografía.
-const dmSans = DM_Sans({
+// Las tipografías del panel técnico (DM Sans y Playfair Display) se cargan solo acá: el
+// resto de la app usa una única tipografía. Archivos en src/fuentes/ (ver src/app/layout.js).
+const dmSans = localFont({
+  src: "../../fuentes/dm-sans.woff2",
+  weight: "100 1000",
   variable: "--font-dm-sans",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: "../../fuentes/playfair-display.woff2",
+  weight: "400 900",
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["700", "800"],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 // Todas las pantallas dentro de (tecnico) comparten este layout: solo entran
