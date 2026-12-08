@@ -1,0 +1,26 @@
+/* Formulario "Completá tus datos" (usa las piezas de las encuestas; acá solo lo propio). */
+
+.intro {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray-500);
+}
+
+/* Dato que ya estaba cargado: se muestra, no se edita */
+.yaCargado {
+  padding: 12px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  background: var(--gray-50);
+  color: var(--gray-500);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.error {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+}

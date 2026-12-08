@@ -22,8 +22,8 @@ GitHub Actions las corre en cada push a `main` y en cada PR (`.github/workflows/
 
 ## Qué cubre cada archivo
 
-- `unitarias/`: fuerza, pliegues, resistencia, encuestas, notificaciones, Cargar partido, períodos de división, dashboard por división, **cálculos del dashboard (`analisisPlantel`, con las decisiones del usuario marcadas "Decisión:")**, mover integrantes, menú del jugador.
-- `integracion/`: protección de rutas (`proteccionRutas`), API internas (`rutasApi`), permisos por rol en la base (`permisosBase`), divisiones (`divisiones`), bloqueo de acceso (`bloquearAcceso`), **funciones que guardan datos** (`guardarDatos`: `guardar_tests_fuerza`, `guardar_partido_hacoaj`, `guardar_post_partido`, `editar_jugador`; que guarden, reemplacen y sean todo o nada).
+- `unitarias/`: fuerza, pliegues, resistencia, encuestas, notificaciones, Cargar partido, períodos de división, dashboard por división, **cálculos del dashboard (`analisisPlantel`, con las decisiones del usuario marcadas "Decisión:")**, mover integrantes, menú del jugador, datos personales (`datosPersonales`).
+- `integracion/`: protección de rutas (`proteccionRutas`), API internas (`rutasApi`), permisos por rol en la base (`permisosBase`), divisiones (`divisiones`), bloqueo de acceso (`bloquearAcceso`), formulario del jugador (`completarMisDatos`), **funciones que guardan datos** (`guardarDatos`: `guardar_tests_fuerza`, `guardar_partido_hacoaj`, `guardar_post_partido`, `editar_jugador`; que guarden, reemplacen y sean todo o nada).
 - Para probar "todo o nada" dentro de `comoUsuario`: `savepoint` antes, y en el `catch` `rollback to savepoint` (si no, la transacción queda abortada y no se puede seguir consultando). Ejemplo en `guardarDatos.test.js`.
 - Sin pruebas todavía (cobertura 0): `formaciones.js`, `torneo.js`, `sesion.js`, `usuarios.js`, las funciones de lectura de `src/lib/data/` y las de navegador (`push.js`, `exportar*.js`). Recorridos completos en navegador: solo el login.
 - `e2e/acceso.spec.js`: acceso sin sesión y validación del login.

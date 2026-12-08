@@ -71,6 +71,7 @@ Restricción servidor/cliente:
 | `periodos.js` | Períodos de división: `enPeriodo`, `actualesDe`, `filtroDeDivision` |
 | `menus.js` | Menús como datos: `MENU_JUGADOR`, `menuJugadorPara`, `menuTecnicoParaRol`, `TODOS_LOS_ACCESOS` |
 | `sesion.js` | `rutaInicio(rol)`, `etiquetaRol`, `iniciales` |
+| `datosPersonales.js` | Formulario "Completá tus datos": `POSICIONES`, `PIERNAS`, `datosFaltantes`, `validarDatosPersonales` |
 | `notificaciones.js` | Validación y destinos permitidos de un push |
 | `push.js` / `useNotificacionesPush.js` | Suscripción push en el navegador |
 | `pushServidor.js` | Envío con `web-push` (servidor) |
@@ -85,6 +86,7 @@ Restricción servidor/cliente:
 | Módulo | Funciones | Tablas / RPC |
 |---|---|---|
 | `usuarios.js` | `iniciarSesion`, `cambiarContrasena`, `emailDeUsuario` | Auth |
+| `datosPersonales.js` | `completarMisDatos` | rpc `completar_mis_datos` |
 | `fuerza.js`, `pliegues.js`, `resistencia.js` | Datos propios del jugador; además `obtenerHistorialResistenciaPlantel` | `fuerza_tests`, `pliegues`, `pesos`, `resistencia_tests` |
 | `encuestas.js` | `guardarWellness`, `guardarPostPartido` | `wellness`, rpc `guardar_post_partido` |
 | `plantel.js` | `obtenerJugadoresPanel`, historiales del plantel, `obtenerJugadoresConHistorial` (dashboard) | `perfiles`, mediciones, `division_integrantes` |

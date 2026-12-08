@@ -19,7 +19,7 @@ Reglas acordadas con el usuario y el cuerpo técnico. Cada una indica dónde est
 | Datos vacíos: mensaje claro, no romper la pantalla, no convertir vacío a número | `aNumero()` en `src/lib/fuerza.js`, `SinDatos`, `PanelVacio` |
 | Un registro por persona + tipo + día; cargar otro ese día lo reemplaza | Restricciones `unique` en `fuerza_tests`, `pliegues`, `pesos`, `resistencia_tests` |
 | Año de nacimiento 1900 = desconocido: vale día/mes para cumpleaños, no se calcula edad | `calcularEdad` en `src/lib/torneo.js`, ficha de Jugadores |
-| Posiciones válidas: `Arquero`, `Central`, `Lateral`, `Volante`, `Delantero` ("Mediocampista" eliminada). Pierna: `Derecha` / `Izquierda` | `src/app/(tecnico)/panel/jugadores/CamposJugador.js` |
+| Posiciones válidas: `Arquero`, `Central`, `Lateral`, `Volante`, `Delantero` ("Mediocampista" eliminada). Pierna: `Derecha` / `Izquierda` (sin Ambidiestro en el formulario del jugador; el editor del administrador todavía la ofrece y nadie la tiene) | `src/lib/datosPersonales.js`, `src/app/(tecnico)/panel/jugadores/CamposJugador.js` |
 | Talla en cm; la más reciente de `pliegues` se copia a `perfiles.altura` | Trigger `private.sincronizar_altura` |
 
 ## Fuerza

@@ -55,6 +55,26 @@ sequenceDiagram
 
 ## 2. Jugador
 
+### 2.0 Completar sus datos (antes de cualquier pantalla)
+
+```mermaid
+flowchart TD
+    A["Jugador inicia sesión"] --> B["SesionProvider calcula faltanDatos"]
+    B --> C{"¿Le falta fecha de nacimiento, posición o pierna hábil?"}
+    C -- no --> D["Ve la pantalla que pidió"]
+    C -- sí --> E["CompletarDatos muestra el formulario (en cualquier ruta del jugador)"]
+    E --> F["Completa lo que falta; lo ya cargado se muestra fijo"]
+    F --> G{"validarDatosPersonales"}
+    G -- error --> F
+    G -- ok --> H["rpc completar_mis_datos: solo su perfil, solo lo vacío"]
+    H --> I["recargar() la sesión"]
+    I --> D
+```
+
+- Código: `src/app/(jugador)/_componentes/CompletarDatos.js` (montado en `(jugador)/layout.js`), `src/lib/datosPersonales.js`, `src/lib/data/datosPersonales.js`, migración `20261208120000_completar_mis_datos.sql`.
+- Opciones: posición Arquero/Central/Lateral/Volante/Delantero; pierna Derecha/Izquierda (sin Ambidiestro); fecha entre 1950 y hace 8 años. El año 1900 (desconocido) cuenta como faltante.
+- Después de enviarlo no se edita desde la app del jugador: lo corrige el administrador (flujo 4.2).
+
 ### 2.1 Ver sus mediciones (fuerza, pliegues, resistencia)
 
 ```mermaid

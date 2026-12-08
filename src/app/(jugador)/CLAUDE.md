@@ -18,6 +18,8 @@ Mobile-first (480 px). Diseño: ver `docs/diseno.md`. Reglas de cada medición: 
 
 ## Reglas de esta sección
 
+- **Formulario obligatorio "Completá tus datos":** `layout.js` envuelve todo en `_componentes/CompletarDatos.js`. Si al jugador le falta fecha de nacimiento, posición o pierna hábil (`sesion.faltanDatos`), ve el formulario en cualquier dirección hasta completarlo. Solo completa lo vacío (lo cargado por el administrador o el DT no se pisa). Flujo: `docs/flujos.md` → 2.0. `FormularioDatos` (exportado) se puede mostrar sin sesión real para revisarlo.
+
 - `layout.js` protege todo con `Guardia` (solo jugadores). La sesión sale de `useSesion()`: nombre, foto, posición, pierna hábil y `divisiones` (las abiertas).
 - **Torneo solo para Primera D:** el menú oculta la sección (`soloPromocional`) y `torneo/layout.js` manda al menú a quien entra escribiendo la dirección. La cuenta de prueba sí lo ve.
 - La tarjeta del menú dice el plantel real (`textoPlantel`).

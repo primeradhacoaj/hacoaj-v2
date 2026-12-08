@@ -47,6 +47,7 @@ Consultas de solo lectura sobre la base real: `npx supabase db query --linked --
 | `guardar_tests_fuerza` | Cuerpo técnico | Cargar datos (tests + pesaje) |
 | `guardar_partido_hacoaj` | Administrador (SECURITY INVOKER, lo limita la RLS) | Cargar partido |
 | `guardar_post_partido` | Jugador (lo suyo) | Encuesta post partido |
+| `completar_mis_datos` | Jugador (solo su perfil, solo lo vacío) | Formulario "Completá tus datos" |
 | `registrar_suscripcion_push`, `quitar_suscripcion_push` | Cualquiera con sesión (lo suyo) | Avisos push del dispositivo |
 | `push_destinatarios`, `push_resumen_jugadores`, `push_quitar_vencidas` | Cuerpo técnico | Envío de avisos |
 | `tareas_cumples_pendientes`, `tareas_marcar_hecha`, `tareas_quitar_vencidas` | Sin sesión, con `p_secreto` = `CRON_SECRET` | Cron de cumpleaños |

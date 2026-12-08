@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
+import { datosFaltantes } from "@/lib/datosPersonales";
 import { olvidarDispositivoPush } from "@/lib/push";
 import { createClient } from "@/lib/supabase/client";
 
@@ -30,7 +31,7 @@ async function cargarPerfil(session) {
   const supabase = createClient();
   const { data: perfil, error } = await supabase
     .from("perfiles")
-    .select("id, nombre, rol, posicion, pierna_habil, foto_path, acceso_bloqueado")
+    .select("id, nombre, rol, posicion, pierna_habil, fecha_nacimiento, foto_path, acceso_bloqueado")
     .eq("auth_user_id", session.user.id)
     .maybeSingle();
 
@@ -65,6 +66,16 @@ async function cargarPerfil(session) {
       rol: perfil.rol,
       posicion: perfil.posicion ?? "",
       piernaHabil: perfil.pierna_habil ?? "",
+      fechaNacimiento: perfil.fecha_nacimiento ?? "",
+      // Datos obligatorios que le faltan (solo a jugadores): si hay alguno, la app le pide completarlos primero.
+      faltanDatos:
+        perfil.rol === "jugador"
+          ? datosFaltantes({
+              fechaNacimiento: perfil.fecha_nacimiento,
+              posicion: perfil.posicion,
+              piernaHabil: perfil.pierna_habil,
+            })
+          : [],
       divisiones,
       // URL pública de la foto (bucket `avatares`), o null si la persona no tiene
       foto: perfil.foto_path
@@ -112,14 +123,20 @@ export function SesionProvider({ children }) {
     await supabase.auth.signOut();
   }, []);
 
-  const valor = useMemo(() => ({ sesion, cargando, cerrar }), [sesion, cargando, cerrar]);
+  // Vuelve a leer el perfil (por ejemplo, después de que el jugador completó sus datos).
+  const recargar = useCallback(async () => {
+    const { data } = await createClient().auth.getSession();
+    if (data.session) await cargarPerfil(data.session);
+  }, []);
+
+  const valor = useMemo(() => ({ sesion, cargando, cerrar, recargar }), [sesion, cargando, cerrar, recargar]);
 
   return <SesionContext.Provider value={valor}>{children}</SesionContext.Provider>;
 }
 
-// Devuelve { sesion, cargando, cerrar() }.
-//   sesion    { usuario, nombre, rol, posicion, piernaHabil, divisiones: [{ slug, nombre }], foto } o null si nadie
-//             inició sesión
+// Devuelve { sesion, cargando, cerrar(), recargar() }.
+//   sesion    { usuario, nombre, rol, posicion, piernaHabil, fechaNacimiento, faltanDatos, divisiones: [{ slug, nombre }],
+//             foto } o null si nadie inició sesión. `faltanDatos`: campos obligatorios vacíos (solo jugadores).
 //   cargando  true un instante, hasta saber si hay sesión guardada
 // Iniciar sesión se hace con `iniciarSesion` (src/lib/data/usuarios.js): el
 // provider se entera solo cuando Supabase confirma el login.
