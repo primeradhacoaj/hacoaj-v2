@@ -10,7 +10,7 @@ Mobile-first (480 px). Diseño: ver `docs/diseno.md`. Reglas de cada medición: 
 | `/fuerza`, `/fuerza/ultimo`, `/fuerza/historial` | Mi fuerza | `src/lib/data/fuerza.js`, `src/lib/fuerza.js` |
 | `/pliegues`, `/pliegues/ultimo`, `/pliegues/historial` | Pliegues y peso (no hay pantalla "Pesos" aparte) | `src/lib/data/pliegues.js`, `src/lib/pliegues.js` |
 | `/resistencia`, `/resistencia/ultimo`, `/resistencia/historial` | Yo-Yo IR1, copia el diseño de Mi fuerza y reutiliza sus piezas | `src/lib/data/resistencia.js`, `src/lib/resistencia.js` |
-| `/rutinas` | PDFs de planes (se llega desde Mi fuerza) | `src/lib/rutinas.js`, `public/rutinas/` |
+| `/rutinas` | PDFs de planes por sección: Post temporada y Planes de entrenamiento (se llega desde Mi fuerza) | `src/lib/rutinas.js`, `public/rutinas/` |
 | `/encuestas/wellness`, `/encuestas/post-partido` | Formularios (kit en `encuestas/_componentes/Formulario.js`) | `src/lib/data/encuestas.js`, `src/lib/encuestas.js` |
 | `/torneo/...` | Promocional 2026: posiciones, goleadores, fixture, planteles, equipos, jugadores, mis estadísticas, partidos | `src/lib/data/torneo.js`, `torneoDb.js`, `partidos.js` |
 | `/ajustes/contrasena` | Cambiar contraseña (Ajustes del menú) | `FormularioContrasena` |

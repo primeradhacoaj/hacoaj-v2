@@ -71,7 +71,8 @@ Reglas acordadas con el usuario y el cuerpo técnico. Cada una indica dónde est
 
 ## Rutinas
 
-- PDFs en `public/rutinas/`, lista en `src/lib/rutinas.js`. Se llega desde Mi fuerza, debajo del comentario del entrenador.
+- PDFs en `public/rutinas/`, lista en `src/lib/rutinas.js` (`SECCIONES_RUTINAS`). Se llega desde Mi fuerza, debajo del comentario del entrenador.
+- Secciones, en este orden: **Post temporada** (plan de fuerza 2026/2027, 3 días) y **Planes de entrenamiento** (los 4 de la v1). El visor abre el primer plan de la primera sección. Para sumar un plan: copiar el PDF a `public/rutinas/` y agregar una línea en su sección; la prueba `tests/unitarias/rutinas.test.js` comprueba que cada archivo exista.
 
 ## Partidos de Hacoaj ("Cargar partido", `src/lib/cargarPartido.js`)
 

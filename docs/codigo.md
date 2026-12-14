@@ -76,7 +76,7 @@ Restricción servidor/cliente:
 | `pushServidor.js` | Envío con `web-push` (servidor) |
 | `rpcConSecreto.js` | Llamar funciones SQL con `CRON_SECRET` (servidor) |
 | `exportar*.js` | Exportaciones a Excel |
-| `rutinas.js` | Lista de PDFs de rutinas |
+| `rutinas.js` | PDFs de rutinas agrupados por sección (`SECCIONES_RUTINAS`) |
 | `useAviso.js`, `useVistas.js`, `useAccesosRapidos.js`, `azar.js`, `cx.js` | Utilidades |
 
 ## Índice de `src/lib/data/`
