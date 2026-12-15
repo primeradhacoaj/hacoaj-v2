@@ -49,6 +49,11 @@ const FUERZA = [
   test_("prueba", "sentadilla", "2026-08-01", 999),
 ];
 
+const YOYO = [
+  { id: 1, perfil_id: "benja", fecha: "2026-03-01", resultado: "17.1", comentario: null, perfiles: { nombre: "Benja", posicion: "Volante" } }, // de Primera
+  { id: 2, perfil_id: "benja", fecha: "2026-10-19", resultado: "18.5", comentario: null, perfiles: { nombre: "Benja", posicion: "Volante" } }, // de 4ta
+];
+
 // Consulta encadenable: ignora los filtros salvo el de división (lo único que la función necesita filtrar acá).
 function clienteFalso() {
   const consulta = (tabla) => {
@@ -56,6 +61,7 @@ function clienteFalso() {
     const filas = () => {
       if (tabla === "perfiles") return PERFILES;
       if (tabla === "fuerza_tests") return FUERZA;
+      if (tabla === "resistencia_tests") return YOYO;
       if (tabla === "division_integrantes") return PERIODOS[filtros.division_id] ?? [];
       return [];
     };
@@ -101,5 +107,11 @@ describe("dashboard por división", () => {
   test("la cuenta de prueba nunca entra", async () => {
     const { jugadores, regresionExtra } = await obtenerJugadoresConHistorial(clienteFalso(), { id: "primera", esPrimera: true });
     expect([...nombres(jugadores), ...nombres(regresionExtra)]).not.toContain("Primera Hacoaj");
+  });
+
+  test("los Yo-Yo también cuentan solo si se hicieron mientras estaba en la división", async () => {
+    const { jugadores } = await obtenerJugadoresConHistorial(clienteFalso(), { id: "cuarta", esPrimera: false });
+    const benja = jugadores.find((j) => j.nombre === "Benja");
+    expect(benja.yoyo.map((t) => [t.fecha, t.resultado, t.metros])).toEqual([["19/10/2026", "18.5", 1920]]);
   });
 });

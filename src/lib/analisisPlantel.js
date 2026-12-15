@@ -4,6 +4,8 @@
 // Trabajan sobre jugadores ya armados con su historial
 // (`obtenerJugadoresConHistorial`, en `src/lib/data/plantel.js`).
 
+import { clasificar, referenciaDe } from "./resistencia";
+
 // "dd/mm/aaaa" → Date.
 export function fechaCortaADate(fechaCorta) {
   if (!fechaCorta) return null;
@@ -254,4 +256,40 @@ export function regresionLineal(puntos) {
   const pendiente = (n * sumaXY - sumaX * sumaY) / (n * sumaX2 - sumaX * sumaX);
   const ordenada = (sumaY - pendiente * sumaX) / n;
   return { pendiente, ordenada, valorEn: (x) => pendiente * x + ordenada };
+}
+
+// ── Yo-Yo IR1 (pestaña "Yo-Yo") ──────────────────────────────────────────────────────────────────────────────────
+// Usan las reglas de `src/lib/resistencia.js` (distancia y referencia por posición).
+
+// Resumen del Yo-Yo de un jugador: último test, la diferencia en metros contra el anterior, su mejor marca, el semáforo
+// del último contra la referencia de su posición y cuántos tests tiene. `jugador.yoyo` va del más viejo al más nuevo.
+export function resumenYoyo(jugador) {
+  const tests = (jugador.yoyo ?? []).filter((t) => t.metros != null);
+  const ultimo = tests.length ? tests[tests.length - 1] : null;
+  const anterior = tests.length >= 2 ? tests[tests.length - 2] : null;
+  const mejor = tests.reduce((m, t) => (!m || t.metros > m.metros ? t : m), null);
+  const estado = ultimo ? clasificar(ultimo.resultado, jugador.posicion) : null;
+  const referencia = referenciaDe(jugador.posicion);
+  return {
+    nombre: jugador.nombre,
+    posicion: jugador.posicion,
+    resultado: ultimo?.resultado ?? null,
+    metros: ultimo?.metros ?? null,
+    fecha: ultimo?.fecha ?? null,
+    deltaMetros: ultimo && anterior ? ultimo.metros - anterior.metros : null,
+    mejorResultado: mejor?.resultado ?? null,
+    mejorMetros: mejor?.metros ?? null,
+    // "green" | "yellow" | "red" | null (sin test o sin posición)
+    tono: estado?.tono ?? null,
+    estado: estado?.texto ?? (ultimo ? "Sin posición" : null),
+    referencia: referencia ? `${referencia.aceptable} / ${referencia.muyBueno}` : null,
+    cantidad: tests.length,
+  };
+}
+
+// Cuántos jugadores quedan en cada estado según su último Yo-Yo (los resúmenes de `resumenYoyo`).
+export function conteoEstadosYoyo(resumenes) {
+  const conteo = { "Muy bueno": 0, Aceptable: 0, Insuficiente: 0, "Sin posición": 0, "Sin test": 0 };
+  for (const r of resumenes) conteo[r.estado ?? "Sin test"] += 1;
+  return conteo;
 }

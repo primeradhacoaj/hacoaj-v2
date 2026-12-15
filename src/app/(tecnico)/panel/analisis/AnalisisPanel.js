@@ -14,11 +14,13 @@ import FuerzaPlantel from "./FuerzaPlantel";
 import PliequesPlantel from "./PliequesPlantel";
 import styles from "./AnalisisPanel.module.css";
 import TorneoPlantel from "./TorneoPlantel";
+import YoyoPlantel from "./YoyoPlantel";
 
 const PESTANAS = [
   { id: "dashboard", titulo: "Dashboard", icono: "dashboard" },
   { id: "fuerza", titulo: "Fuerza", icono: "fuerza" },
   { id: "pliegues", titulo: "Composición corporal", icono: "ondas" },
+  { id: "yoyo", titulo: "Yo-Yo", icono: "corazon" },
   { id: "torneo", titulo: "Promocional 2026", icono: "torneo" },
 ];
 
@@ -26,12 +28,13 @@ const TITULOS = {
   dashboard: "Dashboard general",
   fuerza: "Fuerza del plantel",
   pliegues: "Pliegues y composición",
+  yoyo: "Resistencia: Yo-Yo IR1",
   torneo: "Promocional 2026",
 };
 
 // Dashboard de análisis del panel técnico, copiado de la v1
 // (`tecnico/dashboard_analisis.html`): pantalla completa con su propia barra
-// lateral (logo, las 4 secciones, "Volver al menú" y quién está conectado; se
+// lateral (logo, las secciones, "Volver al menú" y quién está conectado; se
 // puede achicar a solo íconos) y un encabezado con el escudo y "Exportar".
 // Adentro de cada sección: KPIs, gráficos y tablas del plantel.
 //
@@ -127,6 +130,7 @@ export default function AnalisisPanel({ jugadores, regresionExtra, posiciones, t
             <FuerzaPlantel jugadores={jugadores} regresionExtra={regresionExtra} posiciones={posiciones} />
           )}
           {pestana === "pliegues" && <PliequesPlantel jugadores={jugadores} posiciones={posiciones} />}
+          {pestana === "yoyo" && <YoyoPlantel jugadores={jugadores} posiciones={posiciones} />}
           {pestana === "torneo" && torneo && <TorneoPlantel {...torneo} />}
         </div>
       </div>

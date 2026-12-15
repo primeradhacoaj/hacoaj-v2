@@ -10,6 +10,7 @@
 
 import { actualesDe, filtroDeDivision } from "@/lib/periodos";
 import { obtenerPeriodos } from "./periodosDivision";
+import { obtenerHistorialResistenciaPlantel } from "./resistencia";
 import { leerTodo } from "./leerTodo";
 
 // "2026-09-20" -> "20/09/2026" (el formato que usan las pantallas)
@@ -211,7 +212,7 @@ function comoFecha(fechaCorta) {
 }
 
 // Jugadores ACTIVOS con su propio historial de fuerza (sentadilla, pecho),
-// pliegues y pesos, cada uno del más viejo al más nuevo (para el Dashboard de
+// pliegues, pesos y Yo-Yo, cada uno del más viejo al más nuevo (para el Dashboard de
 // análisis: promedios, evolución y comparar el último registro contra el primero).
 // Igual que el dashboard de la v1: solo jugadores activos, sin la cuenta de
 // prueba `hacoaj` ("Primera Hacoaj").
@@ -231,9 +232,10 @@ export async function obtenerJugadoresConHistorial(supabase, division = null) {
   // El dashboard usa la misma regla en todas las divisiones (las demás pantallas de juveniles siguen con solo los actuales).
   const incluir = division ? filtroDeDivision(periodos) : null;
   const actuales = division ? actualesDe(periodos) : null;
-  const [fuerza, composicion] = await Promise.all([
+  const [fuerza, composicion, resistencia] = await Promise.all([
     obtenerHistorialFuerzaPlantel(supabase, incluir),
     obtenerHistorialPlieguesPlantel(supabase, incluir),
+    obtenerHistorialResistenciaPlantel(supabase, incluir),
   ]);
 
   const porOrden = (a, b) => comoFecha(a.fecha) - comoFecha(b.fecha);
@@ -249,6 +251,8 @@ export async function obtenerJugadoresConHistorial(supabase, division = null) {
     fuerzaPecho: de(fuerza.pecho, j.nombre),
     pliegues: de(composicion.pliegues, j.nombre),
     pesos: de(composicion.pesos, j.nombre),
+    // Yo-Yo IR1: { fecha, resultado ("18.5"), metros, estado, comentario }, del más viejo al más nuevo.
+    yoyo: de(resistencia, j.nombre),
   }));
 
   // Jugadores INACTIVOS con mediciones: no se muestran, pero suman a la línea de

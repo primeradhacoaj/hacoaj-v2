@@ -29,6 +29,7 @@ Lista viva. Al resolver un ítem: borrarlo de acá; si implicó una decisión, r
 - [ ] `npm test` en la compu del usuario (Windows) a veces corre un archivo de menos o falla uno al correr todo en paralelo; al repetirlo pasa. En GitHub no pasó. Si molesta: probar `isolate: false` o limitar los workers en `vitest.config.mjs`.
 - [ ] Más pruebas: funciones chicas sin cobertura (`formaciones.js`, `torneo.js`, `sesion.js`, mensaje de "sin acceso" en `usuarios.js`) y recorridos completos en el navegador (Playwright simulando la base). Ver `tests/CLAUDE.md`.
 
+- [ ] Dashboard: sumar el Yo-Yo al botón "Exportar" (Excel) y, si el DT lo pide, cargar Yo-Yo desde "Cargar datos" (hoy entraron solo con la importación).
 - [ ] Cargar pliegues desde la app (sumatoria, peso, talla y **peso ideal**, que define Chano): hoy no hay pantalla, solo entraron con la importación de la v1. La columna `pliegues.peso_ideal` ya existe.
 - [ ] Cargar partido: corregir o borrar un partido ya cargado desde la app (hoy se hace en el panel de Supabase).
 - [ ] Re-vincular `partido_torneo_id` cuando el scraper trae un partido después de que el administrador lo cargó.

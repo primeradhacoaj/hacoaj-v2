@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   anioDeNacimiento,
   cambiosFuerzaRelativa,
+  conteoEstadosYoyo,
   delAnioActual,
   distribucionPorPosicion,
   evolucionPorFecha,
@@ -10,6 +11,7 @@ import {
   medicionesVencidas,
   nombreCorto,
   promedioAnioActual,
+  resumenYoyo,
   promedioPrimerRegistro,
   promedioUltimoRegistro,
   puntosPesoRm,
@@ -183,5 +185,44 @@ describe("formatos", () => {
     expect(nombreCorto("Juan Pérez García")).toBe("Juan P.");
     expect(anioDeNacimiento("15/04/2008")).toBe(2008);
     expect(anioDeNacimiento("15/04")).toBeNull();
+  });
+});
+
+describe("Yo-Yo del dashboard", () => {
+  const yoyo = (fecha, resultado, metros) => ({ fecha, resultado, metros, comentario: "" });
+
+  test("resume el último test, la diferencia con el anterior, la mejor marca y el estado según la posición", () => {
+    // Volante: Aceptable desde 18.5, Muy bueno desde 19.6
+    const r = resumenYoyo({
+      nombre: "Ana",
+      posicion: "Volante",
+      yoyo: [yoyo("01/03/2026", "19.1", 2080), yoyo("01/06/2026", "18.6", 1960), yoyo("01/10/2026", "18.8", 2040)],
+    });
+    expect(r).toMatchObject({
+      resultado: "18.8",
+      metros: 2040,
+      fecha: "01/10/2026",
+      deltaMetros: 80,
+      mejorResultado: "19.1",
+      mejorMetros: 2080,
+      tono: "yellow",
+      estado: "Aceptable",
+      referencia: "18.5 / 19.6",
+      cantidad: 3,
+    });
+  });
+
+  test("sin tests no hay estado; sin posición no se compara", () => {
+    expect(resumenYoyo({ nombre: "Beto", posicion: "Central", yoyo: [] })).toMatchObject({ metros: null, estado: null, deltaMetros: null });
+    expect(resumenYoyo({ nombre: "Caro", posicion: "", yoyo: [yoyo("01/10/2026", "17.1", 1200)] })).toMatchObject({
+      estado: "Sin posición",
+      tono: null,
+      referencia: null,
+    });
+  });
+
+  test("cuenta cuántos jugadores quedan en cada estado", () => {
+    const conteo = conteoEstadosYoyo([{ estado: "Muy bueno" }, { estado: "Aceptable" }, { estado: "Aceptable" }, { estado: null }, { estado: "Sin posición" }]);
+    expect(conteo).toEqual({ "Muy bueno": 1, Aceptable: 2, Insuficiente: 0, "Sin posición": 1, "Sin test": 1 });
   });
 });
