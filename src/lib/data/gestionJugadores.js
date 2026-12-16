@@ -61,8 +61,8 @@ export async function contarDatosDeJugador(supabase, id) {
   return { fuerza, pliegues, pesos, wellness, postPartido, partidos };
 }
 
-// Achica la imagen elegida (máximo 400 px) y la devuelve como JPEG.
-async function achicar(archivo) {
+// Achica la imagen elegida (máximo 400 px) y la devuelve como JPEG. También la usa la foto propia (`miFoto.js`).
+export async function achicar(archivo) {
   const imagen = await createImageBitmap(archivo);
   const escala = Math.min(1, MAXIMO_FOTO / Math.max(imagen.width, imagen.height));
   const lienzo = document.createElement("canvas");

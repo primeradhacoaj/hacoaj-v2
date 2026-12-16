@@ -90,6 +90,14 @@ export const MENU_JUGADOR = [
         // Interruptor, no pantalla: lo dibuja `ItemNotificaciones` (menu/ItemNotificaciones.js).
       },
       {
+        id: "foto",
+        titulo: "Mi foto",
+        descripcion: "Cambiá o sacá tu foto de perfil",
+        icono: "usuario",
+        tono: "navy",
+        href: "/ajustes/foto",
+      },
+      {
         id: "contrasena",
         titulo: "Cambiar contraseña",
         descripcion: "Elegí una contraseña nueva para tu cuenta",

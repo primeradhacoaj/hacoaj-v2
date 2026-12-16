@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Aviso from "@/components/Aviso";
 import FormularioContrasena from "@/components/FormularioContrasena";
+import FormularioFoto from "@/components/FormularioFoto";
 import IconoPanel from "@/components/IconoPanel";
 import { cx } from "@/lib/cx";
 import { TODOS_LOS_ACCESOS } from "@/lib/menus";
@@ -25,7 +26,7 @@ export default function ConfiguracionPanel() {
   return (
     <>
       <p className={styles.descripcion}>
-        Notificaciones push, tu contraseña y personalización de los accesos directos del panel principal.
+        Notificaciones push, tu foto, tu contraseña y personalización de los accesos directos del panel principal.
       </p>
 
       <h2 className={styles.rotulo}>Notificaciones</h2>
@@ -42,6 +43,15 @@ export default function ConfiguracionPanel() {
       <RecibirAvisos mostrar={aviso.mostrar} />
 
       <h2 className={styles.rotulo}>Cuenta</h2>
+      <div className={styles.tarjeta}>
+        <div className={styles.cabeceraTarjeta}>
+          <div className={styles.tituloTarjeta}>Foto de perfil</div>
+          <div className={styles.subTarjeta}>Cambiá o sacá tu foto</div>
+        </div>
+        <div className={styles.cuerpoContrasena}>
+          <FormularioFoto />
+        </div>
+      </div>
       <div className={styles.tarjeta}>
         <div className={styles.cabeceraTarjeta}>
           <div className={styles.tituloTarjeta}>Cambiar contraseña</div>

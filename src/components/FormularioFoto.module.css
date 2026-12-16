@@ -1,0 +1,49 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Círculo con las iniciales debajo; si hay foto, la tapa */
+.foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--navy-900, #00296b);
+  box-shadow: 0 4px 16px rgba(0, 41, 107, 0.18);
+}
+
+.iniciales {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nota {
+  margin: 0;
+  max-width: 320px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--gray-600, #475569);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}

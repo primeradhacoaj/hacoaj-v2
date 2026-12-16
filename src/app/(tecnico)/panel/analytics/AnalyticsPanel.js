@@ -13,6 +13,15 @@ const FILTROS = [
   { id: "mes", titulo: "Últimos 30 días" },
 ];
 
+// Minúsculas y sin tildes, para que el buscador de usuario encuentre "Pérez" escribiendo "perez".
+function normalizar(texto) {
+  return String(texto ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
 function etiquetaDe(pagina) {
   return ETIQUETA_PAGINA[pagina] ?? pagina;
 }
@@ -43,20 +52,26 @@ function formatearFechaHora(iso) {
 // tracking (no hay base de datos ni usuarios reales) — `visitas` son datos
 // de prueba de los 3 usuarios de prueba, con la forma que va a tener la
 // tabla real. Simplificado frente a la v1: sin las columnas "Query" y
-// "Desde" (no las genera el tracker todavía).
+// "Desde" (no las genera el tracker todavía). Filtros: período (chips) y buscador de usuario (texto parcial, sin
+// importar tildes ni mayúsculas); tocar un nombre en "Usuarios más activos" lo pone en el buscador.
 export default function AnalyticsPanel({ visitas }) {
   const [filtro, setFiltro] = useState("todos");
+  // Buscador de usuario: muestra solo las visitas de los usuarios que contienen ese texto (vacío = todos).
+  const [usuario, setUsuario] = useState("");
+  const usuarios = useMemo(() => [...new Set(visitas.map((v) => v.usuario))].sort((a, b) => a.localeCompare(b, "es")), [visitas]);
   const [abiertas, setAbiertas] = useState(() => new Set());
 
   const filtradas = useMemo(() => {
-    if (filtro === "todos") return visitas;
+    const buscado = normalizar(usuario);
+    const delUsuario = buscado ? visitas.filter((v) => normalizar(v.usuario).includes(buscado)) : visitas;
+    if (filtro === "todos") return delUsuario;
     const ahora = new Date();
     const limite = new Date(ahora);
     if (filtro === "hoy") limite.setHours(0, 0, 0, 0);
     if (filtro === "semana") limite.setDate(limite.getDate() - 7);
     if (filtro === "mes") limite.setDate(limite.getDate() - 30);
-    return visitas.filter((v) => new Date(v.timestamp) >= limite);
-  }, [visitas, filtro]);
+    return delUsuario.filter((v) => new Date(v.timestamp) >= limite);
+  }, [visitas, filtro, usuario]);
 
   const stats = useMemo(() => {
     const usuarios = new Set(filtradas.map((v) => v.usuario));
@@ -224,11 +239,17 @@ export default function AnalyticsPanel({ visitas }) {
           {topUsuarios.length === 0 ? (
             <p className={styles.vacioChico}>Sin datos</p>
           ) : (
-            topUsuarios.map(([usuario, cantidad]) => (
-              <div key={usuario} className={styles.filaRankingItem}>
-                <span>{usuario}</span>
+            topUsuarios.map(([nombre, cantidad]) => (
+              <button
+                key={nombre}
+                type="button"
+                className={cx(styles.filaRankingItem, styles.filaRankingBoton)}
+                onClick={() => setUsuario(nombre)}
+                title={`Ver solo las visitas de ${nombre}`}
+              >
+                <span>{nombre}</span>
                 <span className={styles.valorRankingItem}>{cantidad}</span>
-              </div>
+              </button>
             ))
           )}
         </div>
@@ -246,7 +267,34 @@ export default function AnalyticsPanel({ visitas }) {
             {f.titulo}
           </button>
         ))}
+        <div className={styles.buscador}>
+          <input
+            type="search"
+            list="usuarios-analytics"
+            value={usuario}
+            onChange={(e) => setUsuario(e.target.value)}
+            placeholder="Buscar usuario…"
+            aria-label="Buscar usuario"
+            className={styles.buscadorCampo}
+          />
+          <datalist id="usuarios-analytics">
+            {usuarios.map((u) => (
+              <option key={u} value={u} />
+            ))}
+          </datalist>
+          {usuario && (
+            <button type="button" className={styles.limpiar} onClick={() => setUsuario("")}>
+              Quitar
+            </button>
+          )}
+        </div>
       </div>
+      {usuario && (
+        <p className={styles.nota} style={{ marginTop: 8 }}>
+          Mostrando solo las visitas de los usuarios que contienen “{usuario}”: el resumen, los rankings y el detalle se
+          recalculan con ese filtro.
+        </p>
+      )}
 
       <h2 className={styles.rotulo}>Detalle de visitas</h2>
       <div className={styles.tablaWrap}>
@@ -264,7 +312,9 @@ export default function AnalyticsPanel({ visitas }) {
             <tbody>
               {filas.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className={styles.vacioTabla}>No hay visitas registradas</td>
+                  <td colSpan={5} className={styles.vacioTabla}>
+                    {usuario ? `No hay visitas de “${usuario}” en este período` : "No hay visitas registradas"}
+                  </td>
                 </tr>
               ) : (
                 filas.map((v, indice) => (

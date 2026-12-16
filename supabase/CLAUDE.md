@@ -28,7 +28,7 @@ Consultas de solo lectura sobre la base real: `npx supabase db query --linked --
 
 | Tema | Tablas | Notas |
 |---|---|---|
-| Personas | `perfiles` | `auth_user_id` nullable (staff y jugadores sin login). `usuario` = el login. `estado` activo/inactivo (calculado por divisiones). `acceso_bloqueado` (no puede entrar a la app; ver `docs/seguridad.md`). Nombre único sin importar mayúsculas/tildes (`private.nombre_normalizado`). Vista `plantel` (id, nombre, posición, foto) para que el jugador vea alineaciones. Foto: `foto_path` en el bucket público `avatares` con nombre aleatorio; si falla, se ven las iniciales. |
+| Personas | `perfiles` | `auth_user_id` nullable (staff y jugadores sin login). `usuario` = el login. `estado` activo/inactivo (calculado por divisiones). `acceso_bloqueado` (no puede entrar a la app; ver `docs/seguridad.md`). Nombre único sin importar mayúsculas/tildes (`private.nombre_normalizado`). Vista `plantel` (id, nombre, posición, foto) para que el jugador vea alineaciones. Foto: `foto_path` en el bucket público `avatares` con nombre aleatorio; si falla, se ven las iniciales. El administrador sube a la raíz del bucket; cada persona puede subir, ver y borrar solo en `propias/<su perfil>/` (desde 2026-12-16). |
 | Divisiones | `divisiones`, `division_integrantes` | Ver `docs/divisiones.md`. |
 | Mediciones | `fuerza_tests` (tipo pecho/sentadilla), `pliegues` (IMC calculado, `peso_ideal`), `pesos`, `resistencia_tests` | Un registro por persona, tipo y día (`unique (perfil_id, tipo, fecha_test)` en fuerza; `(perfil_id, fecha)` en pliegues y pesos; `(perfil_id, prueba, fecha)` en resistencia). El técnico edita solo a su gente actual. |
 | Encuestas | `wellness`, `post_partido`, `post_partido_golpes` | Escribe el jugador (`perfil_id` por defecto = el suyo). `guardar_post_partido()`. |
@@ -48,6 +48,7 @@ Consultas de solo lectura sobre la base real: `npx supabase db query --linked --
 | `guardar_partido_hacoaj` | Administrador (SECURITY INVOKER, lo limita la RLS) | Cargar partido |
 | `guardar_post_partido` | Jugador (lo suyo) | Encuesta post partido |
 | `completar_mis_datos` | Jugador (solo su perfil, solo lo vacío) | Formulario "Completá tus datos" |
+| `cambiar_mi_foto` | Cualquiera con sesión (solo su perfil, solo archivos de su carpeta `propias/`) | Mi foto / Foto de perfil |
 | `registrar_suscripcion_push`, `quitar_suscripcion_push` | Cualquiera con sesión (lo suyo) | Avisos push del dispositivo |
 | `push_destinatarios`, `push_resumen_jugadores`, `push_quitar_vencidas` | Cuerpo técnico | Envío de avisos |
 | `tareas_cumples_pendientes`, `tareas_marcar_hecha`, `tareas_quitar_vencidas` | Sin sesión, con `p_secreto` = `CRON_SECRET` | Cron de cumpleaños |

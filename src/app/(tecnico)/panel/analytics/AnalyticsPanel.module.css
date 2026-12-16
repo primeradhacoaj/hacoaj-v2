@@ -248,7 +248,60 @@
 
 .filtros {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+/* Buscador de usuario, a la derecha de los chips de período */
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.buscadorCampo {
+  width: 200px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.buscadorCampo:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.limpiar {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-light);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* En "Usuarios más activos", cada fila es un botón que filtra por ese usuario */
+.filaRankingBoton {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filaRankingBoton:hover {
+  background: rgba(0, 41, 107, 0.04);
+  color: var(--navy);
 }
 
 .chip {

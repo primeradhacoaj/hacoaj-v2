@@ -51,6 +51,13 @@ sequenceDiagram
 2. El navegador pide permiso → `activarPush` (`src/lib/push.js`) suscribe el dispositivo con la clave VAPID pública → rpc `registrar_suscripcion_push` guarda el dispositivo a nombre de la persona.
 3. Al cerrar sesión, `olvidarDispositivoPush` → rpc `quitar_suscripcion_push` (así el próximo que use el celular no recibe avisos ajenos).
 
+### 1.4 Cambiar o sacar la foto propia
+
+1. Jugador: Menú → Ajustes → Mi foto (`/ajustes/foto`). Cuerpo técnico y administrador: `/panel/configuracion` → Cuenta → Foto de perfil. Las dos usan `FormularioFoto` (`src/components/`).
+2. `cambiarMiFoto` (`src/lib/data/miFoto.js`): achica a 400 px (JPEG), sube a `avatares/propias/<id del perfil>/<aleatorio>.jpg` (la política de Storage solo deja subir a la carpeta propia), llama a la rpc `cambiar_mi_foto(path)` (valida que el archivo sea suyo y exista, lo deja en `perfiles.foto_path` y devuelve la anterior) y borra la anterior si era de su carpeta. "Quitar foto": `cambiar_mi_foto(null)`.
+3. `recargar()` de la sesión: la foto nueva se ve enseguida en toda la app.
+4. Una foto anterior subida por el administrador (fuera de `propias/`) queda guardada sin usar. El administrador sigue pudiendo cambiar la foto de cualquiera desde Jugadores → Editar.
+
 ---
 
 ## 2. Jugador
@@ -265,6 +272,7 @@ flowchart LR
 ### 4.5 Ver Analytics
 
 - `/panel/analytics` → `obtenerVisitas` (últimas 2000 de `page_views`, sin las del administrador). Las visitas las graba `Tracker.js` en cada cambio de pantalla.
+- Filtros: período (Todos, Hoy, 7 y 30 días) y buscador de usuario (texto parcial, sin importar tildes ni mayúsculas; tocar un nombre en "Usuarios más activos" lo completa). Resumen, rankings y detalle se recalculan con ambos. El detalle muestra las 300 visitas más recientes del filtro.
 
 ---
 

@@ -81,6 +81,7 @@ export const ETIQUETA_PAGINA = {
   ...Object.fromEntries(JERARQUIA_JUGADOR.flatMap((s) => s.hijos.map((h) => [h.path, h.etiqueta]))),
   ...ETIQUETAS_TECNICO,
   "/ajustes/contrasena": "Cambiar contraseña",
+  "/ajustes/foto": "Mi foto",
 };
 
 

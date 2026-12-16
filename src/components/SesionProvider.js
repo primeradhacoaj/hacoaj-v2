@@ -61,6 +61,7 @@ async function cargarPerfil(session) {
   publicar({
     cargando: false,
     sesion: {
+      id: perfil.id,
       usuario: (session.user.email ?? "").split("@")[0],
       nombre: perfil.nombre,
       rol: perfil.rol,
@@ -135,7 +136,7 @@ export function SesionProvider({ children }) {
 }
 
 // Devuelve { sesion, cargando, cerrar(), recargar() }.
-//   sesion    { usuario, nombre, rol, posicion, piernaHabil, fechaNacimiento, faltanDatos, divisiones: [{ slug, nombre }],
+//   sesion    { id (del perfil), usuario, nombre, rol, posicion, piernaHabil, fechaNacimiento, faltanDatos, divisiones: [{ slug, nombre }],
 //             foto } o null si nadie inició sesión. `faltanDatos`: campos obligatorios vacíos (solo jugadores).
 //   cargando  true un instante, hasta saber si hay sesión guardada
 // Iniciar sesión se hace con `iniciarSesion` (src/lib/data/usuarios.js): el

@@ -25,7 +25,7 @@ Pensado para escritorio, usable en celular. Usa **DM Sans + Playfair Display**, 
 | `/panel/posiciones`, `goleadores`, `fixture`, `partidos` | Todos; en el menú solo con Primera elegida | Mismas funciones de datos que el torneo del jugador |
 | `/panel/calendario` | Todos | Cumpleaños, partidos, testeos y eventos propios (`eventos_calendario`). API `/api/calendario` (cambia de mes sin recargar) |
 | `/panel/notificaciones` | Todos | Ver `docs/integraciones.md` |
-| `/panel/configuracion` | Todos | Accesos rápidos, avisos en este dispositivo, cambiar contraseña |
+| `/panel/configuracion` | Todos | Accesos rápidos, avisos en este dispositivo, foto propia (`FormularioFoto`), cambiar contraseña |
 | `/panel/analytics` | Solo admin | Visitas (`page_views`) |
 | Lesiones | — | Próximamente (`pronto: true`), sin diseño |
 
