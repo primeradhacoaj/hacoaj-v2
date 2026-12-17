@@ -13,7 +13,7 @@ Lista viva. Al resolver un ítem: borrarlo de acá; si implicó una decisión, r
 ## Preguntas para el DT de juveniles
 
 - [ ] ¿Los juveniles deberían tener otros objetivos de fuerza relativa (hoy 1,3 pecho / 1,8 sentadilla, iguales para todos) o rangos de pliegues distintos?
-- [ ] Press de pecho con 40 kg: en 25 de 30 tests la VMP supera el máximo de la tabla de RM (1,13), así que no se puede estimar el RM. Se guardaron carga y VMP. ¿Cambió el protocolo o hay otra tabla? Ojo: mientras tanto, si se carga un pecho así desde Cargar datos, `estimarRm` toma el extremo de la tabla (40 %) y guarda un RM inflado.
+- [ ] Press de pecho con 40 kg en juveniles: la VMP suele pasar el máximo de la tabla (1,13) y no hay RM. Esos tests se borraron y la app ya no los deja cargar. ¿Hay que testear con más carga, o hay otra tabla?
 - [ ] Dos Yo-Yo con pasadas que no existen ("16.9" y "17.0"): se cargaron tal cual.
 - [ ] ¿La distancia en metros (tabla estándar del IR1) es la que usan? Si no, se saca de las pantallas.
 - [ ] La referencia de Arqueros del Excel repite 17.4 en dos niveles (se decidió: 17.4 Aceptable y Muy bueno desde 17.5).

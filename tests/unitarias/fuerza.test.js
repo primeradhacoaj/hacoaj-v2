@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { estimarRm, fuerzaRelativa } from "@/lib/estimacionRm";
+import { estimarRm, fuerzaRelativa, vmpMaxima, vmpSuperaTabla } from "@/lib/estimacionRm";
 import { aNumero, diferencia, estadoProgreso, formatear } from "@/lib/fuerza";
 import { TIPOS, colorFuerzaRelativa } from "@/lib/historialFuerza";
 
@@ -21,8 +21,19 @@ describe("estimación del RM", () => {
     expect(estimarRm("sentadilla", 0.78, 100)).not.toBeCloseTo(estimarRm("pecho", 0.78, 100), 1);
   });
 
-  test("una velocidad mayor a la tabla usa el 40% del RM", () => {
-    expect(estimarRm("sentadilla", 2, 40)).toBeCloseTo(100, 5);
+  test("justo en el tope de la tabla usa el 40% del RM", () => {
+    expect(estimarRm("sentadilla", 1.28, 40)).toBeCloseTo(100, 5);
+    expect(estimarRm("pecho", 1.13, 40)).toBeCloseTo(100, 5);
+  });
+
+  // Decisión (2026-12-17): por encima de la tabla no hay RM (antes daba carga / 0,4, un RM inflado) y no se guarda.
+  test("una velocidad mayor a la tabla no da RM", () => {
+    expect(estimarRm("sentadilla", 2, 40)).toBe(0);
+    expect(estimarRm("pecho", 1.35, 40)).toBe(0);
+    expect(vmpSuperaTabla("pecho", 1.14)).toBe(true);
+    expect(vmpSuperaTabla("pecho", 1.13)).toBe(false);
+    expect(vmpSuperaTabla("sentadilla", 1.2)).toBe(false);
+    expect(vmpMaxima("pecho")).toBe(1.13);
   });
 
   test("una velocidad menor a la tabla usa el 100% del RM", () => {

@@ -22,9 +22,16 @@ const TABLA = [
   [1.0, 0.32, 0.18],
 ];
 
-// tipo: "sentadilla" | "pecho". Devuelve 0 si falta algún dato.
+// La VMP más alta de la tabla (40 % del RM): sentadilla 1,28 y pecho 1,13.
+export const vmpMaxima = (tipo) => TABLA[0][tipo === "sentadilla" ? 1 : 2];
+
+// Decisión (2026-12-17): con una VMP mayor a la de la tabla no se puede estimar el RM (daría un RM inflado), así
+// que el test no se guarda. Pasaba con el press de pecho de juveniles con 40 kg.
+export const vmpSuperaTabla = (tipo, vmp) => vmp > vmpMaxima(tipo);
+
+// tipo: "sentadilla" | "pecho". Devuelve 0 si falta algún dato o si la VMP supera la tabla.
 export function estimarRm(tipo, vmp, carga) {
-  if (!(vmp > 0) || !(carga > 0)) return 0;
+  if (!(vmp > 0) || !(carga > 0) || vmpSuperaTabla(tipo, vmp)) return 0;
 
   const columna = tipo === "sentadilla" ? 1 : 2;
   // De mayor a menor VMP (la mayor velocidad corresponde al menor porcentaje).
@@ -32,7 +39,7 @@ export function estimarRm(tipo, vmp, carga) {
   const primera = filas[0];
   const ultima = filas.at(-1);
 
-  // Fuera del rango de la tabla se usa el extremo más cercano.
+  // Por debajo de la tabla se usa el 100 %; justo en el tope, el 40 %.
   if (vmp >= primera[columna]) return carga / primera[0];
   if (vmp <= ultima[columna]) return carga / ultima[0];
 

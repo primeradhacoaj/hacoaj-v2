@@ -10,7 +10,7 @@ import {
   obtenerUltimoPeso,
 } from "@/lib/data/cargarDatos";
 import { enviarNotificacion } from "@/lib/data/notificaciones";
-import { estimarRm, fuerzaRelativa } from "@/lib/estimacionRm";
+import { estimarRm, fuerzaRelativa, vmpMaxima, vmpSuperaTabla } from "@/lib/estimacionRm";
 import { exportarTabla } from "@/lib/exportarEncuestasPlantel";
 import { createClient } from "@/lib/supabase/client";
 import { useAviso } from "@/lib/useAviso";
@@ -67,7 +67,10 @@ export default function CargarFuerza({ tipo, jugadores: jugadoresIniciales, divi
   const cargaNumero = parseFloat(carga) || 0;
   const rm = estimarRm(tipo, vmpNumero, cargaNumero);
   const frel = fuerzaRelativa(rm, peso);
-  const puedeAgregar = Boolean(jugador) && peso > 0 && vmpNumero > 0 && cargaNumero > 0;
+  // Con una VMP por encima de la tabla no hay RM y el test no se puede agregar.
+  const vmpFuera = vmpSuperaTabla(tipo, vmpNumero);
+  const avisoVmp = `Con una VMP mayor a ${String(vmpMaxima(tipo)).replace(".", ",")} no se puede estimar el RM. Este test no se guarda.`;
+  const puedeAgregar = Boolean(jugador) && peso > 0 && vmpNumero > 0 && cargaNumero > 0 && !vmpFuera;
   const pendientes = registros.filter((r) => !r.guardado).length;
 
   // Al elegir un jugador se traen su último peso y su último comentario de este test.
@@ -169,6 +172,7 @@ export default function CargarFuerza({ tipo, jugadores: jugadoresIniciales, divi
     if (!(edicionPeso > 0 && edicionVmp > 0 && edicionCarga > 0)) {
       return aviso.mostrar("Completá peso, VMP y carga", "error");
     }
+    if (vmpSuperaTabla(tipo, edicionVmp)) return aviso.mostrar(avisoVmp, "error");
     setRegistros((actuales) =>
       actuales.map((r, i) =>
         i === editando.indice
@@ -306,6 +310,11 @@ export default function CargarFuerza({ tipo, jugadores: jugadoresIniciales, divi
                   VMP
                 </label>
                 <input id="vmp" type="number" step="0.01" min="0" className={styles.campo} placeholder="0.45" value={vmp} onChange={(e) => setVmp(e.target.value)} />
+                {vmpFuera && (
+                  <div className={styles.error} role="alert">
+                    {avisoVmp}
+                  </div>
+                )}
               </div>
               <div>
                 <label htmlFor="carga" className={styles.etiqueta}>
